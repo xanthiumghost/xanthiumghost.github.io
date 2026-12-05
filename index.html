@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GeoLog — Mobile Geo-Tagged Note Logger</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            indigo: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5', // <-- Primary accent hex color (buttons, active tabs, header icon)
+              700: '#4338ca', // <-- Hover / pressed accent hex color
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            },
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    // Apply saved or system dark mode immediately before paint to prevent flash
+    (function () {
+      const savedTheme = localStorage.getItem('geolog_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex flex-col antialiased selection:bg-indigo-100 dark:selection:bg-indigo-900 selection:text-indigo-900 dark:selection:text-indigo-100 pb-24 sm:pb-8 transition-colors duration-200">
+
+  <!-- Mobile-First Compact Top Header -->
+  <header class="bg-white/95 dark:bg-slate-900/95 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-20 backdrop-blur-md transition-colors duration-200">
+    <div class="max-w-2xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-200 dark:shadow-indigo-950/50">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">GeoLog</h1>
+          <div class="flex items-center gap-1 mt-0.5">
+            <span id="cloudDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="cloudText" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Connecting...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: GPS Pill + Dark Mode Toggle -->
+      <div class="flex items-center gap-1.5 min-w-0">
+        <!-- Location Status Pill -->
+        <div id="geoBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 min-w-0">
+          <span id="geoDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+          <span id="geoText" class="font-mono text-[11px] sm:text-xs truncate max-w-[100px] sm:max-w-[190px]">Locating...</span>
+          <button id="retryGeoBtn" type="button" title="Refresh GPS" class="ml-0.5 inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 active:scale-95 bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 px-2 py-1 rounded-full border border-black/10 dark:border-slate-700 font-sans font-semibold text-[11px] shrink-0">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span class="hidden xs:inline">GPS</span>
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle Button -->
+        <button id="themeToggleBtn" type="button" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-colors shrink-0 active:scale-95">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-3.5 sm:px-6 pt-4 sm:pt-7 flex flex-col gap-4">
+
+    <!-- Desktop / Tablet Top Mode Switcher (mirrored by bottom bar on mobile) -->
+    <div class="hidden sm:grid grid-cols-2 gap-2 bg-slate-200/70 dark:bg-slate-800/80 p-1.5 rounded-2xl">
+      <button type="button" data-nav="new"
+        class="nav-tab-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        New Log
+      </button>
+      <button type="button" data-nav="history"
+        class="nav-tab-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        </svg>
+        Previous Logs
+        <span class="history-count-pill px-2 py-0.5 text-xs rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold">0</span>
+      </button>
+    </div>
+
+    <!-- Permission / iframe Notice Banner -->
+    <div id="geoWarningBanner" class="hidden bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-3.5 text-xs text-amber-900 dark:text-amber-200 flex flex-col gap-2.5">
+      <div class="flex items-start gap-2.5">
+        <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        <div id="geoWarningText" class="leading-relaxed">Location access is unavailable or blocked.</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pl-6">
+        <button id="bannerRetryGeoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-semibold active:scale-95">
+          Allow Location
+        </button>
+        <button id="enableManualGeoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 font-semibold active:scale-95">
+          Enter Coordinates Manually
+        </button>
+      </div>
+    </div>
+
+    <!-- Optional Manual Coordinates Input Bar -->
+    <div id="manualGeoPanel" class="hidden bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/80 rounded-2xl p-3.5 shadow-sm flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold text-indigo-950 dark:text-indigo-200">Manual Coordinates</span>
+        <button id="closeManualGeoBtn" type="button" class="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-2 py-1">Cancel</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="manualLatInput" type="number" step="any" placeholder="Latitude (e.g. 15.4909)" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500" />
+        <input id="manualLngInput" type="number" step="any" placeholder="Longitude (e.g. 73.8278)" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm font-mono text-slate-900 dark:text-slate-100 focus:outline-none focus:border-indigo-500" />
+      </div>
+      <button id="applyManualGeoBtn" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold active:scale-[0.99]">
+        Set Location
+      </button>
+    </div>
+
+    <!-- VIEW 1: NEW LOG COMPOSER -->
+    <section id="newLogView" class="flex flex-col gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-6 transition-colors duration-200">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">New Geo-Tagged Log</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Saves note, timestamp &amp; GPS to cloud</p>
+          </div>
+          <span id="liveClock" class="font-mono text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">--:--:--</span>
+        </div>
+
+        <form id="logForm" class="flex flex-col gap-3.5">
+          <div>
+            <label for="noteInput" class="sr-only">Note Content</label>
+            <textarea
+              id="noteInput"
+              rows="6"
+              required
+              placeholder="Write your field note, observation, or location log here..."
+              class="w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/80 px-4 py-3.5 text-[16px] leading-relaxed text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-800 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 focus:outline-none transition resize-y min-h-[150px]"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+            <span id="charCount">0 characters</span>
+            <span id="coordsPreview" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Waiting for GPS...</span>
+          </div>
+
+          <button
+            id="submitBtn"
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] shadow-md shadow-indigo-200 dark:shadow-indigo-950/60 transition cursor-pointer disabled:opacity-50"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <span id="submitBtnText">Save Entry</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Recent Preview Card (Latest 2 Entries) -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5 transition-colors duration-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Latest Activity</h3>
+          <button type="button" data-nav="history" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300">
+            View All &rarr;
+          </button>
+        </div>
+        <div id="recentMiniList" class="flex flex-col gap-2.5">
+          <p class="text-xs text-slate-400 dark:text-slate-500 py-2 text-center">No logs recorded yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PREVIOUS LOGS & CALENDAR -->
+    <section id="historyView" class="hidden flex-col gap-4">
+      <!-- Filter Mode Pills: All Logs vs By Calendar Date -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5 flex flex-col gap-4 transition-colors duration-200">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Previous Logs</h2>
+            <p id="historySubtitle" class="text-xs text-slate-500 dark:text-slate-400">Browse all saved entries or pick a date</p>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <button id="filterAllBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
+              All
+            </button>
+            <button id="filterDateBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Calendar
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Calendar Picker -->
+        <div id="calendarWrapper" class="hidden border-t border-slate-100 dark:border-slate-800 pt-3.5">
+          <div class="flex items-center justify-between mb-3">
+            <button id="prevMonthBtn" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 text-slate-600 dark:text-slate-300" title="Previous Month">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+            </button>
+            <span id="calendarMonthLabel" class="text-sm font-bold text-slate-800 dark:text-slate-100">Month Year</span>
+            <button id="nextMonthBtn" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 text-slate-600 dark:text-slate-300" title="Next Month">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-7 text-center text-[11px] font-semibold text-slate-400 dark:text-slate-500 mb-1.5">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+        </div>
+      </div>
+
+      <!-- Active Filter Header -->
+      <div class="flex items-center justify-between px-1">
+        <span id="selectedDateHeading" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">All Entries</span>
+        <span id="dayCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70">0 logs</span>
+      </div>
+
+      <!-- Chronological Entry Cards List -->
+      <div id="fileListContainer" class="flex flex-col gap-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar (Thumb-Friendly) -->
+  <nav aria-label="Primary Mobile Navigation" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/90 dark:border-slate-800 px-3 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.4)] transition-colors duration-200">
+    <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+      <button type="button" data-nav="new"
+        class="mobile-nav-btn py-2.5 px-3 rounded-2xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-200 dark:shadow-indigo-950/60 active:scale-95">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>New Log</span>
+      </button>
+
+      <button type="button" data-nav="history"
+        class="mobile-nav-btn relative py-2.5 px-3 rounded-2xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 active:scale-95">
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+          </svg>
+          <span class="history-count-pill absolute -top-1.5 -right-4 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </div>
+        <span>Previous Logs</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[90%] max-w-sm">
+    <div id="toastInner" class="bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-slate-700/60 flex items-center justify-center gap-2 text-center">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+      </svg>
+      <span id="toastMsg">Saved to cloud!</span>
+    </div>
+  </div>
+
+  <!-- Firebase & App Logic -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // =========================================================================
+    // GITHUB PAGES CONFIGURATION:
+    // Paste your Firebase Project web config object below when hosting externally.
+    // =========================================================================
+    const FALLBACK_FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+      ? JSON.parse(__firebase_config)
+      : FALLBACK_FIREBASE_CONFIG;
+
+    const appId = (typeof __app_id !== 'undefined' && __app_id)
+      ? __app_id
+      : 'geolog-github-pages';
+
+    // DOM References
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const cloudDot = document.getElementById('cloudDot');
+    const cloudText = document.getElementById('cloudText');
+    const geoBadge = document.getElementById('geoBadge');
+    const geoDot = document.getElementById('geoDot');
+    const geoText = document.getElementById('geoText');
+    const retryGeoBtn = document.getElementById('retryGeoBtn');
+    const geoWarningBanner = document.getElementById('geoWarningBanner');
+    const geoWarningText = document.getElementById('geoWarningText');
+    const bannerRetryGeoBtn = document.getElementById('bannerRetryGeoBtn');
+    const enableManualGeoBtn = document.getElementById('enableManualGeoBtn');
+    const manualGeoPanel = document.getElementById('manualGeoPanel');
+    const closeManualGeoBtn = document.getElementById('closeManualGeoBtn');
+    const manualLatInput = document.getElementById('manualLatInput');
+    const manualLngInput = document.getElementById('manualLngInput');
+    const applyManualGeoBtn = document.getElementById('applyManualGeoBtn');
+
+    const newLogView = document.getElementById('newLogView');
+    const historyView = document.getElementById('historyView');
+    const navTabBtns = document.querySelectorAll('.nav-tab-btn');
+    const mobileNavBtns = document.querySelectorAll('.mobile-nav-btn');
+    const historyCountPills = document.querySelectorAll('.history-count-pill');
+
+    const liveClock = document.getElementById('liveClock');
+    const logForm = document.getElementById('logForm');
+    const noteInput = document.getElementById('noteInput');
+    const charCount = document.getElementById('charCount');
+    const coordsPreview = document.getElementById('coordsPreview');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnText = document.getElementById('submitBtnText');
+    const recentMiniList = document.getElementById('recentMiniList');
+
+    const filterAllBtn = document.getElementById('filterAllBtn');
+    const filterDateBtn = document.getElementById('filterDateBtn');
+    const calendarWrapper = document.getElementById('calendarWrapper');
+    const prevMonthBtn = document.getElementById('prevMonthBtn');
+    const nextMonthBtn = document.getElementById('nextMonthBtn');
+    const calendarMonthLabel = document.getElementById('calendarMonthLabel');
+    const calendarGrid = document.getElementById('calendarGrid');
+    const selectedDateHeading = document.getElementById('selectedDateHeading');
+    const dayCountBadge = document.getElementById('dayCountBadge');
+    const fileListContainer = document.getElementById('fileListContainer');
+
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+    // App State
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let entriesCache = [];
+    let isCloudReady = false;
+    let activeTab = 'new'; // 'new' | 'history'
+    let historyFilterMode = 'all'; // 'all' | 'date'
+
+    let currentLocation = {
+      status: 'pending',
+      lat: null,
+      lng: null,
+      accuracy: null,
+      error: null
+    };
+
+    const now = new Date();
+    let viewYear = now.getFullYear();
+    let viewMonth = now.getMonth();
+    let selectedDateStr = getLocalDateString(now);
+
+    // -------------------------------------------------------------------------
+    // Dark Mode Theme Toggle
+    // -------------------------------------------------------------------------
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('geolog_theme', isDark ? 'dark' : 'light');
+    });
+
+    // -------------------------------------------------------------------------
+    // Utility Helpers & Robust Timestamp/Coordinate Normalizers
+    // -------------------------------------------------------------------------
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function getLocalDateString(dateObj) {
+      if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) {
+        const fallback = new Date();
+        return `${fallback.getFullYear()}-${pad2(fallback.getMonth() + 1)}-${pad2(fallback.getDate())}`;
+      }
+      return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+    }
+
+    function getLocalTimeString(dateObj) {
+      if (!(dateObj instanceof Date) || isNaN(dateObj.getTime())) {
+        return '--:--:--';
+      }
+      return `${pad2(dateObj.getHours())}:${pad2(dateObj.getMinutes())}:${pad2(dateObj.getSeconds())}`;
+    }
+
+    function buildFileName(dateObj) {
+      const d = getLocalDateString(dateObj);
+      const t = `${pad2(dateObj.getHours())}-${pad2(dateObj.getMinutes())}-${pad2(dateObj.getSeconds())}`;
+      return `entry_${d}_${t}.html`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function parseTimestampMs(raw) {
+      if (typeof raw === 'number' && !isNaN(raw) && raw > 0) return raw;
+      if (typeof raw === 'string') {
+        const num = Number(raw);
+        if (!isNaN(num) && num > 0) return num;
+        const parsed = Date.parse(raw);
+        if (!isNaN(parsed)) return parsed;
+      }
+      if (raw && typeof raw === 'object') {
+        if (typeof raw.toMillis === 'function') return raw.toMillis();
+        if (typeof raw.seconds === 'number') return raw.seconds * 1000;
+      }
+      return null;
+    }
+
+    function normalizeEntry(raw) {
+      const ms =
+        parseTimestampMs(raw.timestampMs) ||
+        parseTimestampMs(raw.timestampISO) ||
+        parseTimestampMs(raw.createdAt) ||
+        parseTimestampMs(raw.dateStr) ||
+        Date.now();
+
+      const dObj = new Date(ms);
+      const validDate = !isNaN(dObj.getTime()) ? dObj : new Date();
+
+      const rawLat = raw.lat !== undefined ? raw.lat : raw.latitude;
+      const rawLng = raw.lng !== undefined ? raw.lng : raw.longitude;
+      const numLat = rawLat !== null && rawLat !== '' && rawLat !== undefined ? Number(rawLat) : NaN;
+      const numLng = rawLng !== null && rawLng !== '' && rawLng !== undefined ? Number(rawLng) : NaN;
+      const hasCoords = Number.isFinite(numLat) && Number.isFinite(numLng);
+
+      return {
+        ...raw,
+        timestampMs: validDate.getTime(),
+        dateStr: getLocalDateString(validDate),
+        timeStr: getLocalTimeString(validDate),
+        fileName: raw.fileName || buildFileName(validDate),
+        lat: hasCoords ? numLat : null,
+        lng: hasCoords ? numLng : null,
+        hasCoords
+      };
+    }
+
+    function getGoogleMapsUrl(lat, lng) {
+      return `https://www.google.com/maps?q=${encodeURIComponent(`${lat},${lng}`)}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastMsg.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    function setCloudStatus(state, label) {
+      cloudText.textContent = label;
+      cloudDot.className = 'w-1.5 h-1.5 rounded-full';
+      if (state === 'connected') {
+        cloudDot.classList.add('bg-emerald-500');
+      } else if (state === 'error') {
+        cloudDot.classList.add('bg-rose-500');
+      } else {
+        cloudDot.classList.add('bg-amber-500', 'animate-pulse');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // Mobile-First Navigation Switching (New Log <-> Previous Logs)
+    // -------------------------------------------------------------------------
+    function switchTab(tab) {
+      activeTab = tab;
+      if (tab === 'new') {
+        newLogView.classList.remove('hidden');
+        newLogView.classList.add('flex');
+        historyView.classList.add('hidden');
+        historyView.classList.remove('flex');
+      } else {
+        newLogView.classList.add('hidden');
+        newLogView.classList.remove('flex');
+        historyView.classList.remove('hidden');
+        historyView.classList.add('flex');
+        renderCalendar();
+        renderFileList();
+      }
+
+      // Desktop Tabs
+      navTabBtns.forEach((btn) => {
+        const isSelected = btn.dataset.nav === tab;
+        if (isSelected) {
+          btn.className = 'nav-tab-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+        } else {
+          btn.className = 'nav-tab-btn py-2.5 px-4 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      // Mobile Bottom Bar
+      mobileNavBtns.forEach((btn) => {
+        const isSelected = btn.dataset.nav === tab;
+        if (isSelected) {
+          btn.className = 'mobile-nav-btn relative py-2.5 px-3 rounded-2xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all bg-indigo-600 text-white shadow-sm shadow-indigo-200 dark:shadow-indigo-950/60 active:scale-95';
+        } else {
+          btn.className = 'mobile-nav-btn relative py-2.5 px-3 rounded-2xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 active:scale-95';
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    });
+
+    // -------------------------------------------------------------------------
+    // Firebase Initialization & Real-Time Firestore Sync
+    // -------------------------------------------------------------------------
+    async function initCloudDatabase() {
+      if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey === 'YOUR_API_KEY') {
+        setCloudStatus('error', 'Setup Firebase Config');
+        submitBtnText.textContent = 'Configure Firebase First';
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, (user) => {
+          if (user) {
+            currentUser = user;
+            isCloudReady = true;
+            setCloudStatus('connected', 'Cloud Synced');
+            subscribeToEntries();
+          }
+        });
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setCloudStatus('error', 'Cloud Error');
+        showToast(`Cloud error: ${err.message}`);
+      }
+    }
+
+    function subscribeToEntries() {
+      if (!db || !currentUser) return;
+      const entriesRef = collection(db, 'artifacts', appId, 'public', 'data', 'geolog_entries');
+
+      onSnapshot(
+        entriesRef,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push(normalizeEntry({ id: docSnap.id, ...docSnap.data() }));
+          });
+          entriesCache = items;
+          updateTotalBadges();
+          renderRecentMiniList();
+          if (activeTab === 'history') {
+            renderCalendar();
+            renderFileList();
+          }
+        },
+        (err) => {
+          console.error('Firestore listener error:', err);
+          setCloudStatus('error', 'Sync Blocked');
+        }
+      );
+    }
+
+    function updateTotalBadges() {
+      const count = entriesCache.length;
+      historyCountPills.forEach((pill) => {
+        pill.textContent = String(count);
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // Geolocation Handling
+    // -------------------------------------------------------------------------
+    function updateGeoUI() {
+      geoBadge.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition-colors min-w-0';
+      geoDot.className = 'w-2 h-2 rounded-full shrink-0';
+
+      if (currentLocation.status === 'pending') {
+        geoBadge.classList.add('bg-amber-50', 'dark:bg-amber-950/60', 'text-amber-800', 'dark:text-amber-300', 'border-amber-200/80', 'dark:border-amber-800/70');
+        geoDot.classList.add('bg-amber-500', 'animate-pulse');
+        geoText.textContent = 'Locating...';
+        coordsPreview.textContent = 'Requesting GPS...';
+      } else if (currentLocation.status === 'granted' || currentLocation.status === 'manual') {
+        geoBadge.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-800', 'dark:text-emerald-300', 'border-emerald-200/80', 'dark:border-emerald-800/70');
+        geoDot.classList.add('bg-emerald-500');
+        const coordLabel = `${currentLocation.lat.toFixed(4)}, ${currentLocation.lng.toFixed(4)}`;
+        geoText.textContent = coordLabel;
+        coordsPreview.textContent = `${currentLocation.lat.toFixed(5)}, ${currentLocation.lng.toFixed(5)}`;
+        geoWarningBanner.classList.add('hidden');
+      } else {
+        geoBadge.classList.add('bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-800', 'dark:text-rose-300', 'border-rose-200/80', 'dark:border-rose-800/70');
+        geoDot.classList.add('bg-rose-500');
+        geoText.textContent = 'No GPS';
+        coordsPreview.textContent = 'Location unavailable';
+      }
+    }
+
+    function requestDeviceLocation() {
+      if (!('geolocation' in navigator)) {
+        currentLocation = { status: 'denied', lat: null, lng: null, accuracy: null, error: 'Geolocation not supported.' };
+        updateGeoUI();
+        geoWarningText.textContent = 'Your browser does not support Geolocation.';
+        geoWarningBanner.classList.remove('hidden');
+        return;
+      }
+
+      currentLocation.status = 'pending';
+      updateGeoUI();
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          currentLocation = {
+            status: 'granted',
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            accuracy: Math.round(pos.coords.accuracy),
+            error: null
+          };
+          updateGeoUI();
+        },
+        (err) => {
+          let msg = 'Unable to get GPS location.';
+          if (err.code === 1) msg = 'Location permission denied. Tap Allow Location or enter coordinates manually.';
+          else if (err.code === 2) msg = 'GPS signal unavailable. You can enter coordinates manually.';
+          else if (err.code === 3) msg = 'GPS request timed out. Tap GPS to retry.';
+
+          currentLocation = { status: 'denied', lat: null, lng: null, accuracy: null, error: msg };
+          updateGeoUI();
+          geoWarningText.textContent = msg;
+          geoWarningBanner.classList.remove('hidden');
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 15000 }
+      );
+    }
+
+    retryGeoBtn.addEventListener('click', requestDeviceLocation);
+    bannerRetryGeoBtn.addEventListener('click', requestDeviceLocation);
+
+    enableManualGeoBtn.addEventListener('click', () => {
+      manualGeoPanel.classList.remove('hidden');
+      manualLatInput.focus();
+    });
+    closeManualGeoBtn.addEventListener('click', () => manualGeoPanel.classList.add('hidden'));
+    applyManualGeoBtn.addEventListener('click', () => {
+      const lat = parseFloat(manualLatInput.value);
+      const lng = parseFloat(manualLngInput.value);
+      if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        showToast('Enter valid latitude (-90..90) and longitude (-180..180).');
+        return;
+      }
+      currentLocation = { status: 'manual', lat, lng, accuracy: null, error: null };
+      manualGeoPanel.classList.add('hidden');
+      updateGeoUI();
+      showToast('Manual coordinates set!');
+    });
+
+    // -------------------------------------------------------------------------
+    // Generate Standalone HTML Content for an Entry
+    // -------------------------------------------------------------------------
+    function buildEntryHtmlContent(entry) {
+      const hasCoords = entry.hasCoords && entry.lat !== null && entry.lng !== null;
+      const latStr = hasCoords ? entry.lat.toFixed(6) : 'Unavailable';
+      const lngStr = hasCoords ? entry.lng.toFixed(6) : 'Unavailable';
+      const mapsLink = hasCoords
+        ? `<a href="${getGoogleMapsUrl(entry.lat, entry.lng)}" target="_blank" rel="noopener" style="color:#4f46e5;text-decoration:none;font-weight:600;">Open in Google Maps &rarr;</a>`
+        : `<span style="color:#64748b;">Location unavailable (${escapeHtml(entry.locationNote || 'Not captured')})</span>`;
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoLog — ${escapeHtml(entry.fileName)}</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 2rem 1rem; }
+    .card { max-width: 680px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05); }
+    .badge { display: inline-block; background: #eef2ff; color: #4338ca; font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 1rem; }
+    h1 { font-size: 1.25rem; margin: 0 0 1.25rem; color: #0f172a; word-break: break-all; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; background: #f1f5f9; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1.5rem; font-size: 0.875rem; }
+    .meta-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700; margin-bottom: 0.25rem; }
+    .meta-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #1e293b; }
+    .content { white-space: pre-wrap; line-height: 1.7; font-size: 1rem; color: #1e293b; background: #ffffff; border-top: 1px solid #e2e8f0; padding-top: 1.25rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">GeoLog Cloud Archive</span>
+    <h1>${escapeHtml(entry.fileName)}</h1>
+    <div class="meta">
+      <div>
+        <div class="meta-label">Date &amp; Time</div>
+        <div class="meta-val">${escapeHtml(entry.dateStr)} ${escapeHtml(entry.timeStr)}</div>
+      </div>
+      <div>
+        <div class="meta-label">Coordinates</div>
+        <div class="meta-val">${hasCoords ? `${latStr}, ${lngStr}` : 'N/A'}</div>
+      </div>
+      <div>
+        <div class="meta-label">Map Link</div>
+        <div>${mapsLink}</div>
+      </div>
+    </div>
+    <div class="content">${escapeHtml(entry.text)}</div>
+  </div>
+</body>
+</html>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // Save Entry to Online Firestore Database
+    // -------------------------------------------------------------------------
+    async function handleLogSubmit(e) {
+      e.preventDefault();
+      const rawText = noteInput.value.trim();
+      if (!rawText) return;
+
+      if (!isCloudReady || !db || !currentUser) {
+        showToast('Still connecting to cloud database...');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtnText.textContent = 'Saving...';
+
+      try {
+        const timestamp = new Date();
+        const dateStr = getLocalDateString(timestamp);
+        const timeStr = getLocalTimeString(timestamp);
+        const fileName = buildFileName(timestamp);
+        const hasCoords = (currentLocation.status === 'granted' || currentLocation.status === 'manual')
+          && Number.isFinite(currentLocation.lat) && Number.isFinite(currentLocation.lng);
+
+        const newEntry = {
+          fileName,
+          dateStr,
+          timeStr,
+          timestampMs: timestamp.getTime(),
+          timestampISO: timestamp.toISOString(),
+          text: rawText,
+          lat: hasCoords ? Number(currentLocation.lat) : null,
+          lng: hasCoords ? Number(currentLocation.lng) : null,
+          accuracy: hasCoords ? currentLocation.accuracy : null,
+          locationNote: hasCoords
+            ? (currentLocation.status === 'manual' ? 'Manual coordinates' : `GPS (±${currentLocation.accuracy || '?'}m)`)
+            : (currentLocation.error || 'Location unavailable'),
+          createdAt: serverTimestamp()
+        };
+
+        const entriesRef = collection(db, 'artifacts', appId, 'public', 'data', 'geolog_entries');
+        await addDoc(entriesRef, newEntry);
+
+        selectedDateStr = dateStr;
+        viewYear = timestamp.getFullYear();
+        viewMonth = timestamp.getMonth();
+
+        noteInput.value = '';
+        charCount.textContent = '0 characters';
+        showToast('Entry saved!');
+      } catch (err) {
+        console.error('Save error:', err);
+        showToast(`Save failed: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'Save Entry';
+      }
+    }
+
+    logForm.addEventListener('submit', handleLogSubmit);
+
+    // -------------------------------------------------------------------------
+    // Render Latest 2 Entries Mini-List on New Log View
+    // -------------------------------------------------------------------------
+    function renderRecentMiniList() {
+      const sorted = [...entriesCache].sort((a, b) => b.timestampMs - a.timestampMs).slice(0, 2);
+      if (sorted.length === 0) {
+        recentMiniList.innerHTML = `<p class="text-xs text-slate-400 dark:text-slate-500 py-2 text-center">No logs recorded yet.</p>`;
+        return;
+      }
+
+      recentMiniList.innerHTML = sorted.map((entry) => {
+        const mapsBadge = entry.hasCoords
+          ? `<a href="${getGoogleMapsUrl(entry.lat, entry.lng)}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/70 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 px-2 py-0.5 rounded-md border border-indigo-200/70 dark:border-indigo-800/70 transition">
+               <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+               </svg>
+               Maps ↗
+             </a>`
+          : '';
+
+        return `
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+              <span>${escapeHtml(entry.dateStr)} • ${escapeHtml(entry.timeStr)}</span>
+              ${mapsBadge}
+            </div>
+            <p class="text-xs text-slate-700 dark:text-slate-200 line-clamp-2">${escapeHtml(entry.text)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // Previous Logs Filter Mode (All vs Calendar Date)
+    // -------------------------------------------------------------------------
+    filterAllBtn.addEventListener('click', () => {
+      historyFilterMode = 'all';
+      filterAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+      filterDateBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      calendarWrapper.classList.add('hidden');
+      renderFileList();
+    });
+
+    filterDateBtn.addEventListener('click', () => {
+      historyFilterMode = 'date';
+      filterDateBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+      filterAllBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition';
+      calendarWrapper.classList.remove('hidden');
+      renderCalendar();
+      renderFileList();
+    });
+
+    prevMonthBtn.addEventListener('click', () => {
+      viewMonth--;
+      if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear--;
+      }
+      renderCalendar();
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear++;
+      }
+      renderCalendar();
+    });
+
+    function renderCalendar() {
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      calendarMonthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+
+      const countByDate = {};
+      for (const item of entriesCache) {
+        countByDate[item.dateStr] = (countByDate[item.dateStr] || 0) + 1;
+      }
+
+      const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const todayStr = getLocalDateString(new Date());
+
+      calendarGrid.innerHTML = '';
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'h-10';
+        calendarGrid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+        const count = countByDate[dateStr] || 0;
+        const isSelected = dateStr === selectedDateStr;
+        const isToday = dateStr === todayStr;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = [
+          'h-10 rounded-xl flex flex-col items-center justify-center text-xs font-semibold transition relative cursor-pointer active:scale-95',
+          isSelected
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : count > 0
+              ? 'bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-950 dark:text-indigo-200 hover:bg-indigo-100 dark:hover:bg-indigo-900/70'
+              : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
+          isToday && !isSelected ? 'ring-1 ring-indigo-400 dark:ring-indigo-500' : ''
+        ].join(' ');
+
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(day);
+        btn.appendChild(numSpan);
+
+        if (count > 0) {
+          const dot = document.createElement('span');
+          dot.className = `w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-white' : 'bg-indigo-600 dark:bg-indigo-400'}`;
+          btn.appendChild(dot);
+        }
+
+        btn.addEventListener('click', () => {
+          selectedDateStr = dateStr;
+          renderCalendar();
+          renderFileList();
+        });
+
+        calendarGrid.appendChild(btn);
+      }
+    }
+
+    function renderFileList() {
+      let filtered = [];
+      if (historyFilterMode === 'all') {
+        selectedDateHeading.textContent = 'All Saved Logs (Newest First)';
+        filtered = [...entriesCache].sort((a, b) => b.timestampMs - a.timestampMs);
+      } else {
+        const [y, m, d] = selectedDateStr.split('-').map(Number);
+        const displayDate = new Date(y, m - 1, d);
+        selectedDateHeading.textContent = displayDate.toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+        filtered = entriesCache
+          .filter((item) => item.dateStr === selectedDateStr)
+          .sort((a, b) => a.timestampMs - b.timestampMs);
+      }
+
+      dayCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'log' : 'logs'}`;
+
+      if (filtered.length === 0) {
+        fileListContainer.innerHTML = `
+          <div class="py-12 px-4 text-center rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No logs found</p>
+            <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">${historyFilterMode === 'date' ? 'Select another highlighted date on the calendar.' : 'Create your first geo-tagged log!'}</p>
+          </div>
+        `;
+        return;
+      }
+
+      fileListContainer.innerHTML = '';
+      filtered.forEach((entry, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col gap-3 transition-colors duration-200';
+
+        const coordsDisplay = entry.hasCoords
+          ? `${entry.lat.toFixed(5)}, ${entry.lng.toFixed(5)}`
+          : 'No GPS coordinates';
+
+        const googleMapsButtonHtml = entry.hasCoords
+          ? `<a href="${getGoogleMapsUrl(entry.lat, entry.lng)}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 active:scale-95 transition">
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+               </svg>
+               Google Maps ↗
+             </a>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/70 font-mono">
+                  #${idx + 1} • ${escapeHtml(entry.dateStr)} • ${escapeHtml(entry.timeStr)}
+                </span>
+              </div>
+              <span class="font-mono text-xs text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(coordsDisplay)}</span>
+            </div>
+            ${googleMapsButtonHtml}
+          </div>
+
+          <p class="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-wrap leading-relaxed bg-slate-50/80 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-100 dark:border-slate-700/70">${escapeHtml(entry.text)}</p>
+
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button
+              type="button"
+              data-action="open"
+              class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 active:scale-95 transition flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+              Open HTML
+            </button>
+            <button
+              type="button"
+              data-action="download"
+              class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              Download
+            </button>
+          </div>
+        `;
+
+        card.querySelector('[data-action="open"]').addEventListener('click', () => handleFileActionClick(entry, 'open'));
+        card.querySelector('[data-action="download"]').addEventListener('click', () => handleFileActionClick(entry, 'download'));
+        fileListContainer.appendChild(card);
+      });
+    }
+
+    function handleFileActionClick(entry, action) {
+      const htmlContent = buildEntryHtmlContent(entry);
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      if (action === 'open') {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = entry.fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    // -------------------------------------------------------------------------
+    // Live Clock & Character Counter
+    // -------------------------------------------------------------------------
+    function updateClock() {
+      const d = new Date();
+      liveClock.textContent = getLocalTimeString(d);
+    }
+
+    noteInput.addEventListener('input', () => {
+      const len = noteInput.value.length;
+      charCount.textContent = `${len} ${len === 1 ? 'character' : 'characters'}`;
+    });
+
+    // Boot
+    updateClock();
+    setInterval(updateClock, 1000);
+    requestDeviceLocation();
+    initCloudDatabase();
+  </script>
+</body>
+</html>
