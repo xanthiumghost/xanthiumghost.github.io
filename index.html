@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GeoLog — Mobile Geo-Tagged Note Logger</title>
+  <title>Da' Logger</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" type="image/x-icon" href="img/logo.ico">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script>
@@ -63,7 +64,7 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">GeoLog</h1>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">Da' Logger</h1>
           <div class="flex items-center gap-1 mt-0.5">
             <span id="cloudDot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
             <span id="cloudText" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Connecting...</span>
@@ -76,7 +77,7 @@
         <!-- Location Status Pill -->
         <div id="geoBadge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70 min-w-0">
           <span id="geoDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
-          <span id="geoText" class="font-mono text-[11px] sm:text-xs truncate max-w-[100px] sm:max-w-[190px]">Locating...</span>
+          <span id="geoText" class="font-mono text-[11px] sm:text-xs truncate max-w-[100px] sm:max-w-[190px]">Stalking...</span>
           <button id="retryGeoBtn" type="button" title="Refresh GPS" class="ml-0.5 inline-flex items-center gap-1 text-indigo-700 dark:text-indigo-300 active:scale-95 bg-white dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 px-2 py-1 rounded-full border border-black/10 dark:border-slate-700 font-sans font-semibold text-[11px] shrink-0">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
