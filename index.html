@@ -442,7 +442,7 @@
             }).join('');
         }
 
-        // Render Two-Sided Text Bubbles
+        // Render Two-Sided Text Bubbles (Auto-sized to text with generous volume & centered text)
         function renderMessages(messages) {
             if (!activeThreadId) return;
 
@@ -456,9 +456,15 @@
             }
 
             messagesContainer.innerHTML = messages.map((msg) => {
-                // Your own messages align RIGHT; the other person's messages align LEFT
                 const isMine = msg.role === activeRole;
                 const senderTag = msg.role === 'sender' ? 'Sender' : 'Receiver';
+
+                // Shared bubble sizing & centering classes:
+                // - w-fit max-w-[82%] sm:max-w-[70%]: hugs text length up to max width
+                // - min-w-[4.5rem] min-h-[2.75rem]: gives short words sufficient volume
+                // - px-5 py-3: generous breathing room around the text
+                // - flex items-center justify-center text-center: centers text horizontally & vertically
+                const bubbleLayout = 'w-fit min-w-[4.5rem] min-h-[2.75rem] px-5 py-3 flex items-center justify-center text-center rounded-3xl text-sm leading-relaxed whitespace-pre-wrap break-words';
 
                 if (isMine) {
                     const bubbleBg = activeRole === 'sender'
@@ -467,7 +473,7 @@
 
                     return `
             <div class="flex flex-col items-end self-end max-w-[82%] sm:max-w-[70%] gap-1">
-              <div class="px-4 py-2.5 rounded-2xl rounded-br-sm text-sm leading-relaxed whitespace-pre-wrap break-words ${bubbleBg}">
+              <div class="${bubbleLayout} rounded-br-md ${bubbleBg}">
                 ${escapeHtml(msg.text)}
               </div>
               <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 px-1">
@@ -478,7 +484,7 @@
                 } else {
                     return `
             <div class="flex flex-col items-start self-start max-w-[82%] sm:max-w-[70%] gap-1">
-              <div class="px-4 py-2.5 rounded-2xl rounded-bl-sm text-sm leading-relaxed whitespace-pre-wrap break-words bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200/90 dark:border-slate-800 shadow-xs">
+              <div class="${bubbleLayout} rounded-bl-md bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-slate-200/90 dark:border-slate-800 shadow-xs">
                 ${escapeHtml(msg.text)}
               </div>
               <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 px-1">
