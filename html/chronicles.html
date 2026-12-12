@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Da' Chronicles of PunkLand</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" type="image/x-icon" href="../img/cool.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('geolog_theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) { }
+        })();
+    </script>
+
+    <script type="module">
+        import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import {getAuth, onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDXcFNqqZQgczmkAfyeMXoGchYJFV4eEXI",
+            authDomain: "geolog-notes.firebaseapp.com",
+            projectId: "geolog-notes",
+            storageBucket: "geolog-notes.firebasestorage.app",
+            messagingSenderId: "372677806663",
+            appId: "1:372677806663:web:66b800ddb0430696b8bf62",
+            measurementId: "G-SCE7SYS30T"
+        };
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = getAuth(app);
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user || user.isAnonymous) {
+                window.location.replace('../login.html');
+                return;
+            }
+            document.body.classList.remove('invisible');
+        });
+    </script>
+</head>
+
+<body
+    class="invisible bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-[100dvh] flex flex-col antialiased selection:bg-indigo-100 dark:selection:bg-indigo-900 selection:text-indigo-900 dark:selection:text-indigo-100 transition-colors duration-200">
+    <div id="doodleBg" aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none overflow-hidden select-none">
+    </div>
+    <!-- TOP NAVIGATION BAR -->
+    <!-- TOP NAVIGATION BAR -->
+    <header
+        class="bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30 backdrop-blur-md transition-colors duration-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand with Ghost Icon -->
+            <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group">
+                <div
+                    class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm shadow-indigo-200 dark:shadow-indigo-950/60 group-hover:bg-indigo-700 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M12 2C6.477 2 2 6.477 2 12v8.2c0 .65.78.98 1.24.52l2.06-2.06a1 1 0 0 1 1.42 0l2.14 2.14a1 1 0 0 0 1.42 0l1.01-1.01a1 1 0 0 1 1.42 0l1.01 1.01a1 1 0 0 0 1.42 0l2.14-2.14a1 1 0 0 1 1.42 0l2.06 2.06c.46.46 1.24.13 1.24-.52V12c0-5.523-4.477-10-10-10ZM8.25 13a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Zm7.5 0a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" />
+                    </svg>
+                </div>
+                <div>
+                    <span
+                        class="text-base font-bold tracking-tight text-slate-900 dark:text-white block leading-none">JACK
+                        JONES</span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">A Because-I-Had-To
+                        blog!</span>
+                </div>
+            </a>
+
+            <!-- Center Nav Links (Desktop) -->
+            <nav aria-label="Primary Navigation"
+                class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                <a href="../index.html"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a>
+                <a href="logger.html"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Logger</a>
+                <a href="chat.html"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">Chat</a>
+                <a href="chronicles.html"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">Chronicles</a>
+            </nav>
+
+            <!-- Right Actions: Dark Mode Toggle -->
+            <div class="flex items-center gap-2">
+                <button id="themeToggleBtn" type="button" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition active:scale-95">
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Bar -->
+        <nav aria-label="Mobile Navigation"
+            class="md:hidden border-t border-slate-200/70 dark:border-slate-800 px-3 py-1.5 flex items-center justify-around gap-1 bg-white/95 dark:bg-slate-900/95">
+            <a href="../index.html"
+                class="flex-1 text-center py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+            <a href="logger.html"
+                class="flex-1 text-center py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Logger</a>
+            <a href="chat.html"
+                class="flex-1 text-center py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Chat</a>
+            <a href="chronicles.html"
+                class="flex-1 text-center py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400">Chronicles</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION: CASTLE VIDEO BACKGROUND -->
+    <section
+        class="relative w-full min-h-[78vh] sm:min-h-[85vh] flex flex-col justify-between items-center text-center px-4 sm:px-6 py-12 sm:py-16 overflow-hidden select-none">
+        <!-- Looping Castle Video Background -->
+        <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover -z-20">
+            <source src="../video/castle.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+        </video>
+
+        <!-- Subtle Dark Gradient Overlay for Crisp White Text -->
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/40 to-slate-950/75 -z-10"></div>
+
+        <!-- Top Spacer for Vertical Balance -->
+        <div class="h-4 sm:h-8"></div>
+
+        <!-- Center Title & CTA -->
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-white/90 mb-3 drop-shadow">
+                Xanthium Ghost Presents
+            </span>
+            <h1
+                class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white drop-shadow-md leading-tight">
+                The Chronicles of PunkLand
+            </h1>
+            <a href="#chapters"
+                class="mt-8 inline-flex items-center justify-center px-7 py-3 rounded-full border-2 border-white bg-white/10 hover:bg-white hover:text-slate-900 text-white text-xs sm:text-sm font-bold backdrop-blur-xs shadow-lg active:scale-95 transition">
+                Let's begin
+            </a>
+        </div>
+
+        <!-- Bottom Location Pin -->
+        <div class="pt-8">
+            <p
+                class="inline-flex items-center justify-center gap-2 text-sm sm:text-base font-bold text-white drop-shadow">
+                <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+                <span>121 Coolville, Kensington PunkLand, 111017</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
+    <main id="chapters"
+        class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 scroll-mt-16 flex flex-col gap-8">
+
+        <!-- HEADER: CHOOSE A CHAPTER -->
+        <section class="text-center max-w-2xl mx-auto flex flex-col items-center gap-3">
+            <span
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/70">
+                Story Archive &bull; 5 Chapters
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Choose a Chapter
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Select any chapter below to open its full narrative page with scenes, reflections, and conversations.
+            </p>
+        </section>
+
+        <!-- 5 CHAPTER SECTIONS -->
+        <!-- 5 CHAPTER SECTIONS (GRID STYLE: PINK, GREEN, YELLOW, BLUE, ORANGE) -->
+        <section aria-label="Chapter List" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+
+            <!-- CHAPTER 1: PINK -->
+            <a href="chapter.html?c=1"
+                class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-pink-400 dark:hover:border-pink-500 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-pink-50 dark:bg-pink-950/80 text-pink-600 dark:text-pink-400 border border-pink-200/70 dark:border-pink-800/70 font-mono font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                            01
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-pink-50 dark:bg-pink-950/70 text-pink-700 dark:text-pink-300 border border-pink-200/70 dark:border-pink-800/70">
+                            Chapter I &bull; 4m
+                        </span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-pink-600 dark:group-hover:text-pink-400 transition">
+                        Imagine Dragons
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                        When the days are cold and the cards all fold and the s.....
+                    </p>
+                </div>
+                <div
+                    class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-pink-600 dark:text-pink-400">
+                    <span>Read Chapter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+            <!-- CHAPTER 2: GREEN -->
+            <a href="chapter.html?c=2"
+                class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-emerald-400 dark:hover:border-emerald-500 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-800/70 font-mono font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                            02
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">
+                            Chapter II &bull; 5m
+                        </span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
+                        The potion that smelt like ass
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                        PAINNN!!!
+                    </p>
+                </div>
+                <div
+                    class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span>Read Chapter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+            <!-- CHAPTER 3: YELLOW -->
+            <a href="chapter.html?c=3"
+                class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-yellow-400 dark:hover:border-yellow-500 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-yellow-50 dark:bg-yellow-950/80 text-yellow-600 dark:text-yellow-400 border border-yellow-200/80 dark:border-yellow-800/70 font-mono font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                            03
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-yellow-50 dark:bg-yellow-950/70 text-yellow-700 dark:text-yellow-300 border border-yellow-200/80 dark:border-yellow-800/70">
+                            Chapter III &bull; 6m
+                        </span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-yellow-600 dark:group-hover:text-yellow-400 transition">
+                        Immafraidjumite beeinagang
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                        I'm afraid? I'm afraid you might be in a gang?
+                    </p>
+                </div>
+                <div
+                    class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-yellow-600 dark:text-yellow-400">
+                    <span>Read Chapter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+            <!-- CHAPTER 4: BLUE -->
+            <a href="chapter.html?c=4"
+                class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-sky-400 dark:hover:border-sky-500 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-950/80 text-sky-600 dark:text-sky-400 border border-sky-200/70 dark:border-sky-800/70 font-mono font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                            04
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sky-50 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/70">
+                            Chapter IV &bull; 5m
+                        </span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition">
+                        Mother
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                        Mother coconuts
+                    </p>
+                </div>
+                <div
+                    class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-sky-600 dark:text-sky-400">
+                    <span>Read Chapter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+            <!-- CHAPTER 5: ORANGE -->
+            <a href="chapter.html?c=5"
+                class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-orange-400 dark:hover:border-orange-500 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-orange-50 dark:bg-orange-950/80 text-orange-600 dark:text-orange-400 border border-orange-200/70 dark:border-orange-800/70 font-mono font-bold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                            05
+                        </div>
+                        <span
+                            class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-orange-50 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200/70 dark:border-orange-800/70">
+                            Chapter V &bull; 7m
+                        </span>
+                    </div>
+                    <h2
+                        class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition">
+                        Dr. Shrimp Puerto Rico
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed line-clamp-3">
+                        We got a.... Chinese name? MR. Name?
+                    </p>
+                </div>
+                <div
+                    class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-orange-600 dark:text-orange-400">
+                    <span>Read Chapter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 mt-12">
+        <div
+            class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex items-center justify-center text-center text-xs text-slate-500 dark:text-slate-400">
+            <p class="inline-flex items-center justify-center gap-2">
+                <span>United as One, Divided by Zero.</span>
+                <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                        d="M12 2.5C6.753 2.5 2.5 6.753 2.5 12v8.1c0 .55.66.82 1.05.44l2.1-2.1a.9.9 0 0 1 1.27 0l2.18 2.18a.9.9 0 0 0 1.27 0l1-1a.9.9 0 0 1 1.27 0l1 1a.9.9 0 0 0 1.27 0l2.18-2.18a.9.9 0 0 1 1.27 0l2.1 2.1c.39.38 1.05.11 1.05-.44V12c0-5.247-4.253-9.5-9.5-9.5Z" />
+                    <circle cx="8.5" cy="10.75" r="2" />
+                    <circle cx="15.5" cy="10.75" r="2" />
+                </svg>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {localStorage.setItem('geolog_theme', isDark ? 'dark' : 'light');} catch (e) { }
+        });
+    </script>
+    <script>
+        (function () {
+            const container = document.getElementById('doodleBg');
+            if (!container) return;
+
+            // Site-themed minimalist line doodles (Ghost, Pin, Sparkle, Compass Star, Chat Bubble, Wave)
+            const DOODLES = [
+                // Little Ghost Outline
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+          <path d="M12 2.5C6.753 2.5 2.5 6.753 2.5 12v8.1c0 .55.66.82 1.05.44l2.1-2.1a.9.9 0 0 1 1.27 0l2.18 2.18a.9.9 0 0 0 1.27 0l1-1a.9.9 0 0 1 1.27 0l1 1a.9.9 0 0 0 1.27 0l2.18-2.18a.9.9 0 0 1 1.27 0l2.1 2.1c.39.38 1.05.11 1.05-.44V12c0-5.247-4.253-9.5-9.5-9.5Z"/>
+          <circle cx="8.5" cy="10.75" r="1.5"/>
+          <circle cx="15.5" cy="10.75" r="1.5"/>
+        </svg>`,
+                // Map Pin
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+          <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"/>
+          <circle cx="12" cy="11" r="2.2"/>
+        </svg>`,
+                // Four-Point Sparkle
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+          <path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3Z"/>
+        </svg>`,
+                // Mini Speech Bubble
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+          <path d="M7.5 8.5h9m-9 3.5H13m-8.5 6.5 2.7-2.2h10.3a2.5 2.5 0 0 0 2.5-2.5v-6A2.5 2.5 0 0 0 17.5 5h-11A2.5 2.5 0 0 0 4 7.5v6c0 .9.48 1.7 1.2 2.14L4.5 18.5Z"/>
+        </svg>`,
+                // Squiggle Trail
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="w-full h-full">
+          <path d="M3 15c2.5-4 4.5-4 7 0s4.5 4 7 0 4-3 4-3"/>
+        </svg>`,
+                // Paper Plane
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
+          <path d="M3 11.5 20.5 4 15 20.5l-3.8-5.7L3 11.5Zm8.2 3.3L20.5 4"/>
+        </svg>`
+            ];
+
+            // Subtle Tailwind accent tints matching your 4 site sections
+            const TINTS = [
+                'text-indigo-500/[0.08] dark:text-indigo-400/[0.08]',
+                'text-sky-500/[0.08] dark:text-sky-400/[0.08]',
+                'text-emerald-500/[0.08] dark:text-emerald-400/[0.08]',
+                'text-amber-500/[0.08] dark:text-amber-400/[0.08]',
+                'text-slate-400/[0.11] dark:text-slate-500/[0.10]'
+            ];
+
+            // Deterministic pseudo-random generator so layout stays tidy across resizes
+            function seededRandom(seed) {
+                let s = seed % 2147483647;
+                return () => (s = (s * 16807) % 2147483647) / 2147483647;
+            }
+
+            function renderDoodles() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+
+                // Tighter cell size = ~2.5x more doodles on screen
+                const cellSize = w < 640 ? 85 : 105;
+                const cols = Math.ceil(w / cellSize);
+                const rows = Math.ceil(h / cellSize);
+                const rand = seededRandom(42);
+
+                let html = '';
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        // Only skip 8% of cells (previously 25%) for a fuller pattern
+                        if (rand() < 0.08) continue;
+
+                        const jitterX = (rand() - 0.5) * (cellSize * 0.42);
+                        const jitterY = (rand() - 0.5) * (cellSize * 0.42);
+                        const left = Math.round(c * cellSize + cellSize * 0.5 + jitterX);
+                        const top = Math.round(r * cellSize + cellSize * 0.5 + jitterY);
+                        const size = w < 640 ? Math.round(16 + rand() * 8) : Math.round(20 + rand() * 10);
+                        const rotate = Math.round((rand() - 0.5) * 60);
+
+                        const svg = DOODLES[Math.floor(rand() * DOODLES.length)];
+                        const tint = TINTS[Math.floor(rand() * TINTS.length)];
+
+                        html += `
+              <div class="absolute ${tint} transition-transform duration-500"
+                   style="left:${left}px; top:${top}px; width:${size}px; height:${size}px; transform:translate(-50%,-50%) rotate(${rotate}deg);">
+                ${svg}
+              </div>`;
+                    }
+                }
+                container.innerHTML = html;
+            }
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(renderDoodles, 150);
+            });
+
+            renderDoodles();
+        })();
+    </script>
+</body>
+
+</html>
