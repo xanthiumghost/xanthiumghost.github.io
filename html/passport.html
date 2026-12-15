@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kensington Passport • Ghost Industries</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="icon" type="image/x-icon" href="../img/cool.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        indigo: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('geolog_theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) { }
+        })();
+    </script>
+</head>
+
+<body
+    class="invisible bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col antialiased selection:bg-indigo-100 dark:selection:bg-indigo-900 transition-colors duration-200">
+    <!-- RESPONSIVE DOODLE BACKGROUND LAYER -->
+    <div id="doodleBg" aria-hidden="true" class="fixed inset-0 -z-10 pointer-events-none overflow-hidden select-none">
+    </div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header
+        class="bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30 backdrop-blur-md transition-colors duration-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+            <!-- Brand with Ghost Icon -->
+            <a href="home.html" class="flex items-center gap-2.5 shrink-0 group">
+                <div
+                    class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-sm shadow-indigo-200 dark:shadow-indigo-950/60 group-hover:bg-indigo-700 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M12 2C6.477 2 2 6.477 2 12v8.2c0 .65.78.98 1.24.52l2.06-2.06a1 1 0 0 1 1.42 0l2.14 2.14a1 1 0 0 0 1.42 0l1.01-1.01a1 1 0 0 1 1.42 0l1.01 1.01a1 1 0 0 0 1.42 0l2.14-2.14a1 1 0 0 1 1.42 0l2.06 2.06c.46.46 1.24.13 1.24-.52V12c0-5.523-4.477-10-10-10ZM8.25 13a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Zm7.5 0a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" />
+                    </svg>
+                </div>
+                <div>
+                    <span
+                        class="text-base font-bold tracking-tight text-slate-900 dark:text-white block leading-none">JACK
+                        JONES</span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">A Because-I-Had-To
+                        blog!</span>
+                </div>
+            </a>
+
+            <!-- Center Icon Nav Links (Desktop) -->
+            <nav id="desktopNav" aria-label="Primary Navigation"
+                class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+
+                <!-- 1. HOUSE (home.html) -->
+                <a href="home.html" data-page="home.html" title="Home" aria-label="Home"
+                    class="nav-icon-link p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M11.34 2.24a1 1 0 0 1 1.32 0l8.5 7.5A1 1 0 0 1 20.5 11.5H19v8a1.5 1.5 0 0 1-1.5 1.5h-3a1 1 0 0 1-1-1v-4.5a1.5 1.5 0 0 0-3 0V20a1 1 0 0 1-1 1h-3A1.5 1.5 0 0 1 5 19.5v-8H3.5a1 1 0 0 1-.66-1.76l8.5-7.5Z" />
+                    </svg>
+                </a>
+
+                <!-- 2. MAP (logger.html) -->
+                <a href="logger.html" data-page="logger.html" title="Logger" aria-label="Logger"
+                    class="nav-icon-link p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M8.65 3.12a1 1 0 0 1 .78.02l5.14 2.28 5.05-2.16A1 1 0 0 1 21 4.18v14.5a1 1 0 0 1-.61.92l-5.5 2.36a1 1 0 0 1-.8-.01l-5.12-2.27-5.08 2.18A1 1 0 0 1 2.5 20.94V6.44a1 1 0 0 1 .61-.92l5.54-2.4ZM9 5.3v12.56l5 2.22V7.52L9 5.3Z" />
+                    </svg>
+                </a>
+
+                <!-- 3. MESSAGE (chat.html) -->
+                <a href="chat.html" data-page="chat.html" title="Chat" aria-label="Chat"
+                    class="nav-icon-link p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M4.5 3.5A2.5 2.5 0 0 0 2 6v9.5A2.5 2.5 0 0 0 4.5 18h2.25v2.75a.75.75 0 0 0 1.24.57L11.83 18h7.67a2.5 2.5 0 0 0 2.5-2.5V6a2.5 2.5 0 0 0-2.5-2.5h-15ZM7 8.75a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 7 8.75Zm.75 2.75a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5h-5.5Z" />
+                    </svg>
+                </a>
+
+                <!-- 4. BOOK (chronicles.html & chapter.html) -->
+                <a href="chronicles.html" data-page="chronicles.html,chapter.html,chapters.html" title="Chronicles"
+                    aria-label="Chronicles"
+                    class="nav-icon-link p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M6.5 2.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5H19a1 1 0 0 0 1-1v-17a1 1 0 0 0-1-1H6.5ZM6 18.5c0-.55.45-1 1-1h11v2H7a1 1 0 0 1-1-1ZM8.75 6.5A.75.75 0 0 1 9.5 5.75h6a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1-.75-.75Zm.75 2.75a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5h-4Z" />
+                    </svg>
+                </a>
+
+                <!-- 5. FLOPPY DISK (stash.html) -->
+                <a href="stash.html" data-page="stash.html" title="Stash" aria-label="Stash"
+                    class="nav-icon-link p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.83a2 2 0 0 0-.59-1.42l-2.82-2.82A2 2 0 0 0 16.17 3H5Zm2.5 2h7v4h-7V5Zm4.5 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                    </svg>
+                </a>
+
+                <!-- 6. AIRPLANE (passport.html) -->
+                <a href="passport.html" data-page="passport.html" title="Passport" aria-label="Passport"
+                    class="nav-icon-link p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-900 hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M21 15.5v-1.8l-7.5-4.7V4a1.5 1.5 0 0 0-3 0v5L3 13.7v1.8l7.5-2.3v5.3L8.5 20v1.5l3.5-1 3.5 1V20l-2-1.5v-5.3l7.5 2.3Z" />
+                    </svg>
+                </a>
+
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2">
+                <div
+                    class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/70 border border-amber-200/80 dark:border-amber-800/70">
+                    <span class="text-xs leading-none">🐸</span>
+                    <span class="text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300">1 🐸 = $10
+                        USD</span>
+                </div>
+
+                <button id="themeToggleBtn" type="button" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"
+                    class="w-9 h-9 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition active:scale-95">
+                    <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                    <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Icon Navigation Bar -->
+        <nav id="mobileNav" aria-label="Mobile Navigation"
+            class="md:hidden border-t border-slate-200/70 dark:border-slate-800 px-3 py-1.5 flex items-center justify-around gap-1 bg-white/95 dark:bg-slate-900/95">
+
+            <!-- 1. HOUSE -->
+            <a href="home.html" data-page="home.html" aria-label="Home"
+                class="mobile-nav-icon-link flex-1 flex items-center justify-center py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M11.34 2.24a1 1 0 0 1 1.32 0l8.5 7.5A1 1 0 0 1 20.5 11.5H19v8a1.5 1.5 0 0 1-1.5 1.5h-3a1 1 0 0 1-1-1v-4.5a1.5 1.5 0 0 0-3 0V20a1 1 0 0 1-1 1h-3A1.5 1.5 0 0 1 5 19.5v-8H3.5a1 1 0 0 1-.66-1.76l8.5-7.5Z" />
+                </svg>
+            </a>
+
+            <!-- 2. MAP -->
+            <a href="logger.html" data-page="logger.html" aria-label="Logger"
+                class="mobile-nav-icon-link flex-1 flex items-center justify-center py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M8.65 3.12a1 1 0 0 1 .78.02l5.14 2.28 5.05-2.16A1 1 0 0 1 21 4.18v14.5a1 1 0 0 1-.61.92l-5.5 2.36a1 1 0 0 1-.8-.01l-5.12-2.27-5.08 2.18A1 1 0 0 1 2.5 20.94V6.44a1 1 0 0 1 .61-.92l5.54-2.4ZM9 5.3v12.56l5 2.22V7.52L9 5.3Z" />
+                </svg>
+            </a>
+
+            <!-- 3. MESSAGE -->
+            <a href="chat.html" data-page="chat.html" aria-label="Chat"
+                class="mobile-nav-icon-link flex-1 flex items-center justify-center py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M4.5 3.5A2.5 2.5 0 0 0 2 6v9.5A2.5 2.5 0 0 0 4.5 18h2.25v2.75a.75.75 0 0 0 1.24.57L11.83 18h7.67a2.5 2.5 0 0 0 2.5-2.5V6a2.5 2.5 0 0 0-2.5-2.5h-15ZM7 8.75a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 7 8.75Zm.75 2.75a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5h-5.5Z" />
+                </svg>
+            </a>
+
+            <!-- 4. BOOK -->
+            <a href="chronicles.html" data-page="chronicles.html,chapter.html,chapters.html" aria-label="Chronicles"
+                class="mobile-nav-icon-link flex-1 flex items-center justify-center py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M6.5 2.5A2.5 2.5 0 0 0 4 5v14a2.5 2.5 0 0 0 2.5 2.5H19a1 1 0 0 0 1-1v-17a1 1 0 0 0-1-1H6.5ZM6 18.5c0-.55.45-1 1-1h11v2H7a1 1 0 0 1-1-1ZM8.75 6.5A.75.75 0 0 1 9.5 5.75h6a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1-.75-.75Zm.75 2.75a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5h-4Z" />
+                </svg>
+            </a>
+
+            <!-- 5. FLOPPY DISK -->
+            <a href="stash.html" data-page="stash.html" aria-label="Stash"
+                class="mobile-nav-icon-link flex-1 flex items-center justify-center py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                        d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.83a2 2 0 0 0-.59-1.42l-2.82-2.82A2 2 0 0 0 16.17 3H5Zm2.5 2h7v4h-7V5Zm4.5 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                </svg>
+            </a>
+
+            <!-- 6. AIRPLANE -->
+            <a href="passport.html" data-page="passport.html" aria-label="Passport"
+                class="mobile-nav-icon-link flex-1 flex items-center justify-center py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M21 15.5v-1.8l-7.5-4.7V4a1.5 1.5 0 0 0-3 0v5L3 13.7v1.8l7.5-2.3v5.3L8.5 20v1.5l3.5-1 3.5 1V20l-2-1.5v-5.3l7.5 2.3Z" />
+                </svg>
+            </a>
+
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col gap-10">
+
+        <!-- MINISTRY OF SILLY BORDERS HERO -->
+        <section class="flex flex-col gap-5 border-b border-slate-200/80 dark:border-slate-800 pb-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <span
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70">
+                    Ministry of Imaginary Borders &bull; PunkLand Kensington
+                </span>
+
+                <!-- Live Gold Frog Exchange Rate Pill -->
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+                    <span class="text-slate-400">EXCHANGE RATE:</span>
+                    <span class="font-bold text-amber-600 dark:text-amber-400">1 Gold Frog (🐸) = $10.00 USD</span>
+                </div>
+            </div>
+
+            <div class="max-w-3xl">
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    Citizenship by Investment: The Royal Kensington Passport.
+                </h1>
+                <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Tired of filling out customs forms? Skip the embassy queues at 121 Coolville and acquire a legally
+                    questionable
+                    booklet stamped with genuine potato ink. Priced transparently in <strong
+                        class="text-amber-600 dark:text-amber-400">Gold Frogs</strong>.
+                </p>
+            </div>
+
+            <!-- HENLEY PASSPORT INDEX SATIRE BANNER -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Global Rank</span>
+                    <span
+                        class="text-xl sm:text-2xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400 mt-1 block">#199
+                        ½</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Right below Atlantis</span>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Processing
+                        Time</span>
+                    <span
+                        class="text-xl sm:text-2xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 mt-1 block">4
+                        Mins</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">While the glue dries</span>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Biometric
+                        Chip</span>
+                    <span
+                        class="text-xl sm:text-2xl font-extrabold font-mono text-sky-600 dark:text-sky-400 mt-1 block">Dorito</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Cool Ranch encrypted</span>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Extradition</span>
+                    <span
+                        class="text-xl sm:text-2xl font-extrabold font-mono text-rose-600 dark:text-rose-400 mt-1 block">Maybe</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Depends on bribe size</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOUR PASSPORT TIERS IN GRID FORMAT (CHEAPEST TO MOST EXPENSIVE) -->
+        <section aria-labelledby="tiersHeading" class="flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 id="tiersHeading"
+                        class="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                        Diplomatic Tiers (Sorted: Cheapest &rarr; Most Expensive)
+                    </h2>
+                </div>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">All prices in Gold Frogs (1 🐸 =
+                    $10)</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+
+                <!-- TIER 1: CHEAPEST (3 GOLD FROGS = $30) -->
+                <article
+                    class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                Tier I &bull; Paper
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">#01</span>
+                        </div>
+
+                        <!-- Visa-Free Power Score -->
+                        <div
+                            class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Visa-Free
+                                Access</span>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span class="text-3xl font-extrabold font-mono text-slate-900 dark:text-white">0</span>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">countries</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                                Valid only inside your own living room and two adjacent hallways.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">The Cardboard Flyer</h3>
+                            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-slate-400 font-bold">&bull;</span>
+                                    <span>Printed on leftover cereal box</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-slate-400 font-bold">&bull;</span>
+                                    <span>Border agents will laugh politely</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-slate-400 font-bold">&bull;</span>
+                                    <span>Includes 1 free bus transfer</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400">3
+                                    🐸</span>
+                                <span class="text-[11px] font-semibold text-slate-500">Gold Frogs</span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">($30 USD)</span>
+                        </div>
+                        <button type="button" data-tier="The Cardboard Flyer" data-frogs="3" data-countries="0"
+                            class="apply-tier-btn w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white active:scale-95 transition cursor-pointer">
+                            Mint Cardboard Booklet
+                        </button>
+                    </div>
+                </article>
+
+                <!-- TIER 2: SECOND CHEAPEST (15 GOLD FROGS = $150) -->
+                <article
+                    class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 shadow-sm hover:border-sky-400 dark:hover:border-sky-600 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300">
+                                Tier II &bull; Tourist
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">#02</span>
+                        </div>
+
+                        <!-- Visa-Free Power Score -->
+                        <div
+                            class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-800/60">
+                            <span
+                                class="block text-[10px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Visa-Free
+                                Access</span>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span class="text-3xl font-extrabold font-mono text-sky-700 dark:text-sky-300">12</span>
+                                <span class="text-xs font-semibold text-sky-600/80 dark:text-sky-400">countries</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
+                                Includes Sealand, 4 roundabouts, and an abandoned oil rig.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Coolville Resident</h3>
+                            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-sky-500 font-bold">&bull;</span>
+                                    <span>Laminated in genuine cling wrap</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-sky-500 font-bold">&bull;</span>
+                                    <span>Visa-on-arrival at local taco trucks</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-sky-500 font-bold">&bull;</span>
+                                    <span>Holographic sticker of a pigeon</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400">15
+                                    🐸</span>
+                                <span class="text-[11px] font-semibold text-slate-500">Gold Frogs</span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">($150 USD)</span>
+                        </div>
+                        <button type="button" data-tier="Coolville Resident" data-frogs="15" data-countries="12"
+                            class="apply-tier-btn w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white active:scale-95 transition cursor-pointer">
+                            Claim Resident Tier
+                        </button>
+                    </div>
+                </article>
+
+                <!-- TIER 3: THIRD MOST EXPENSIVE (85 GOLD FROGS = $850) -->
+                <article
+                    class="group bg-white dark:bg-slate-900 rounded-3xl border-2 border-indigo-500/80 dark:border-indigo-600/80 p-5 shadow-md hover:shadow-lg transition-all flex flex-col justify-between gap-5 relative">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">
+                                Tier III &bull; Popular
+                            </span>
+                            <span class="font-mono text-xs text-indigo-500 font-bold">#03</span>
+                        </div>
+
+                        <!-- Visa-Free Power Score -->
+                        <div
+                            class="p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/70">
+                            <span
+                                class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Visa-Free
+                                Access</span>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span
+                                    class="text-3xl font-extrabold font-mono text-indigo-700 dark:text-indigo-300">147</span>
+                                <span
+                                    class="text-xs font-semibold text-indigo-600/80 dark:text-indigo-400">countries</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
+                                Walk straight past customs while maintaining aggressive eye contact.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">PunkLand Envoy</h3>
+                            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-500 font-bold">&bull;</span>
+                                    <span>Embossed faux-leather ghost crest</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-500 font-bold">&bull;</span>
+                                    <span>Priority boarding on imaginary flights</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-indigo-500 font-bold">&bull;</span>
+                                    <span>Immunity from library late fees</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400">85
+                                    🐸</span>
+                                <span class="text-[11px] font-semibold text-slate-500">Gold Frogs</span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">($850 USD)</span>
+                        </div>
+                        <button type="button" data-tier="PunkLand Envoy" data-frogs="85" data-countries="147"
+                            class="apply-tier-btn w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-200 dark:shadow-indigo-950/60 active:scale-95 transition cursor-pointer">
+                            Obtain Envoy Passport
+                        </button>
+                    </div>
+                </article>
+
+                <!-- TIER 4: MOST EXPENSIVE (500 GOLD FROGS = $5,000) -->
+                <article
+                    class="group bg-gradient-to-b from-amber-50/70 via-white to-white dark:from-amber-950/30 dark:via-slate-900 dark:to-slate-900 rounded-3xl border border-amber-300 dark:border-amber-700/80 p-5 shadow-sm hover:border-amber-500 hover:shadow-md transition-all flex flex-col justify-between gap-5">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/70">
+                                Tier IV &bull; Sovereign
+                            </span>
+                            <span class="font-mono text-xs text-amber-600 dark:text-amber-400 font-bold">#04</span>
+                        </div>
+
+                        <!-- Visa-Free Power Score -->
+                        <div
+                            class="p-3.5 rounded-2xl bg-amber-100/60 dark:bg-amber-950/60 border border-amber-300/70 dark:border-amber-800/70">
+                            <span
+                                class="block text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Visa-Free
+                                Access</span>
+                            <div class="flex items-baseline gap-1.5 mt-0.5">
+                                <span
+                                    class="text-3xl font-extrabold font-mono text-amber-700 dark:text-amber-300">214</span>
+                                <span
+                                    class="text-xs font-semibold text-amber-700/80 dark:text-amber-400">countries</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">
+                                Every UN member state, the Moon, and IKEA after closing hours.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">Supreme Archduke</h3>
+                            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-500 font-bold">&bull;</span>
+                                    <span>Pages forged from 24k gold leaf</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-500 font-bold">&bull;</span>
+                                    <span>Full diplomatic immunity for bad jokes</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-500 font-bold">&bull;</span>
+                                    <span>Free chauffeur in a 2004 Honda Civic</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-amber-200/70 dark:border-amber-800/50 flex flex-col gap-3">
+                        <div class="flex items-baseline justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-2xl font-extrabold font-mono text-amber-600 dark:text-amber-400">500
+                                    🐸</span>
+                                <span class="text-[11px] font-semibold text-slate-500">Gold Frogs</span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">($5,000 USD)</span>
+                        </div>
+                        <button type="button" data-tier="Supreme Archduke" data-frogs="500" data-countries="214"
+                            class="apply-tier-btn w-full py-2.5 px-4 rounded-2xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white shadow-sm active:scale-95 transition cursor-pointer">
+                            Crown Me Archduke
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SATIRE FINE PRINT DISCLAIMER -->
+        <section
+            class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Official Consular Warning</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Presenting a Kensington Passport at Heathrow, JFK, or any international border will result in
+                    immediate
+                    confiscation of your Gold Frogs and a very long afternoon in secondary inspection.
+                </p>
+            </div>
+            <span class="font-mono text-[11px] text-slate-400 shrink-0">FORM K-121 &bull; REV 2026</span>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 mt-12">
+        <div
+            class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex items-center justify-center text-center text-xs text-slate-500 dark:text-slate-400">
+            <p class="inline-flex items-center justify-center gap-2">
+                <span>United as One, Divided by Zero.</span>
+                <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path
+                        d="M12 2.5C6.753 2.5 2.5 6.753 2.5 12v8.1c0 .55.66.82 1.05.44l2.1-2.1a.9.9 0 0 1 1.27 0l2.18 2.18a.9.9 0 0 0 1.27 0l1-1a.9.9 0 0 1 1.27 0l1 1a.9.9 0 0 0 1.27 0l2.18-2.18a.9.9 0 0 1 1.27 0l2.1 2.1c.39.38 1.05.11 1.05-.44V12c0-5.247-4.253-9.5-9.5-9.5Z" />
+                    <circle cx="8.5" cy="10.75" r="2" />
+                    <circle cx="15.5" cy="10.75" r="2" />
+                </svg>
+            </p>
+        </div>
+    </footer>
+
+    <!-- SATIRE PASSPORT APPLICATION MODAL -->
+    <div id="applyModal"
+        class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div>
+                    <span
+                        class="text-[10px] font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 font-bold">
+                        Kensington Naturalization Bureau
+                    </span>
+                    <h3 id="modalTierTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Apply for
+                        Passport</h3>
+                </div>
+                <button id="closeApplyModalBtn" type="button"
+                    class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
+                    Close
+                </button>
+            </div>
+
+            <div
+                class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/70 flex items-center justify-between text-xs">
+                <div>
+                    <span class="block text-slate-500 dark:text-slate-400">Due at Consular Desk</span>
+                    <span id="modalFrogCost"
+                        class="text-lg font-extrabold font-mono text-amber-700 dark:text-amber-300">0 🐸</span>
+                </div>
+                <div class="text-right">
+                    <span class="block text-slate-500 dark:text-slate-400">USD Equivalent</span>
+                    <span id="modalUsdCost" class="text-sm font-bold font-mono text-slate-800 dark:text-slate-200">$0
+                        USD</span>
+                </div>
+            </div>
+
+            <form id="passportApplicationForm" class="flex flex-col gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Alias / Noble
+                        Title</label>
+                    <input id="applicantName" type="text" required placeholder="e.g. Baron Von Coolville"
+                        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">First
+                        Destination</label>
+                    <input id="applicantDest" type="text" required placeholder="e.g. Sealand or the fridge"
+                        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:border-indigo-500" />
+                </div>
+                <button type="submit"
+                    class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm active:scale-95 transition cursor-pointer mt-1">
+                    Pay in Gold Frogs &amp; Print Booklet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast"
+        class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-300 max-w-sm">
+        <div
+            class="bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-xl border border-slate-700/60">
+            <span id="toastMsg">Approved!</span>
+        </div>
+    </div>
+
+    <!-- FIREBASE AUTH & INTERACTION LOGIC -->
+    <script type="module">
+        import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import {getAuth, onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyDXcFNqqZQgczmkAfyeMXoGchYJFV4eEXI",
+            authDomain: "geolog-notes.firebaseapp.com",
+            projectId: "geolog-notes",
+            storageBucket: "geolog-notes.firebasestorage.app",
+            messagingSenderId: "372677806663",
+            appId: "1:372677806663:web:66b800ddb0430696b8bf62",
+            measurementId: "G-SCE7SYS30T"
+        };
+
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const applyModal = document.getElementById('applyModal');
+        const closeApplyModalBtn = document.getElementById('closeApplyModalBtn');
+        const modalTierTitle = document.getElementById('modalTierTitle');
+        const modalFrogCost = document.getElementById('modalFrogCost');
+        const modalUsdCost = document.getElementById('modalUsdCost');
+        const passportApplicationForm = document.getElementById('passportApplicationForm');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        let selectedTier = null;
+
+        function showToast(msg) {
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3600);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {localStorage.setItem('geolog_theme', isDark ? 'dark' : 'light');} catch (e) { }
+        });
+
+        // Open Satire Application Modal
+        document.querySelectorAll('.apply-tier-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const tier = btn.dataset.tier;
+                const frogs = Number(btn.dataset.frogs);
+                const countries = btn.dataset.countries;
+                selectedTier = {tier, frogs, countries};
+
+                modalTierTitle.textContent = `${tier} (${countries} countries)`;
+                modalFrogCost.textContent = `${frogs} 🐸 Gold Frogs`;
+                modalUsdCost.textContent = `$${(frogs * 10).toLocaleString()} USD`;
+                applyModal.classList.remove('hidden');
+            });
+        });
+
+        closeApplyModalBtn.addEventListener('click', () => {
+            applyModal.classList.add('hidden');
+        });
+
+        passportApplicationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('applicantName').value.trim();
+            applyModal.classList.add('hidden');
+            e.target.reset();
+            if (selectedTier) {
+                showToast(`Stamped! ${name} is now a ${selectedTier.tier} (${selectedTier.frogs} 🐸 deducted).`);
+            }
+        });
+
+        // Auth Check
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = getAuth(app);
+        onAuthStateChanged(auth, (user) => {
+            if (!user || user.isAnonymous) {
+                window.location.replace('../index.html');
+                return;
+            }
+            document.body.classList.remove('invisible');
+        });
+    </script>
+
+    <!-- AUTO-HIGHLIGHT ACTIVE NAVBAR ICON -->
+    <script>
+        (function highlightActiveNav() {
+            const currentFile = window.location.pathname.split('/').pop() || 'home.html';
+
+            document.querySelectorAll('.nav-icon-link').forEach((link) => {
+                const targets = (link.dataset.page || '').split(',');
+                if (targets.includes(currentFile)) {
+                    link.className = 'nav-icon-link p-2 rounded-lg bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-icon-link').forEach((link) => {
+                const targets = (link.dataset.page || '').split(',');
+                if (targets.includes(currentFile)) {
+                    link.className = 'mobile-nav-icon-link flex-1 flex items-center justify-center py-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 transition';
+                }
+            });
+        })();
+    </script>
+
+    <!-- DOODLE BACKGROUND SCRIPT -->
+    <script>
+        (function () {
+            const container = document.getElementById('doodleBg');
+            if (!container) return;
+
+            const DOODLES = [
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 2.5C6.753 2.5 2.5 6.753 2.5 12v8.1c0 .55.66.82 1.05.44l2.1-2.1a.9.9 0 0 1 1.27 0l2.18 2.18a.9.9 0 0 0 1.27 0l1-1a.9.9 0 0 1 1.27 0l1 1a.9.9 0 0 0 1.27 0l2.18-2.18a.9.9 0 0 1 1.27 0l2.1 2.1c.39.38 1.05.11 1.05-.44V12c0-5.247-4.253-9.5-9.5-9.5Z"/><circle cx="8.5" cy="10.75" r="1.5"/><circle cx="15.5" cy="10.75" r="1.5"/></svg>`,
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>`,
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3Z"/></svg>`,
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M7.5 8.5h9m-9 3.5H13m-8.5 6.5 2.7-2.2h10.3a2.5 2.5 0 0 0 2.5-2.5v-6A2.5 2.5 0 0 0 17.5 5h-11A2.5 2.5 0 0 0 4 7.5v6c0 .9.48 1.7 1.2 2.14L4.5 18.5Z"/></svg>`,
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M3 15c2.5-4 4.5-4 7 0s4.5 4 7 0 4-3 4-3"/></svg>`,
+                `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M3 11.5 20.5 4 15 20.5l-3.8-5.7L3 11.5Zm8.2 3.3L20.5 4"/></svg>`
+            ];
+
+            const TINTS = [
+                'text-indigo-500/[0.08] dark:text-indigo-400/[0.08]',
+                'text-sky-500/[0.08] dark:text-sky-400/[0.08]',
+                'text-emerald-500/[0.08] dark:text-emerald-400/[0.08]',
+                'text-amber-500/[0.08] dark:text-amber-400/[0.08]',
+                'text-slate-400/[0.11] dark:text-slate-500/[0.10]'
+            ];
+
+            function seededRandom(seed) {
+                let s = seed % 2147483647;
+                return () => (s = (s * 16807) % 2147483647) / 2147483647;
+            }
+
+            function renderDoodles() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const cellSize = w < 640 ? 85 : 105;
+                const cols = Math.ceil(w / cellSize);
+                const rows = Math.ceil(h / cellSize);
+                const rand = seededRandom(42);
+
+                let html = '';
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        if (rand() < 0.08) continue;
+                        const jitterX = (rand() - 0.5) * (cellSize * 0.42);
+                        const jitterY = (rand() - 0.5) * (cellSize * 0.42);
+                        const left = Math.round(c * cellSize + cellSize * 0.5 + jitterX);
+                        const top = Math.round(r * cellSize + cellSize * 0.5 + jitterY);
+                        const size = w < 640 ? Math.round(16 + rand() * 8) : Math.round(20 + rand() * 10);
+                        const rotate = Math.round((rand() - 0.5) * 60);
+                        const svg = DOODLES[Math.floor(rand() * DOODLES.length)];
+                        const tint = TINTS[Math.floor(rand() * TINTS.length)];
+
+                        html += `
+              <div class="absolute ${tint} transition-transform duration-500"
+                   style="left:${left}px; top:${top}px; width:${size}px; height:${size}px; transform:translate(-50%,-50%) rotate(${rotate}deg);">
+                ${svg}
+              </div>`;
+                    }
+                }
+                container.innerHTML = html;
+            }
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(renderDoodles, 150);
+            });
+
+            renderDoodles();
+        })();
+    </script>
+</body>
+
+</html>
