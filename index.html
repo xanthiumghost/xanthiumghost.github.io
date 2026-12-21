@@ -13,6 +13,7 @@
         rel="stylesheet" />
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -23,22 +24,50 @@
             },
         };
     </script>
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('geolog_theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body
-    class="min-h-screen bg-stone-100 text-stone-900 flex flex-col antialiased selection:bg-stone-900 selection:text-stone-100">
+    class="min-h-screen bg-stone-100 dark:bg-zinc-950 text-stone-900 dark:text-zinc-100 flex flex-col antialiased selection:bg-stone-900 selection:text-stone-100 dark:selection:bg-zinc-100 dark:selection:text-zinc-950 transition-colors duration-200">
+    <!-- Top Bar with Theme Toggle -->
+    <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-end">
+        <button id="themeToggleBtn" type="button" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"
+            class="w-10 h-10 rounded-xl flex items-center justify-center bg-white dark:bg-zinc-900 text-stone-700 dark:text-amber-300 hover:bg-stone-200/80 dark:hover:bg-zinc-800 border border-stone-200 dark:border-zinc-800 shadow-sm transition active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+        </button>
+    </header>
+
     <main
-        class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col justify-center gap-8 sm:gap-10">
+        class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-14 flex flex-col justify-center gap-8 sm:gap-10">
         <!-- Large Heading -->
         <header class="text-center flex flex-col items-center gap-3">
-            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-stone-500">
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-stone-500 dark:text-zinc-400">
                 Portal Switchboard
             </span>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-stone-900 leading-none">
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-stone-900 dark:text-white leading-none">
                 Choose Your Site
             </h1>
-            <p class="text-sm sm:text-base text-stone-600 max-w-xl">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder copy for quick editing.
+            <p class="text-sm sm:text-base text-stone-600 dark:text-zinc-400 max-w-xl">
+                We have many choices as you can see...!
             </p>
         </header>
 
@@ -56,7 +85,7 @@
                         Hacker Node
                     </h2>
                     <p class="font-mono text-xs text-green-400/75 leading-relaxed line-clamp-3">
-                        Lorem ipsum dolor sit amet, dummy terminal launcher text.
+                        Because we love green text on black.
                     </p>
                 </div>
                 <div class="font-mono text-xs font-bold text-green-300 flex items-center justify-between">
@@ -67,17 +96,17 @@
 
             <!-- 2. Fiction Portal Tile -->
             <a href="PunkLand/fiction.html"
-                class="group aspect-square w-full rounded-3xl bg-slate-900 text-indigo-100 border border-indigo-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-lg hover:border-indigo-400 hover:-translate-y-0.5 transition-all">
+                class="group aspect-square w-full rounded-3xl bg-slate-900 dark:bg-slate-950 text-indigo-100 border border-indigo-500/40 dark:border-indigo-500/50 p-5 sm:p-6 flex flex-col justify-between shadow-lg hover:border-indigo-400 hover:-translate-y-0.5 transition-all">
                 <div class="flex items-center justify-between font-mono text-[11px] text-indigo-300/80">
                     <span>02 // FICTION</span>
                     <span>◢◤</span>
                 </div>
                 <div class="flex flex-col gap-1.5">
                     <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                        Fiction Site
+                        PunkLand
                     </h2>
                     <p class="text-xs text-indigo-200/80 leading-relaxed line-clamp-3">
-                        Consectetur adipiscing elit, dummy chronicles and yaps copy.
+                        A real place
                     </p>
                 </div>
                 <div class="text-xs font-bold text-indigo-300 flex items-center justify-between">
@@ -88,20 +117,20 @@
 
             <!-- 3. Wedding Tile -->
             <a href="PixArd/wedding.html"
-                class="group aspect-square w-full rounded-3xl bg-[#f3eddd] text-[#4f6245] border-2 border-[#a9b08a] p-5 sm:p-6 flex flex-col justify-between shadow-lg hover:border-[#657b59] hover:-translate-y-0.5 transition-all">
-                <div class="flex items-center justify-between font-mono text-[11px] text-[#657b59]">
+                class="group aspect-square w-full rounded-3xl bg-[#f3eddd] dark:bg-[#272c23] text-[#4f6245] dark:text-[#d8dec7] border-2 border-[#a9b08a] dark:border-[#657b59] p-5 sm:p-6 flex flex-col justify-between shadow-lg hover:border-[#657b59] dark:hover:border-[#a9b08a] hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between font-mono text-[11px] text-[#657b59] dark:text-[#a9b08a]">
                     <span>03 // WEDDING</span>
                     <span>&#10047;</span>
                 </div>
                 <div class="flex flex-col gap-1.5">
-                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#4f6245]">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#4f6245] dark:text-[#edf1e1]">
                         Wedding
                     </h2>
-                    <p class="text-xs text-[#616b59] leading-relaxed line-clamp-3">
-                        Sed do eiusmod tempor, placeholder save-the-date tile text.
+                    <p class="text-xs text-[#616b59] dark:text-[#b6be9f] leading-relaxed line-clamp-3">
+                        Da... Da... tada...
                     </p>
                 </div>
-                <div class="text-xs font-bold text-[#4f6245] flex items-center justify-between">
+                <div class="text-xs font-bold text-[#4f6245] dark:text-[#d8dec7] flex items-center justify-between">
                     <span>Enter</span>
                     <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </div>
@@ -109,28 +138,41 @@
 
             <!-- 4. Dummy Fourth Tile (Under Construction) -->
             <a href="construction.html" aria-disabled="true"
-                class="group aspect-square w-full rounded-3xl bg-amber-50 text-amber-950 border-2 border-dashed border-amber-400 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-amber-600 hover:-translate-y-0.5 transition-all">
-                <div class="flex items-center justify-between font-mono text-[11px] text-amber-700">
+                class="group aspect-square w-full rounded-3xl bg-amber-50 dark:bg-amber-950/35 text-amber-950 dark:text-amber-100 border-2 border-dashed border-amber-400 dark:border-amber-600/70 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-amber-600 dark:hover:border-amber-400 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between font-mono text-[11px] text-amber-700 dark:text-amber-300">
                     <span>04 // WIP</span>
-                    <span class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 font-bold">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-200/80 dark:bg-amber-900/80 text-amber-900 dark:text-amber-200 font-bold">
                         Soon
                     </span>
                 </div>
                 <div class="flex flex-col gap-1.5">
-                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-amber-950">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-amber-950 dark:text-amber-100">
                         Under Construction
                     </h2>
-                    <p class="text-xs text-amber-800/85 leading-relaxed line-clamp-3">
+                    <p class="text-xs text-amber-800/85 dark:text-amber-200/75 leading-relaxed line-clamp-3">
                         Ut enim ad minim veniam, dummy fourth file placeholder.
                     </p>
                 </div>
-                <div class="font-mono text-xs font-bold text-amber-800 flex items-center justify-between">
+                <div class="font-mono text-xs font-bold text-amber-800 dark:text-amber-300 flex items-center justify-between">
                     <span>construction.html</span>
                     <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </div>
             </a>
         </section>
     </main>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('themeToggleBtn');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                try {
+                    localStorage.setItem('geolog_theme', isDark ? 'dark' : 'light');
+                } catch (e) { }
+            });
+        })();
+    </script>
 </body>
 
 </html>
