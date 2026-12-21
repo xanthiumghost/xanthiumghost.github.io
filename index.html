@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose Your Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+
+<body
+    class="min-h-screen bg-stone-100 text-stone-900 flex flex-col antialiased selection:bg-stone-900 selection:text-stone-100">
+    <main
+        class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col justify-center gap-8 sm:gap-10">
+        <!-- Large Heading -->
+        <header class="text-center flex flex-col items-center gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-stone-500">
+                Portal Switchboard
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-stone-900 leading-none">
+                Choose Your Site
+            </h1>
+            <p class="text-sm sm:text-base text-stone-600 max-w-xl">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Placeholder copy for quick editing.
+            </p>
+        </header>
+
+        <!-- 4 Square Tiles Grid (Mobile-First) -->
+        <section aria-label="Site Tiles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- 1. Hacker Tools Tile -->
+            <a href="H4CK3R/hack.html"
+                class="group aspect-square w-full rounded-3xl bg-black text-green-400 border border-green-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-lg hover:border-green-400 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between font-mono text-[11px] text-green-500/80">
+                    <span>01 // TOOLS</span>
+                    <span>&gt;_</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <h2 class="font-mono text-xl sm:text-2xl font-extrabold tracking-tight text-green-400">
+                        Hacker Node
+                    </h2>
+                    <p class="font-mono text-xs text-green-400/75 leading-relaxed line-clamp-3">
+                        Lorem ipsum dolor sit amet, dummy terminal launcher text.
+                    </p>
+                </div>
+                <div class="font-mono text-xs font-bold text-green-300 flex items-center justify-between">
+                    <span>Enter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+            <!-- 2. Fiction Portal Tile -->
+            <a href="PunkLand/fiction.html"
+                class="group aspect-square w-full rounded-3xl bg-slate-900 text-indigo-100 border border-indigo-500/40 p-5 sm:p-6 flex flex-col justify-between shadow-lg hover:border-indigo-400 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between font-mono text-[11px] text-indigo-300/80">
+                    <span>02 // FICTION</span>
+                    <span>◢◤</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                        Fiction Site
+                    </h2>
+                    <p class="text-xs text-indigo-200/80 leading-relaxed line-clamp-3">
+                        Consectetur adipiscing elit, dummy chronicles and yaps copy.
+                    </p>
+                </div>
+                <div class="text-xs font-bold text-indigo-300 flex items-center justify-between">
+                    <span>Enter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+            <!-- 3. Wedding Tile -->
+            <a href="PixArd/wedding.html"
+                class="group aspect-square w-full rounded-3xl bg-[#f3eddd] text-[#4f6245] border-2 border-[#a9b08a] p-5 sm:p-6 flex flex-col justify-between shadow-lg hover:border-[#657b59] hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between font-mono text-[11px] text-[#657b59]">
+                    <span>03 // WEDDING</span>
+                    <span>&#10047;</span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#4f6245]">
+                        Wedding
+                    </h2>
+                    <p class="text-xs text-[#616b59] leading-relaxed line-clamp-3">
+                        Sed do eiusmod tempor, placeholder save-the-date tile text.
+                    </p>
+                </div>
+                <div class="text-xs font-bold text-[#4f6245] flex items-center justify-between">
+                    <span>Enter</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+
+            <!-- 4. Dummy Fourth Tile (Under Construction) -->
+            <a href="construction.html" aria-disabled="true"
+                class="group aspect-square w-full rounded-3xl bg-amber-50 text-amber-950 border-2 border-dashed border-amber-400 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-amber-600 hover:-translate-y-0.5 transition-all">
+                <div class="flex items-center justify-between font-mono text-[11px] text-amber-700">
+                    <span>04 // WIP</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 font-bold">
+                        Soon
+                    </span>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-amber-950">
+                        Under Construction
+                    </h2>
+                    <p class="text-xs text-amber-800/85 leading-relaxed line-clamp-3">
+                        Ut enim ad minim veniam, dummy fourth file placeholder.
+                    </p>
+                </div>
+                <div class="font-mono text-xs font-bold text-amber-800 flex items-center justify-between">
+                    <span>construction.html</span>
+                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                </div>
+            </a>
+        </section>
+    </main>
+</body>
+
+</html>
