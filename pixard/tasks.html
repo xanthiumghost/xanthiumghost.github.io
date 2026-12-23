@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Orbitron:wght@400..900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f3eddd;
+            --sage: #a9b08a;
+            --olive: #657b59;
+            --olive-dark: #4f6245;
+            --surface: rgba(255, 253, 248, 0.92);
+            --border: rgba(169, 176, 138, 0.45);
+            --text: #2d3328;
+            --muted: #616b59;
+            --save-bg: rgba(101, 123, 89, 0.14);
+            --save-text: #465a3c;
+            --save-border: #a9b08a;
+            --over-bg: #fdf0ee;
+            --over-text: #9e322e;
+            --over-border: #e6b8b5;
+            --neutral-bg: rgba(243, 237, 221, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Emilys Candy", serif;
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: linear-gradient(155deg, #f3eddd 0%, #ede8d5 48%, #dbe0cc 100%);
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            background-repeat: repeat;
+            background-size: 280px 280px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23657b59' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Chapel --%3E%3Cg transform='translate(24,22)'%3E%3Cpath d='M22 10 L22 2 M18 6 L26 6'/%3E%3Cpath d='M22 10 L8 26 L36 26 Z'/%3E%3Crect x='10' y='26' width='24' height='22'/%3E%3Cpath d='M18 48 V38 a4 4 0 0 1 8 0 V48'/%3E%3Ccircle cx='22' cy='21' r='2'/%3E%3C/g%3E%3C!-- Flower --%3E%3Cg transform='translate(175,30)'%3E%3Ccircle cx='20' cy='20' r='3.5'/%3E%3Ccircle cx='20' cy='11' r='4.5'/%3E%3Ccircle cx='20' cy='29' r='4.5'/%3E%3Ccircle cx='11' cy='20' r='4.5'/%3E%3Ccircle cx='29' cy='20' r='4.5'/%3E%3Cpath d='M20 34 V48 M20 42 Q26 39 28 34'/%3E%3C/g%3E%3C!-- Wedding Rings --%3E%3Cg transform='translate(105,120)'%3E%3Ccircle cx='16' cy='20' r='10'/%3E%3Ccircle cx='28' cy='20' r='10'/%3E%3Cpath d='M22 7 L25 3 L28 7 L25 10 Z'/%3E%3C/g%3E%3C!-- Olive Sprig --%3E%3Cg transform='translate(20,175) rotate(-18)'%3E%3Cpath d='M6 40 Q26 24 48 6'/%3E%3Cpath d='M18 30 Q14 20 22 18 Q26 25 18 30 Z'/%3E%3Cpath d='M28 22 Q38 22 36 30 Q29 29 28 22 Z'/%3E%3Cpath d='M36 15 Q32 6 40 4 Q44 11 36 15 Z'/%3E%3C/g%3E%3C!-- Heart & Sparkle --%3E%3Cg transform='translate(205,180)'%3E%3Cpath d='M20 30 C10 22 6 16 6 11 a6 6 0 0 1 11 -3 L20 12 L23 8 a6 6 0 0 1 11 3 c0 5 -4 11 -14 19 Z'/%3E%3Cpath d='M44 8 V16 M40 12 H48'/%3E%3C/g%3E%3C!-- Small Buds --%3E%3Cg transform='translate(115,220)'%3E%3Cpath d='M10 28 V14 M10 20 Q4 17 5 12 M10 14 Q16 11 15 6'/%3E%3Ccircle cx='10' cy='10' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(243, 237, 221, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-size: 1.55rem;
+            color: var(--olive-dark);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--olive-dark);
+            background-color: rgba(255, 253, 248, 0.72);
+            border: 1px solid var(--olive);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            padding: 0.45rem 1.15rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(101, 123, 89, 0.16);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(101, 123, 89, 0.35);
+        }
+
+        .nav-links a.active {
+            color: var(--cream);
+            background-color: var(--olive);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a.active:hover {
+            background-color: var(--olive-dark);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.1rem;
+            color: var(--olive-dark);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            margin: 2rem auto 0;
+            padding: 0 1.25rem 3.5rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--olive);
+            opacity: 0.8;
+        }
+
+        header.page-header h1 {
+            font-size: 2.45rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(101, 123, 89, 0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-box {
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            background: var(--neutral-bg);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-box.saving {
+            background: var(--save-bg);
+            border-color: var(--save-border);
+            color: var(--save-text);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-value {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .progress-wrap {
+            margin-top: 1.1rem;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(169, 176, 138, 0.28);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--sage) 0%, var(--olive) 100%);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .sync-status {
+            margin-top: 0.65rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.1rem;
+        }
+
+        .add-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.65rem;
+        }
+
+        .add-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .add-form input[type="text"],
+        .add-form textarea {
+            padding: 0.72rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--cream);
+            font-family: "Emilys Candy", serif;
+            font-size: 1rem;
+            color: var(--text);
+            outline: none;
+        }
+
+        .add-form textarea {
+            flex: 1 1 240px;
+            resize: vertical;
+            min-height: 46px;
+            font-size: 0.95rem;
+        }
+
+        .date-picker-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .date-trigger {
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1px solid var(--sage);
+            border-radius: 8px;
+            padding: 0.52rem 0.78rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.94rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .date-trigger.has-date {
+            background: var(--save-bg);
+            border-color: var(--olive);
+        }
+
+        .date-trigger.overdue {
+            background: var(--over-bg);
+            border-color: var(--over-border);
+            color: var(--over-text);
+        }
+
+        .date-trigger svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .date-trigger.sm {
+            padding: 0.3rem 0.58rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        .date-trigger .date-text {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .hidden-date-input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+        }
+
+        .date-clear-btn {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--muted);
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.95rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .date-clear-btn:hover {
+            color: var(--over-text);
+            background: var(--over-bg);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+            color: #f3eddd;
+            border: none;
+            border-radius: 8px;
+            padding: 0.72rem 1.35rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 1.02rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1px solid var(--sage);
+            border-radius: 7px;
+            padding: 0.52rem 1.05rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .checklist-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(101, 123, 89, 0.08);
+        }
+
+        .checklist-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(90deg, rgba(169, 176, 138, 0.25), rgba(243, 237, 221, 0.75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toolbar-left {
+            font-size: 1.02rem;
+            color: var(--olive-dark);
+        }
+
+        .sort-select {
+            padding: 0.42rem 0.65rem;
+            border: 1px solid var(--sage);
+            border-radius: 7px;
+            background: var(--cream);
+            color: var(--olive-dark);
+            font-family: "Emilys Candy", serif;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+
+        .task-list {
+            list-style: none;
+        }
+
+        .task-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: start;
+            gap: 0.75rem;
+            padding: 0.9rem 1.15rem;
+            border-bottom: 1px solid rgba(169, 176, 138, 0.28);
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            margin-top: 0.3rem;
+            accent-color: var(--olive);
+            cursor: pointer;
+        }
+
+        .task-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            min-width: 0;
+        }
+
+        .task-title-input,
+        .task-desc-input {
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: transparent;
+            font-family: "Emilys Candy", serif;
+            color: var(--text);
+            padding: 0.15rem 0.4rem;
+            width: 100%;
+            outline: none;
+        }
+
+        .task-title-input {
+            font-size: 1.08rem;
+        }
+
+        .task-desc-input {
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            padding-left: 0.4rem;
+        }
+
+        .task-item.done .task-title-input,
+        .task-item.done .task-desc-input {
+            text-decoration: line-through;
+            color: var(--muted);
+            opacity: 0.78;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.2rem;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            color: var(--over-text);
+            background: var(--over-bg);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            color: var(--muted);
+            font-size: 1.06rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(45, 51, 40, 0.42);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--cream);
+            border: 1px solid var(--sage);
+            border-radius: 14px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        .modal-card h2 {
+            font-size: 1.65rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-card p {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .btn-danger {
+            background: var(--over-text);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.55rem 1.15rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .site-footer {
+            background: rgba(243, 237, 221, 0.92);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand {
+            font-size: 1.35rem;
+            color: var(--olive-dark);
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                background: rgba(255, 253, 248, 0.72);
+                border: 1px solid var(--olive);
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                display: block;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.55rem 0.85rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .add-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M10 4h4M12 6l-6 6h12l-6-6z" />
+                    <path d="M7 12v9h10v-9" />
+                    <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+                </svg>
+                Pixie + Wizard
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="ideas.html">Ideas</a></li>
+                <li><a href="planner.html">Planner</a></li>
+                <li><a href="tasks.html" class="active" aria-current="page">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <path d="M58 14 Q48 7 40 14 Q48 21 58 14 Z" />
+                <path d="M102 14 Q112 7 120 14 Q112 21 102 14 Z" />
+                <circle cx="80" cy="14" r="3" />
+                <circle cx="80" cy="7" r="3" />
+                <circle cx="80" cy="21" r="3" />
+                <circle cx="73" cy="14" r="3" />
+                <circle cx="87" cy="14" r="3" />
+            </svg>
+            <h1>Wedding Tasks</h1>
+            <p>A simple checklist to keep everything moving smoothly.</p>
+        </header>
+
+        <section class="summary-card">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Total Tasks</div>
+                    <div class="stat-value" id="totalCount">0</div>
+                </div>
+                <div class="stat-box saving">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="doneCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Remaining</div>
+                    <div class="stat-value" id="remainingCount">0</div>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="sync-status" id="syncStatus">Saved locally</div>
+        </section>
+
+        <form class="add-form" id="addForm">
+            <div class="add-row">
+                <input type="text" id="taskTitle" placeholder="Add a task (e.g., Book florist)" required />
+                <button type="submit" class="btn-primary">+ Add Task</button>
+            </div>
+            <div class="add-meta-row">
+                <textarea id="taskDesc" rows="1" placeholder="Optional description or notes..."></textarea>
+                <div class="date-picker-wrap">
+                    <button type="button" class="date-trigger" id="newDateBtn" title="Set due date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <path d="M16 2v4M8 2v4M3 10h18" />
+                        </svg>
+                        <span id="newDateLabel">Due date</span>
+                    </button>
+                    <input type="date" id="newDueDateInput" class="hidden-date-input" aria-label="Due date" />
+                    <button type="button" class="date-clear-btn" id="clearNewDateBtn" title="Clear due date"
+                        style="display:none;">×</button>
+                </div>
+            </div>
+        </form>
+
+        <section class="checklist-card">
+            <div class="checklist-toolbar">
+                <span class="toolbar-left">Checklist</span>
+                <select id="filterSelect" class="sort-select" aria-label="Filter tasks">
+                    <option value="all">Show: All</option>
+                    <option value="active">Pending Only</option>
+                    <option value="done">Completed Only</option>
+                    <option value="due-asc">Due Date: Earliest</option>
+                </select>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+            <div class="empty-state" id="emptyState">No tasks yet. Add your first to-do above.</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd</div>
+            <p>One check at a time...</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <h2 id="deleteModalTitle">Delete Task?</h2>
+            <p id="deleteModalText">Are you sure you want to remove this task from your checklist?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const USE_FIREBASE = true;
+        const FIREBASE_DOC_PATH = {collection: 'wedding', docId: 'tasks'};
+        const firebaseConfig = {
+            apiKey: "AIzaSyBv4fmhtx66KSMU9LDEhuGvPPxqJUd7rBI",
+            authDomain: "matrimony-13eff.firebaseapp.com",
+            projectId: "matrimony-13eff",
+            storageBucket: "matrimony-13eff.firebasestorage.app",
+            messagingSenderId: "988463540080",
+            appId: "1:988463540080:web:b32c354e529467069b11b5",
+            measurementId: "G-9BHVRS5JH9"
+        };
+
+        let db = null, firestoreFns = null;
+        async function initFirebase() {
+            if (!USE_FIREBASE) return;
+            try {
+                const [{initializeApp}, firestore] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+                ]);
+                db = firestore.getFirestore(initializeApp(firebaseConfig));
+                firestoreFns = firestore;
+                setSyncStatus('Connected to Firebase');
+            } catch (err) {setSyncStatus('Firebase error — using local storage');}
+        }
+
+        const STORAGE_KEY = 'wedding_tasks_data_v1';
+        const CALENDAR_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+        let saveTimer = null, state = {tasks: [], filterBy: 'all'}, newDueDate = '', pendingDeleteTask = null;
+
+        const totalCountEl = document.getElementById('totalCount'), doneCountEl = document.getElementById('doneCount'), remainingCountEl = document.getElementById('remainingCount');
+        const progressFill = document.getElementById('progressFill'), syncStatus = document.getElementById('syncStatus');
+        const addForm = document.getElementById('addForm'), taskTitleInput = document.getElementById('taskTitle'), taskDescInput = document.getElementById('taskDesc');
+        const newDateBtn = document.getElementById('newDateBtn'), newDateLabel = document.getElementById('newDateLabel'), newDueDateInput = document.getElementById('newDueDateInput'), clearNewDateBtn = document.getElementById('clearNewDateBtn');
+        const filterSelect = document.getElementById('filterSelect'), taskList = document.getElementById('taskList'), emptyState = document.getElementById('emptyState');
+        const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+        const deleteModal = document.getElementById('deleteModal'), deleteModalText = document.getElementById('deleteModalText'), cancelDeleteBtn = document.getElementById('cancelDeleteBtn'), confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuBtn.classList.toggle('is-open', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        function setSyncStatus(msg) {if (syncStatus) syncStatus.textContent = msg;}
+        function openDatePicker(input) {if (typeof input.showPicker === 'function') input.showPicker(); else {input.focus(); input.click();} }
+        function formatDueDate(iso) {if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-IN', {day: '2-digit', month: 'short', year: 'numeric'});}
+        function isOverdue(task) {if (!task.dueDate || task.done) return false; const now = new Date(); const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; return task.dueDate < today;}
+        function syncNewDateUI() {
+            newDueDateInput.value = newDueDate || '';
+            if (newDueDate) {newDateBtn.classList.add('has-date'); newDateLabel.className = 'date-text'; newDateLabel.textContent = formatDueDate(newDueDate); clearNewDateBtn.style.display = 'inline-flex';}
+            else {newDateBtn.classList.remove('has-date'); newDateLabel.className = ''; newDateLabel.textContent = 'Due date'; clearNewDateBtn.style.display = 'none';}
+        }
+        newDateBtn.addEventListener('click', () => openDatePicker(newDueDateInput));
+        newDueDateInput.addEventListener('change', () => {newDueDate = newDueDateInput.value || ''; syncNewDateUI();});
+        clearNewDateBtn.addEventListener('click', () => {newDueDate = ''; syncNewDateUI();});
+
+        function openDeleteModal(task) {pendingDeleteTask = task; deleteModalText.textContent = `Are you sure you want to delete "${task.title}"? This cannot be undone.`; deleteModal.classList.add('open');}
+        function closeDeleteModal() {pendingDeleteTask = null; deleteModal.classList.remove('open');}
+        cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+        deleteModal.addEventListener('click', e => {if (e.target === deleteModal) closeDeleteModal();});
+        document.addEventListener('keydown', e => {if (e.key === 'Escape') closeDeleteModal();});
+        confirmDeleteBtn.addEventListener('click', () => {if (!pendingDeleteTask) return; state.tasks = state.tasks.filter(t => t.id !== pendingDeleteTask.id); closeDeleteModal(); saveState(); renderList(); updateSummary();});
+
+        async function loadState() {
+            try {const saved = localStorage.getItem(STORAGE_KEY); if (saved) {const p = JSON.parse(saved); state.tasks = Array.isArray(p.tasks) ? p.tasks : []; state.filterBy = p.filterBy || 'all';} } catch (e) { }
+            if (db && firestoreFns) {
+                try {
+                    const snap = await firestoreFns.getDoc(firestoreFns.doc(db, FIREBASE_DOC_PATH.collection, FIREBASE_DOC_PATH.docId));
+                    if (snap.exists()) {state.tasks = Array.isArray(snap.data().tasks) ? snap.data().tasks : []; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); setSyncStatus('Synced with Firebase');}
+                } catch (e) {setSyncStatus('Using local backup');}
+            }
+            filterSelect.value = state.filterBy;
+        }
+
+        function saveState() {
+            try {localStorage.setItem(STORAGE_KEY, JSON.stringify(state));} catch (e) { }
+            if (db && firestoreFns) {
+                setSyncStatus('Saving to Firebase...'); clearTimeout(saveTimer);
+                saveTimer = setTimeout(async () => {
+                    try {await firestoreFns.setDoc(firestoreFns.doc(db, FIREBASE_DOC_PATH.collection, FIREBASE_DOC_PATH.docId), {tasks: state.tasks, updatedAt: new Date().toISOString()}); setSyncStatus('Synced with Firebase');}
+                    catch (e) {setSyncStatus('Sync failed — saved locally');}
+                }, 500);
+            }
+        }
+
+        function updateSummary() {
+            const total = state.tasks.length, done = state.tasks.filter(t => t.done).length;
+            totalCountEl.textContent = total; doneCountEl.textContent = done; remainingCountEl.textContent = total - done;
+            progressFill.style.width = `${total > 0 ? Math.round((done / total) * 100) : 0}%`;
+        }
+
+        function getVisibleTasks() {
+            let list = [...state.tasks];
+            if (state.filterBy === 'active') list = list.filter(t => !t.done);
+            else if (state.filterBy === 'done') list = list.filter(t => t.done);
+            else if (state.filterBy === 'due-asc') list.sort((a, b) => (!a.dueDate && !b.dueDate) ? 0 : !a.dueDate ? 1 : !b.dueDate ? -1 : a.dueDate.localeCompare(b.dueDate));
+            return list;
+        }
+
+        function renderList() {
+            taskList.innerHTML = '';
+            const visible = getVisibleTasks();
+            emptyState.style.display = visible.length === 0 ? 'block' : 'none';
+            visible.forEach(task => {
+                const li = document.createElement('li'); li.className = `task-item${task.done ? ' done' : ''}`;
+                const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = Boolean(task.done);
+                cb.addEventListener('change', () => {task.done = cb.checked; saveState(); renderList(); updateSummary();});
+                const content = document.createElement('div'); content.className = 'task-content';
+                const title = document.createElement('input'); title.type = 'text'; title.className = 'task-title-input'; title.value = task.title;
+                title.addEventListener('blur', () => {if (title.value.trim()) {task.title = title.value.trim(); saveState();} else title.value = task.title;});
+                const desc = document.createElement('input'); desc.type = 'text'; desc.className = 'task-desc-input'; desc.value = task.description || ''; desc.placeholder = '+ Add description...';
+                desc.addEventListener('blur', () => {task.description = desc.value.trim(); saveState();});
+                const meta = document.createElement('div'); meta.className = 'task-meta';
+                const dateWrap = document.createElement('div'); dateWrap.className = 'date-picker-wrap';
+                const dateBtn = document.createElement('button'); dateBtn.type = 'button'; dateBtn.className = `date-trigger sm${task.dueDate ? ' has-date' : ''}${isOverdue(task) ? ' overdue' : ''}`;
+                dateBtn.innerHTML = `${CALENDAR_SVG}<span>${task.dueDate ? `<span class="date-text">${formatDueDate(task.dueDate)}</span>` : 'Set due date'}</span>`;
+                const dateInput = document.createElement('input'); dateInput.type = 'date'; dateInput.className = 'hidden-date-input'; dateInput.value = task.dueDate || '';
+                dateBtn.addEventListener('click', () => openDatePicker(dateInput));
+                dateInput.addEventListener('change', () => {task.dueDate = dateInput.value || ''; saveState(); renderList();});
+                dateWrap.append(dateBtn, dateInput);
+                if (task.dueDate) {
+                    const clearBtn = document.createElement('button'); clearBtn.type = 'button'; clearBtn.className = 'date-clear-btn'; clearBtn.textContent = '×';
+                    clearBtn.addEventListener('click', () => {task.dueDate = ''; saveState(); renderList();});
+                    dateWrap.appendChild(clearBtn);
+                }
+                meta.appendChild(dateWrap); content.append(title, desc, meta);
+                const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'btn-delete'; delBtn.textContent = '×';
+                delBtn.addEventListener('click', () => openDeleteModal(task));
+                li.append(cb, content, delBtn); taskList.appendChild(li);
+            });
+        }
+
+        addForm.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!taskTitleInput.value.trim()) return;
+            state.tasks.unshift({id: Date.now().toString(36), title: taskTitleInput.value.trim(), description: taskDescInput.value.trim(), dueDate: newDueDate || '', done: false});
+            taskTitleInput.value = ''; taskDescInput.value = ''; newDueDate = ''; syncNewDateUI(); taskTitleInput.focus();
+            saveState(); renderList(); updateSummary();
+        });
+        filterSelect.addEventListener('change', () => {state.filterBy = filterSelect.value; saveState(); renderList();});
+        (async () => {syncNewDateUI(); await initFirebase(); await loadState(); renderList(); updateSummary();})();
+    </script>
+</body>
+
+</html>
