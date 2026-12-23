@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Guests</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Orbitron:wght@400..900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f3eddd;
+            --sage: #a9b08a;
+            --olive: #657b59;
+            --olive-dark: #4f6245;
+            --surface: rgba(255, 253, 248, 0.92);
+            --border: rgba(169, 176, 138, 0.45);
+            --text: #2d3328;
+            --muted: #616b59;
+            --save-bg: rgba(101, 123, 89, 0.14);
+            --save-text: #465a3c;
+            --save-border: #a9b08a;
+            --over-bg: #fdf0ee;
+            --over-text: #9e322e;
+            --over-border: #e6b8b5;
+            --neutral-bg: rgba(243, 237, 221, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Emilys Candy", serif;
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: linear-gradient(155deg, #f3eddd 0%, #ede8d5 48%, #dbe0cc 100%);
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            background-repeat: repeat;
+            background-size: 280px 280px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23657b59' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Chapel --%3E%3Cg transform='translate(24,22)'%3E%3Cpath d='M22 10 L22 2 M18 6 L26 6'/%3E%3Cpath d='M22 10 L8 26 L36 26 Z'/%3E%3Crect x='10' y='26' width='24' height='22'/%3E%3Cpath d='M18 48 V38 a4 4 0 0 1 8 0 V48'/%3E%3Ccircle cx='22' cy='21' r='2'/%3E%3C/g%3E%3C!-- Flower --%3E%3Cg transform='translate(175,30)'%3E%3Ccircle cx='20' cy='20' r='3.5'/%3E%3Ccircle cx='20' cy='11' r='4.5'/%3E%3Ccircle cx='20' cy='29' r='4.5'/%3E%3Ccircle cx='11' cy='20' r='4.5'/%3E%3Ccircle cx='29' cy='20' r='4.5'/%3E%3Cpath d='M20 34 V48 M20 42 Q26 39 28 34'/%3E%3C/g%3E%3C!-- Wedding Rings --%3E%3Cg transform='translate(105,120)'%3E%3Ccircle cx='16' cy='20' r='10'/%3E%3Ccircle cx='28' cy='20' r='10'/%3E%3Cpath d='M22 7 L25 3 L28 7 L25 10 Z'/%3E%3C/g%3E%3C!-- Olive Sprig --%3E%3Cg transform='translate(20,175) rotate(-18)'%3E%3Cpath d='M6 40 Q26 24 48 6'/%3E%3Cpath d='M18 30 Q14 20 22 18 Q26 25 18 30 Z'/%3E%3Cpath d='M28 22 Q38 22 36 30 Q29 29 28 22 Z'/%3E%3Cpath d='M36 15 Q32 6 40 4 Q44 11 36 15 Z'/%3E%3C/g%3E%3C!-- Heart & Sparkle --%3E%3Cg transform='translate(205,180)'%3E%3Cpath d='M20 30 C10 22 6 16 6 11 a6 6 0 0 1 11 -3 L20 12 L23 8 a6 6 0 0 1 11 3 c0 5 -4 11 -14 19 Z'/%3E%3Cpath d='M44 8 V16 M40 12 H48'/%3E%3C/g%3E%3C!-- Small Buds --%3E%3Cg transform='translate(115,220)'%3E%3Cpath d='M10 28 V14 M10 20 Q4 17 5 12 M10 14 Q16 11 15 6'/%3E%3Ccircle cx='10' cy='10' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(243, 237, 221, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-size: 1.55rem;
+            color: var(--olive-dark);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--olive-dark);
+            background-color: rgba(255, 253, 248, 0.72);
+            border: 1px solid var(--olive);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            padding: 0.45rem 1.15rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(101, 123, 89, 0.16);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(101, 123, 89, 0.35);
+        }
+
+        .nav-links a.active {
+            color: var(--cream);
+            background-color: var(--olive);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a.active:hover {
+            background-color: var(--olive-dark);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.1rem;
+            color: var(--olive-dark);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            margin: 2rem auto 0;
+            padding: 0 1.25rem 3.5rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--olive);
+            opacity: 0.8;
+        }
+
+        header.page-header h1 {
+            font-size: 2.45rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(101, 123, 89, 0.08);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.85rem;
+        }
+
+        .stat-box {
+            padding: 0.9rem 0.75rem;
+            border-radius: 10px;
+            background: var(--neutral-bg);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-box.saving {
+            background: var(--save-bg);
+            border-color: var(--save-border);
+            color: var(--save-text);
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            opacity: 0.9;
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-value {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .sync-status {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .add-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
+        }
+
+        .add-form input[type="text"] {
+            flex: 1 1 200px;
+            padding: 0.72rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--cream);
+            font-family: "Emilys Candy", serif;
+            font-size: 1rem;
+            color: var(--text);
+            outline: none;
+        }
+
+        .btn-toggle {
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1px solid var(--sage);
+            border-radius: 8px;
+            padding: 0.62rem 0.9rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.94rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-toggle:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-toggle.active {
+            background: var(--olive);
+            color: var(--cream);
+            border-color: var(--olive-dark);
+        }
+
+        .btn-toggle.sm {
+            padding: 0.3rem 0.65rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+            color: #f3eddd;
+            border: none;
+            border-radius: 8px;
+            padding: 0.72rem 1.3rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 1.02rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-secondary {
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1px solid var(--sage);
+            border-radius: 7px;
+            padding: 0.52rem 1.05rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .checklist-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(101, 123, 89, 0.08);
+        }
+
+        .checklist-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.75rem 1.25rem;
+            background: linear-gradient(90deg, rgba(169, 176, 138, 0.25), rgba(243, 237, 221, 0.75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toolbar-left {
+            font-size: 1.02rem;
+            color: var(--olive-dark);
+        }
+
+        .sort-select {
+            padding: 0.42rem 0.65rem;
+            border: 1px solid var(--sage);
+            border-radius: 7px;
+            background: var(--cream);
+            color: var(--olive-dark);
+            font-family: "Emilys Candy", serif;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+
+        .guest-list {
+            list-style: none;
+        }
+
+        .guest-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.85rem 1.15rem;
+            border-bottom: 1px solid rgba(169, 176, 138, 0.28);
+        }
+
+        .guest-item:last-child {
+            border-bottom: none;
+        }
+
+        .guest-name-input {
+            flex: 1 1 160px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            background: transparent;
+            font-family: "Emilys Candy", serif;
+            font-size: 1.06rem;
+            color: var(--text);
+            padding: 0.2rem 0.45rem;
+            outline: none;
+        }
+
+        .add-on-badge {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--olive-dark);
+            background: rgba(169, 176, 138, 0.28);
+            border: 1px solid rgba(101, 123, 89, 0.3);
+            border-radius: 999px;
+            padding: 0.15rem 0.5rem;
+        }
+
+        .guest-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-left: auto;
+            flex-wrap: wrap;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.2rem;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            color: var(--over-text);
+            background: var(--over-bg);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            color: var(--muted);
+            font-size: 1.06rem;
+        }
+
+        .list-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            background: rgba(169, 176, 138, 0.2);
+            border-top: 1px solid var(--border);
+            color: var(--olive-dark);
+        }
+
+        #footerTotal {
+            font-family: "Orbitron", sans-serif;
+            font-weight: 700;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(45, 51, 40, 0.42);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--cream);
+            border: 1px solid var(--sage);
+            border-radius: 14px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+
+        .modal-card h2 {
+            font-size: 1.65rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-card p {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .btn-danger {
+            background: var(--over-text);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.55rem 1.15rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .site-footer {
+            background: rgba(243, 237, 221, 0.92);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .footer-brand {
+            font-size: 1.35rem;
+            color: var(--olive-dark);
+        }
+
+        .footer-lie {
+            text-decoration: line-through;
+            opacity: 0.72;
+            margin-left: 0.35rem;
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                background: rgba(255, 253, 248, 0.72);
+                border: 1px solid var(--olive);
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                display: block;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.55rem 0.85rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .guest-controls {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M10 4h4M12 6l-6 6h12l-6-6z" />
+                    <path d="M7 12v9h10v-9" />
+                    <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+                </svg>
+                Pixie + Wizard
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="guests.html" class="active" aria-current="page">Guests</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+                <li><a href="planner.html">Planner</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <path d="M58 14 Q48 7 40 14 Q48 21 58 14 Z" />
+                <path d="M102 14 Q112 7 120 14 Q112 21 102 14 Z" />
+                <circle cx="80" cy="14" r="3" />
+                <circle cx="80" cy="7" r="3" />
+                <circle cx="80" cy="21" r="3" />
+                <circle cx="73" cy="14" r="3" />
+                <circle cx="87" cy="14" r="3" />
+            </svg>
+            <h1>Wedding Guests</h1>
+            <p>Track your guest list, formalities, and add-ons.</p>
+        </header>
+
+        <section class="summary-card">
+            <div class="stats-grid">
+                <div class="stat-box saving">
+                    <div class="stat-label">Total (incl. Plus)</div>
+                    <div class="stat-value" id="totalHeadcount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Main Guests</div>
+                    <div class="stat-value" id="guestCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Plus Add-ons</div>
+                    <div class="stat-value" id="plusCount">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Formalities</div>
+                    <div class="stat-value" id="formalityCount">0</div>
+                </div>
+            </div>
+            <div class="sync-status" id="syncStatus">Saved locally</div>
+        </section>
+
+        <form class="add-form" id="addForm">
+            <input type="text" id="guestName" placeholder="Guest name (e.g., Aunt Maria)" required />
+            <button type="button" class="btn-toggle" id="newFormalityBtn" aria-pressed="false">Formality</button>
+            <button type="button" class="btn-toggle" id="newPlusBtn" aria-pressed="false">Plus</button>
+            <button type="submit" class="btn-primary">+ Add Guest</button>
+        </form>
+
+        <section class="checklist-card">
+            <div class="checklist-toolbar">
+                <span class="toolbar-left">Guest List</span>
+                <select id="filterSelect" class="sort-select" aria-label="Filter guests">
+                    <option value="all">Show: All</option>
+                    <option value="formality">Formalities Only</option>
+                    <option value="hasPlus">With Plus Only</option>
+                    <option value="name-asc">Sort: A → Z</option>
+                </select>
+            </div>
+            <ul class="guest-list" id="guestList"></ul>
+            <div class="empty-state" id="emptyState">No guests added yet. Add your first guest above.</div>
+            <div class="list-footer"><span>Total Headcount (including Plus)</span><span id="footerTotal">0</span></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd</div>
+            <p>The more the merrier...<span class="footer-lie">I'm lying</span></p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <h2 id="deleteModalTitle">Delete Guest?</h2>
+            <p id="deleteModalText">Are you sure you want to remove this guest?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const USE_FIREBASE = true;
+        const FIREBASE_DOC_PATH = {collection: 'wedding', docId: 'guests'};
+        const firebaseConfig = {
+            apiKey: "AIzaSyBv4fmhtx66KSMU9LDEhuGvPPxqJUd7rBI",
+            authDomain: "matrimony-13eff.firebaseapp.com",
+            projectId: "matrimony-13eff",
+            storageBucket: "matrimony-13eff.firebasestorage.app",
+            messagingSenderId: "988463540080",
+            appId: "1:988463540080:web:b32c354e529467069b11b5",
+            measurementId: "G-9BHVRS5JH9"
+        };
+
+        let db = null, firestoreFns = null;
+        async function initFirebase() {
+            if (!USE_FIREBASE) return;
+            try {
+                const [{initializeApp}, firestore] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+                ]);
+                db = firestore.getFirestore(initializeApp(firebaseConfig));
+                firestoreFns = firestore;
+                setSyncStatus('Connected to Firebase');
+            } catch (err) {setSyncStatus('Firebase error — using local storage');}
+        }
+
+        const STORAGE_KEY = 'wedding_guests_data_v1';
+        let saveTimer = null, state = {guests: [], filterBy: 'all'}, newIsFormality = false, newHasInitialPlus = false, pendingDeleteGuest = null;
+
+        const totalHeadcountEl = document.getElementById('totalHeadcount'), guestCountEl = document.getElementById('guestCount'), plusCountEl = document.getElementById('plusCount'), formalityCountEl = document.getElementById('formalityCount'), footerTotalEl = document.getElementById('footerTotal');
+        const syncStatus = document.getElementById('syncStatus'), addForm = document.getElementById('addForm'), guestNameInput = document.getElementById('guestName'), newFormalityBtn = document.getElementById('newFormalityBtn'), newPlusBtn = document.getElementById('newPlusBtn');
+        const filterSelect = document.getElementById('filterSelect'), guestList = document.getElementById('guestList'), emptyState = document.getElementById('emptyState');
+        const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+        const deleteModal = document.getElementById('deleteModal'), deleteModalText = document.getElementById('deleteModalText'), cancelDeleteBtn = document.getElementById('cancelDeleteBtn'), confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+        function setSyncStatus(msg) {if (syncStatus) syncStatus.textContent = msg;}
+        function setToggleUI(btn, active) {btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));}
+        function normalizeGuest(g) {return {id: g.id || Date.now().toString(36), name: String(g.name || ''), formality: Boolean(g.formality), plusOnes: Math.max(0, Number.isFinite(Number(g.plusOnes)) ? Number(g.plusOnes) : (g.plusOne ? 1 : 0))};}
+
+        newFormalityBtn.addEventListener('click', () => {newIsFormality = !newIsFormality; setToggleUI(newFormalityBtn, newIsFormality);});
+        newPlusBtn.addEventListener('click', () => {newHasInitialPlus = !newHasInitialPlus; setToggleUI(newPlusBtn, newHasInitialPlus);});
+
+        function openDeleteModal(guest) {pendingDeleteGuest = guest; deleteModalText.textContent = `Are you sure you want to remove "${guest.name}" from the guest list?`; deleteModal.classList.add('open');}
+        function closeDeleteModal() {pendingDeleteGuest = null; deleteModal.classList.remove('open');}
+        cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+        deleteModal.addEventListener('click', e => {if (e.target === deleteModal) closeDeleteModal();});
+        document.addEventListener('keydown', e => {if (e.key === 'Escape') closeDeleteModal();});
+        confirmDeleteBtn.addEventListener('click', () => {if (!pendingDeleteGuest) return; state.guests = state.guests.filter(g => g.id !== pendingDeleteGuest.id); closeDeleteModal(); saveState(); renderList(); updateSummary();});
+
+        async function loadState() {
+            try {const saved = localStorage.getItem(STORAGE_KEY); if (saved) {const p = JSON.parse(saved); state.guests = Array.isArray(p.guests) ? p.guests.map(normalizeGuest) : []; state.filterBy = p.filterBy || 'all';} } catch (e) { }
+            if (db && firestoreFns) {
+                try {
+                    const snap = await firestoreFns.getDoc(firestoreFns.doc(db, FIREBASE_DOC_PATH.collection, FIREBASE_DOC_PATH.docId));
+                    if (snap.exists()) {state.guests = Array.isArray(snap.data().guests) ? snap.data().guests.map(normalizeGuest) : []; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); setSyncStatus('Synced with Firebase');}
+                } catch (e) {setSyncStatus('Using local backup');}
+            }
+            filterSelect.value = state.filterBy;
+        }
+
+        function saveState() {
+            try {localStorage.setItem(STORAGE_KEY, JSON.stringify(state));} catch (e) { }
+            if (db && firestoreFns) {
+                setSyncStatus('Saving to Firebase...'); clearTimeout(saveTimer);
+                saveTimer = setTimeout(async () => {
+                    try {await firestoreFns.setDoc(firestoreFns.doc(db, FIREBASE_DOC_PATH.collection, FIREBASE_DOC_PATH.docId), {guests: state.guests, updatedAt: new Date().toISOString()}); setSyncStatus('Synced with Firebase');}
+                    catch (e) {setSyncStatus('Sync failed — saved locally');}
+                }, 500);
+            }
+        }
+
+        function updateSummary() {
+            const guests = state.guests.length;
+            const plusTotal = state.guests.reduce((sum, g) => sum + (Number(g.plusOnes) || 0), 0);
+            const formalitiesTotal = state.guests.reduce((sum, g) => sum + (g.formality ? 1 + (Number(g.plusOnes) || 0) : 0), 0);
+            const total = guests + plusTotal;
+            guestCountEl.textContent = guests; plusCountEl.textContent = plusTotal; formalityCountEl.textContent = formalitiesTotal;
+            totalHeadcountEl.textContent = total; footerTotalEl.textContent = total;
+        }
+
+        function getVisibleGuests() {
+            let list = [...state.guests];
+            if (state.filterBy === 'formality') list = list.filter(g => g.formality);
+            else if (state.filterBy === 'hasPlus') list = list.filter(g => (Number(g.plusOnes) || 0) > 0);
+            else if (state.filterBy === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+            return list;
+        }
+
+        function renderList() {
+            guestList.innerHTML = '';
+            const visible = getVisibleGuests();
+            emptyState.style.display = visible.length === 0 ? 'block' : 'none';
+            visible.forEach(guest => {
+                const li = document.createElement('li'); li.className = 'guest-item';
+                const nameInput = document.createElement('input'); nameInput.type = 'text'; nameInput.className = 'guest-name-input'; nameInput.value = guest.name;
+                nameInput.addEventListener('blur', () => {if (nameInput.value.trim()) {guest.name = nameInput.value.trim(); saveState();} else nameInput.value = guest.name;});
+                const badge = document.createElement('span'); badge.className = 'add-on-badge'; badge.textContent = `Plus: ${Number(guest.plusOnes) || 0}`;
+                const controls = document.createElement('div'); controls.className = 'guest-controls';
+                const formalityBtn = document.createElement('button'); formalityBtn.type = 'button'; formalityBtn.className = `btn-toggle sm${guest.formality ? ' active' : ''}`; formalityBtn.textContent = 'Formality';
+                formalityBtn.addEventListener('click', () => {guest.formality = !guest.formality; saveState(); renderList(); updateSummary();});
+                const plusBtn = document.createElement('button'); plusBtn.type = 'button'; plusBtn.className = 'btn-toggle sm'; plusBtn.textContent = 'Add';
+                plusBtn.addEventListener('click', () => {guest.plusOnes = (Number(guest.plusOnes) || 0) + 1; saveState(); renderList(); updateSummary();});
+                const minusBtn = document.createElement('button'); minusBtn.type = 'button'; minusBtn.className = 'btn-toggle sm'; minusBtn.textContent = 'Remove'; minusBtn.disabled = (Number(guest.plusOnes) || 0) <= 0;
+                minusBtn.addEventListener('click', () => {if ((Number(guest.plusOnes) || 0) <= 0) return; guest.plusOnes -= 1; saveState(); renderList(); updateSummary();});
+                const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'btn-delete'; delBtn.textContent = '×';
+                delBtn.addEventListener('click', () => openDeleteModal(guest));
+                controls.append(formalityBtn, plusBtn, minusBtn, delBtn);
+                li.append(nameInput, badge, controls); guestList.appendChild(li);
+            });
+        }
+
+        addForm.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!guestNameInput.value.trim()) return;
+            state.guests.push({id: Date.now().toString(36), name: guestNameInput.value.trim(), formality: newIsFormality, plusOnes: newHasInitialPlus ? 1 : 0});
+            guestNameInput.value = ''; newIsFormality = false; newHasInitialPlus = false;
+            setToggleUI(newFormalityBtn, false); setToggleUI(newPlusBtn, false); guestNameInput.focus();
+            saveState(); renderList(); updateSummary();
+        });
+        filterSelect.addEventListener('change', () => {state.filterBy = filterSelect.value; saveState(); renderList();});
+        (async () => {await initFirebase(); await loadState(); renderList(); updateSummary();})();
+    </script>
+</body>
+
+</html>
