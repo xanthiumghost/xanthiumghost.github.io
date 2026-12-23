@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER // QR MATRIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.9);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --text: #e2f1f8;
+            --muted: #6c809a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            padding: 2rem 1.25rem 4rem;
+            position: relative;
+        }
+
+        /* Subtle CRT scanline overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.14) 0px,
+                    rgba(0, 0, 0, 0.14) 1px,
+                    transparent 1px,
+                    transparent 3px);
+            z-index: 999;
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.25rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: var(--cyan);
+            font-size: 0.95rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .control-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.15), inset 0 0 16px rgba(0, 240, 255, 0.05);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1.15rem;
+            align-items: end;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            min-width: 0;
+        }
+
+        label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            background: #0a0c16;
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            color: var(--yellow);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
+            padding: 0.78rem 0.95rem;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--magenta);
+            box-shadow: 0 0 12px rgba(255, 0, 85, 0.4);
+        }
+
+        .file-picker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: #0a0c16;
+            border: 1px dashed rgba(0, 240, 255, 0.65);
+            padding: 0.66rem 0.9rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .file-picker:hover {
+            border-color: var(--magenta);
+            box-shadow: 0 0 12px rgba(255, 0, 85, 0.3);
+        }
+
+        .file-picker input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-btn-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(0, 240, 255, 0.14);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.25rem 0.55rem;
+            white-space: nowrap;
+        }
+
+        .file-name {
+            color: var(--yellow);
+            font-size: 0.95rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-generate {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.88rem 2rem;
+            cursor: pointer;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+            box-shadow: 0 0 18px rgba(255, 0, 85, 0.45);
+            transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-generate:hover {
+            background: var(--cyan);
+            color: #07070c;
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .btn-generate:active {
+            transform: translateY(1px);
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding: 0.65rem 1rem;
+            border-left: 3px solid var(--yellow);
+            background: rgba(252, 238, 9, 0.06);
+            font-size: 0.92rem;
+            color: var(--yellow);
+        }
+
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .qr-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .qr-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+        }
+
+        /* White backing keeps QR codes scannable */
+        .qr-box {
+            background: #ffffff;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--cyan);
+        }
+
+        .qr-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.84rem;
+            letter-spacing: 0.06em;
+            color: var(--cyan);
+            word-break: break-word;
+            text-align: center;
+        }
+
+        .qr-index {
+            font-size: 0.72rem;
+            color: var(--magenta);
+            align-self: flex-start;
+        }
+
+        .btn-download-jpg {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--yellow);
+            border: 1px solid var(--yellow);
+            padding: 0.45rem 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-download-jpg:hover {
+            background: var(--yellow);
+            color: #07070c;
+            box-shadow: 0 0 12px rgba(252, 238, 9, 0.45);
+        }
+
+        .error-msg {
+            color: var(--magenta);
+            font-size: 0.9rem;
+            margin-top: -1rem;
+            margin-bottom: 1.25rem;
+            min-height: 1.2em;
+        }
+
+        @media (max-width: 820px) {
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-generate {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>QR // Matrix Gen</h1>
+            <div class="subtitle">Batch Name + List Encoder</div>
+        </header>
+
+        <form class="control-panel" id="qrForm" novalidate>
+            <div class="field">
+                <label for="prefixInput">Name / Prefix (Letters & Numbers Only)</label>
+                <input type="text" id="prefixInput" placeholder="e.g. CYBER2026" autocomplete="off" required />
+            </div>
+
+            <div class="field">
+                <label for="namesFileInput">Names List (.txt)</label>
+                <label class="file-picker" for="namesFileInput">
+                    <span class="file-btn-tag">Choose .txt</span>
+                    <span class="file-name" id="fileNameLabel">No file selected (required)</span>
+                    <input type="file" id="namesFileInput" accept=".txt,text/plain" required />
+                </label>
+            </div>
+
+            <button type="submit" class="btn-generate">Generate</button>
+        </form>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <div class="status-bar" id="statusBar" style="display:none;">
+            <span id="statusText"></span>
+            <span id="rangeText"></span>
+        </div>
+
+        <div class="qr-grid" id="qrGrid"></div>
+    </div>
+
+    <script>
+        const qrForm = document.getElementById('qrForm');
+        const prefixInput = document.getElementById('prefixInput');
+        const namesFileInput = document.getElementById('namesFileInput');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const qrGrid = document.getElementById('qrGrid');
+        const errorMsg = document.getElementById('errorMsg');
+        const statusBar = document.getElementById('statusBar');
+        const statusText = document.getElementById('statusText');
+        const rangeText = document.getElementById('rangeText');
+
+        // Strip any non-alphanumeric characters as the user types or pastes
+        prefixInput.addEventListener('input', () => {
+            const cleaned = prefixInput.value.replace(/[^a-zA-Z0-9]/g, '');
+            if (prefixInput.value !== cleaned) {
+                prefixInput.value = cleaned;
+            }
+        });
+
+        namesFileInput.addEventListener('change', () => {
+            const file = namesFileInput.files && namesFileInput.files[0];
+            fileNameLabel.textContent = file ? file.name : 'No file selected (required)';
+            errorMsg.textContent = '';
+        });
+
+        function parseNameList(rawText) {
+            return rawText
+                .split(/\r?\n/)
+                .map(line => line.replace(/^\s*(?:[-*•]+|\d+[.)])\s*/, '').trim())
+                .filter(Boolean);
+        }
+
+        function sanitizeFilename(value) {
+            return value
+                .replace(/[^a-zA-Z0-9_-]+/g, '_')
+                .replace(/^_+|_+$/g, '') || 'qr_code';
+        }
+
+        function downloadQrAsJpg(qrBox, filename) {
+            const source = qrBox.querySelector('canvas') || qrBox.querySelector('img');
+            if (!source) return;
+
+            const size = 400;
+            const padding = 28;
+            const exportCanvas = document.createElement('canvas');
+            exportCanvas.width = size;
+            exportCanvas.height = size;
+
+            const ctx = exportCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(source, padding, padding, size - padding * 2, size - padding * 2);
+
+            const jpgUrl = exportCanvas.toDataURL('image/jpeg', 0.95);
+            const link = document.createElement('a');
+            link.href = jpgUrl;
+            link.download = `${sanitizeFilename(filename)}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
+
+        qrForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.textContent = '';
+            qrGrid.innerHTML = '';
+
+            const prefix = prefixInput.value.trim().replace(/[^a-zA-Z0-9]/g, '');
+            prefixInput.value = prefix;
+
+            const file = namesFileInput.files && namesFileInput.files[0];
+
+            if (!prefix) {
+                errorMsg.textContent = '> ERROR: Enter a valid alphanumeric name/prefix (A-Z, 0-9).';
+                statusBar.style.display = 'none';
+                prefixInput.focus();
+                return;
+            }
+
+            if (!file) {
+                errorMsg.textContent = '> ERROR: Upload a .txt file containing a list of names.';
+                statusBar.style.display = 'none';
+                return;
+            }
+
+            let names = [];
+            try {
+                const rawText = await file.text();
+                names = parseNameList(rawText);
+            } catch (err) {
+                errorMsg.textContent = '> ERROR: Could not read the uploaded text file.';
+                statusBar.style.display = 'none';
+                return;
+            }
+
+            if (names.length === 0) {
+                errorMsg.textContent = '> ERROR: The uploaded text file has no valid names.';
+                statusBar.style.display = 'none';
+                return;
+            }
+
+            names.forEach((item, index) => {
+                const value = `${prefix} - ${item}`;
+
+                const card = document.createElement('div');
+                card.className = 'qr-card';
+
+                const idx = document.createElement('span');
+                idx.className = 'qr-index';
+                idx.textContent = `ENTRY_${String(index + 1).padStart(3, '0')}`;
+
+                const qrBox = document.createElement('div');
+                qrBox.className = 'qr-box';
+
+                const label = document.createElement('div');
+                label.className = 'qr-label';
+                label.textContent = value;
+
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = 'btn-download-jpg';
+                dlBtn.textContent = 'Download JPG';
+                dlBtn.addEventListener('click', () => downloadQrAsJpg(qrBox, value));
+
+                card.append(idx, qrBox, label, dlBtn);
+                qrGrid.appendChild(card);
+
+                new QRCode(qrBox, {
+                    text: value,
+                    width: 140,
+                    height: 140,
+                    colorDark: '#07070c',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            });
+
+            statusBar.style.display = 'flex';
+            statusText.textContent = `> GENERATED ${names.length} QR CODE${names.length === 1 ? '' : 'S'}`;
+            rangeText.textContent = `${prefix} - ${names[0]} → ${prefix} - ${names[names.length - 1]}`;
+        });
+    </script>
+</body>
+
+</html>

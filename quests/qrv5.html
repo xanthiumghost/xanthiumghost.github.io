@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER // INVITE MATRIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.9);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --text: #e2f1f8;
+            --muted: #6c809a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            min-height: 100vh;
+            padding: 2rem 1.25rem 4rem;
+            position: relative;
+        }
+
+        /* Subtle CRT scanline overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.14) 0px,
+                    rgba(0, 0, 0, 0.14) 1px,
+                    transparent 1px,
+                    transparent 3px);
+            z-index: 999;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.25rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.9rem, 5vw, 3rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: var(--cyan);
+            font-size: 0.95rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .control-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.15), inset 0 0 16px rgba(0, 240, 255, 0.05);
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+            display: grid;
+            grid-template-columns: 1.4fr 150px 190px auto;
+            gap: 1.1rem;
+            align-items: end;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            min-width: 0;
+        }
+
+        label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.12em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        input[type="number"],
+        select {
+            background: #0a0c16;
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            color: var(--yellow);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.08rem;
+            padding: 0.74rem 0.9rem;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            border-color: var(--magenta);
+            box-shadow: 0 0 12px rgba(255, 0, 85, 0.4);
+        }
+
+        .file-picker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: #0a0c16;
+            border: 1px dashed rgba(0, 240, 255, 0.65);
+            padding: 0.66rem 0.9rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .file-picker:hover {
+            border-color: var(--magenta);
+            box-shadow: 0 0 12px rgba(255, 0, 85, 0.3);
+        }
+
+        .file-picker input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-btn-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(0, 240, 255, 0.14);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.25rem 0.55rem;
+            white-space: nowrap;
+        }
+
+        .file-name {
+            color: var(--yellow);
+            font-size: 0.94rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-generate {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.88rem 1.75rem;
+            cursor: pointer;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+            box-shadow: 0 0 18px rgba(255, 0, 85, 0.45);
+            transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn-generate:hover {
+            background: var(--cyan);
+            color: #07070c;
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.65);
+            transform: translateY(-1px);
+        }
+
+        .btn-generate:active {
+            transform: translateY(1px);
+        }
+
+        .error-msg {
+            color: var(--magenta);
+            font-size: 0.92rem;
+            margin-top: -1rem;
+            margin-bottom: 1.25rem;
+            min-height: 1.2em;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding: 0.75rem 1rem;
+            border-left: 3px solid var(--yellow);
+            background: rgba(252, 238, 9, 0.06);
+            font-size: 0.92rem;
+            color: var(--yellow);
+        }
+
+        .status-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-export {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: rgba(0, 240, 255, 0.14);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.48rem 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-export:hover {
+            background: var(--cyan);
+            color: #07070c;
+        }
+
+        .invite-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .invite-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .invite-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+        }
+
+        .invite-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .invite-index {
+            font-size: 0.74rem;
+            color: var(--magenta);
+        }
+
+        .invite-code {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            color: var(--yellow);
+        }
+
+        .invite-preview {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: contain;
+            background: #0a0c16;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-download-jpg {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--yellow);
+            border: 1px solid var(--yellow);
+            padding: 0.5rem 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-download-jpg:hover {
+            background: var(--yellow);
+            color: #07070c;
+            box-shadow: 0 0 12px rgba(252, 238, 9, 0.45);
+        }
+
+        #qrStaging {
+            position: fixed;
+            left: -9999px;
+            top: -9999px;
+            visibility: hidden;
+        }
+
+        @media (max-width: 920px) {
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-generate {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Invite // Matrix Gen</h1>
+            <div class="subtitle">Batch Invitation QR Stamper + Code Exporter</div>
+        </header>
+
+        <form class="control-panel" id="inviteForm" novalidate>
+            <div class="field">
+                <label for="imageInput">Invitation Image (Max 10 MB)</label>
+                <label class="file-picker" for="imageInput">
+                    <span class="file-btn-tag">Choose Image</span>
+                    <span class="file-name" id="fileNameLabel">No image selected (required)</span>
+                    <input type="file" id="imageInput" accept="image/*" required />
+                </label>
+            </div>
+
+            <div class="field">
+                <label for="countInput">Number of QRs</label>
+                <input type="number" id="countInput" min="1" max="250" value="10" required />
+            </div>
+
+            <div class="field">
+                <label for="cornerSelect">QR Corner</label>
+                <select id="cornerSelect">
+                    <option value="bottom-left">Bottom Left</option>
+                    <option value="bottom-right">Bottom Right</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-generate">Generate</button>
+        </form>
+
+        <div class="error-msg" id="errorMsg"></div>
+
+        <div class="status-bar" id="statusBar" style="display:none;">
+            <span id="statusText"></span>
+            <div class="status-actions">
+                <button type="button" class="btn-export" id="copyCodesBtn">Copy Codes</button>
+                <button type="button" class="btn-export" id="exportCodesBtn">Export Codes (.txt)</button>
+            </div>
+        </div>
+
+        <div class="invite-grid" id="inviteGrid"></div>
+    </div>
+
+    <div id="qrStaging" aria-hidden="true"></div>
+
+    <script>
+        const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
+        const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+        const inviteForm = document.getElementById('inviteForm');
+        const imageInput = document.getElementById('imageInput');
+        const fileNameLabel = document.getElementById('fileNameLabel');
+        const countInput = document.getElementById('countInput');
+        const cornerSelect = document.getElementById('cornerSelect');
+        const errorMsg = document.getElementById('errorMsg');
+        const statusBar = document.getElementById('statusBar');
+        const statusText = document.getElementById('statusText');
+        const inviteGrid = document.getElementById('inviteGrid');
+        const qrStaging = document.getElementById('qrStaging');
+        const copyCodesBtn = document.getElementById('copyCodesBtn');
+        const exportCodesBtn = document.getElementById('exportCodesBtn');
+
+        let loadedTemplateImg = null;
+        let generatedCodes = [];
+
+        function formatBytes(bytes) {
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function loadImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => reject(new Error('Could not decode image.'));
+                    img.src = reader.result;
+                };
+                reader.onerror = () => reject(new Error('Could not read file.'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        imageInput.addEventListener('change', async () => {
+            errorMsg.textContent = '';
+            loadedTemplateImg = null;
+
+            const file = imageInput.files && imageInput.files[0];
+            if (!file) {
+                fileNameLabel.textContent = 'No image selected (required)';
+                return;
+            }
+
+            if (file.size > MAX_IMAGE_BYTES) {
+                imageInput.value = '';
+                fileNameLabel.textContent = 'No image selected (required)';
+                errorMsg.textContent = `> ERROR: Image is ${formatBytes(file.size)}. Maximum allowed is 10 MB.`;
+                return;
+            }
+
+            try {
+                loadedTemplateImg = await loadImageFile(file);
+                fileNameLabel.textContent = `${file.name} (${formatBytes(file.size)})`;
+            } catch (err) {
+                imageInput.value = '';
+                fileNameLabel.textContent = 'No image selected (required)';
+                errorMsg.textContent = '> ERROR: Unsupported or corrupted image file.';
+            }
+        });
+
+        function generateUniqueCodes(total) {
+            const used = new Set();
+            const codes = [];
+            const randomBuf = new Uint32Array(6);
+
+            while (codes.length < total) {
+                crypto.getRandomValues(randomBuf);
+                let code = '';
+                for (let i = 0; i < 6; i++) {
+                    code += CODE_CHARS[randomBuf[i] % CODE_CHARS.length];
+                }
+                if (!used.has(code)) {
+                    used.add(code);
+                    codes.push(code);
+                }
+            }
+            return codes;
+        }
+
+        function createQrSource(text, pixelSize) {
+            qrStaging.innerHTML = '';
+            const holder = document.createElement('div');
+            qrStaging.appendChild(holder);
+
+            new QRCode(holder, {
+                text,
+                width: pixelSize,
+                height: pixelSize,
+                colorDark: '#000000',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.L
+            });
+
+            return holder.querySelector('canvas') || holder.querySelector('img');
+        }
+
+        function renderInvitationJpg(templateImg, code, corner) {
+            const baseW = templateImg.naturalWidth;
+            const baseH = templateImg.naturalHeight;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = baseW;
+            canvas.height = baseH;
+            const ctx = canvas.getContext('2d');
+
+            ctx.drawImage(templateImg, 0, 0, baseW, baseH);
+
+            const minDim = Math.min(baseW, baseH);
+            const qrSize = Math.max(84, Math.round(minDim * 0.11));
+            const quietZone = Math.max(3, Math.round(qrSize * 0.05));
+            const labelHeight = Math.max(18, Math.round(qrSize * 0.24));
+            const edgeGap = Math.max(2, Math.round(minDim * 0.004));
+
+            const boxW = qrSize + quietZone * 2;
+            const boxH = qrSize + quietZone * 2 + labelHeight;
+
+            const boxX = corner === 'bottom-right'
+                ? Math.max(edgeGap, baseW - boxW - edgeGap)
+                : edgeGap;
+            const boxY = Math.max(edgeGap, baseH - boxH - edgeGap);
+
+            // Clean borderless white backing for QR + code only
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(boxX, boxY, boxW, boxH);
+
+            const qrSource = createQrSource(code, qrSize * 2);
+            if (qrSource) {
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(qrSource, boxX + quietZone, boxY + quietZone, qrSize, qrSize);
+                ctx.imageSmoothingEnabled = true;
+            }
+
+            const fontSize = Math.max(11, Math.round(labelHeight * 0.72));
+            ctx.fillStyle = '#000000';
+            ctx.font = `700 ${fontSize}px "Share Tech Mono", monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(code, boxX + boxW / 2, boxY + quietZone + qrSize + labelHeight / 2);
+
+            return canvas.toDataURL('image/jpeg', 0.96);
+        }
+
+        function triggerTextDownload(filename, content) {
+            const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        copyCodesBtn.addEventListener('click', async () => {
+            if (!generatedCodes.length) return;
+            try {
+                await navigator.clipboard.writeText(generatedCodes.join('\n'));
+                copyCodesBtn.textContent = 'Copied!';
+                setTimeout(() => {copyCodesBtn.textContent = 'Copy Codes';}, 1400);
+            } catch {
+                errorMsg.textContent = '> ERROR: Clipboard access blocked; use Export Codes (.txt).';
+            }
+        });
+
+        exportCodesBtn.addEventListener('click', () => {
+            if (!generatedCodes.length) return;
+            triggerTextDownload('invitation-codes.txt', generatedCodes.join('\n') + '\n');
+        });
+
+        inviteForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorMsg.textContent = '';
+            inviteGrid.innerHTML = '';
+            generatedCodes = [];
+
+            const file = imageInput.files && imageInput.files[0];
+            if (!file) {
+                errorMsg.textContent = '> ERROR: Upload an invitation image (max 10 MB).';
+                statusBar.style.display = 'none';
+                return;
+            }
+
+            if (file.size > MAX_IMAGE_BYTES) {
+                errorMsg.textContent = `> ERROR: Image is ${formatBytes(file.size)}. Maximum allowed is 10 MB.`;
+                statusBar.style.display = 'none';
+                return;
+            }
+
+            const total = parseInt(countInput.value, 10);
+            if (isNaN(total) || total < 1 || total > 250) {
+                errorMsg.textContent = '> ERROR: Number of QRs must be between 1 and 250.';
+                statusBar.style.display = 'none';
+                countInput.focus();
+                return;
+            }
+
+            if (!loadedTemplateImg) {
+                try {
+                    loadedTemplateImg = await loadImageFile(file);
+                } catch {
+                    errorMsg.textContent = '> ERROR: Could not load the selected image.';
+                    statusBar.style.display = 'none';
+                    return;
+                }
+            }
+
+            const corner = cornerSelect.value;
+            generatedCodes = generateUniqueCodes(total);
+
+            generatedCodes.forEach((code, idx) => {
+                const jpgDataUrl = renderInvitationJpg(loadedTemplateImg, code, corner);
+
+                const card = document.createElement('div');
+                card.className = 'invite-card';
+
+                const top = document.createElement('div');
+                top.className = 'invite-top';
+
+                const indexLabel = document.createElement('span');
+                indexLabel.className = 'invite-index';
+                indexLabel.textContent = `INVITE_${String(idx + 1).padStart(3, '0')}`;
+
+                const codeLabel = document.createElement('span');
+                codeLabel.className = 'invite-code';
+                codeLabel.textContent = code;
+
+                top.append(indexLabel, codeLabel);
+
+                const preview = document.createElement('img');
+                preview.className = 'invite-preview';
+                preview.src = jpgDataUrl;
+                preview.alt = `Invitation ${idx + 1} with QR code ${code}`;
+
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = 'btn-download-jpg';
+                dlBtn.textContent = 'Download JPG';
+                dlBtn.addEventListener('click', () => {
+                    const a = document.createElement('a');
+                    a.href = jpgDataUrl;
+                    a.download = `invite_${String(idx + 1).padStart(3, '0')}_${code}.jpg`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                });
+
+                card.append(top, preview, dlBtn);
+                inviteGrid.appendChild(card);
+            });
+
+            qrStaging.innerHTML = '';
+            statusBar.style.display = 'flex';
+            statusText.textContent = `> GENERATED ${total} INVITATION${total === 1 ? '' : 'S'} (${corner.replace('-', ' ').toUpperCase()})`;
+        });
+    </script>
+</body>
+
+</html>
