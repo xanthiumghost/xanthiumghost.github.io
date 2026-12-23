@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Ideas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Emilys+Candy&family=Orbitron:wght@400..900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f3eddd;
+            --sage: #a9b08a;
+            --olive: #657b59;
+            --olive-dark: #4f6245;
+            --surface: rgba(255, 253, 248, 0.92);
+            --border: rgba(169, 176, 138, 0.45);
+            --text: #2d3328;
+            --muted: #616b59;
+            --save-bg: rgba(101, 123, 89, 0.14);
+            --save-text: #465a3c;
+            --save-border: #a9b08a;
+            --over-bg: #fdf0ee;
+            --over-text: #9e322e;
+            --over-border: #e6b8b5;
+            --neutral-bg: rgba(243, 237, 221, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Emilys Candy", serif;
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: linear-gradient(155deg, #f3eddd 0%, #ede8d5 48%, #dbe0cc 100%);
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            background-repeat: repeat;
+            background-size: 280px 280px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23657b59' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Chapel --%3E%3Cg transform='translate(24,22)'%3E%3Cpath d='M22 10 L22 2 M18 6 L26 6'/%3E%3Cpath d='M22 10 L8 26 L36 26 Z'/%3E%3Crect x='10' y='26' width='24' height='22'/%3E%3Cpath d='M18 48 V38 a4 4 0 0 1 8 0 V48'/%3E%3Ccircle cx='22' cy='21' r='2'/%3E%3C/g%3E%3C!-- Flower --%3E%3Cg transform='translate(175,30)'%3E%3Ccircle cx='20' cy='20' r='3.5'/%3E%3Ccircle cx='20' cy='11' r='4.5'/%3E%3Ccircle cx='20' cy='29' r='4.5'/%3E%3Ccircle cx='11' cy='20' r='4.5'/%3E%3Ccircle cx='29' cy='20' r='4.5'/%3E%3Cpath d='M20 34 V48 M20 42 Q26 39 28 34'/%3E%3C/g%3E%3C!-- Wedding Rings --%3E%3Cg transform='translate(105,120)'%3E%3Ccircle cx='16' cy='20' r='10'/%3E%3Ccircle cx='28' cy='20' r='10'/%3E%3Cpath d='M22 7 L25 3 L28 7 L25 10 Z'/%3E%3C/g%3E%3C!-- Olive Sprig --%3E%3Cg transform='translate(20,175) rotate(-18)'%3E%3Cpath d='M6 40 Q26 24 48 6'/%3E%3Cpath d='M18 30 Q14 20 22 18 Q26 25 18 30 Z'/%3E%3Cpath d='M28 22 Q38 22 36 30 Q29 29 28 22 Z'/%3E%3Cpath d='M36 15 Q32 6 40 4 Q44 11 36 15 Z'/%3E%3C/g%3E%3C!-- Heart & Sparkle --%3E%3Cg transform='translate(205,180)'%3E%3Cpath d='M20 30 C10 22 6 16 6 11 a6 6 0 0 1 11 -3 L20 12 L23 8 a6 6 0 0 1 11 3 c0 5 -4 11 -14 19 Z'/%3E%3Cpath d='M44 8 V16 M40 12 H48'/%3E%3C/g%3E%3C!-- Small Buds --%3E%3Cg transform='translate(115,220)'%3E%3Cpath d='M10 28 V14 M10 20 Q4 17 5 12 M10 14 Q16 11 15 6'/%3E%3Ccircle cx='10' cy='10' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(243, 237, 221, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-size: 1.55rem;
+            color: var(--olive-dark);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--olive-dark);
+            background-color: rgba(255, 253, 248, 0.72);
+            border: 1px solid var(--olive);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            padding: 0.45rem 1.15rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(101, 123, 89, 0.16);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(101, 123, 89, 0.35);
+        }
+
+        .nav-links a.active {
+            color: var(--cream);
+            background-color: var(--olive);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a.active:hover {
+            background-color: var(--olive-dark);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.1rem;
+            color: var(--olive-dark);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            margin: 2rem auto 0;
+            padding: 0 1.25rem 3.5rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--olive);
+            opacity: 0.8;
+        }
+
+        header.page-header h1 {
+            font-size: 2.45rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        /* Add Idea Trigger Bar */
+        .top-action-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+            color: #f3eddd;
+            border: none;
+            border-radius: 10px;
+            padding: 0.78rem 1.75rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 1.12rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            box-shadow: 0 6px 18px rgba(101, 123, 89, 0.2);
+            transition: transform 0.12s ease, opacity 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1px solid var(--sage);
+            border-radius: 8px;
+            padding: 0.55rem 1.15rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(169, 176, 138, 0.22);
+        }
+
+        .btn-danger {
+            background: var(--over-text);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.55rem 1.15rem;
+            font-family: "Emilys Candy", serif;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .sync-status {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* Ideas Board Card */
+        .ideas-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(101, 123, 89, 0.08);
+            backdrop-filter: blur(4px);
+        }
+
+        .ideas-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.8rem 1.25rem;
+            background: linear-gradient(90deg, rgba(169, 176, 138, 0.25), rgba(243, 237, 221, 0.75));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toolbar-left {
+            font-size: 1.05rem;
+            color: var(--olive-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .count-badge {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: var(--olive);
+            color: var(--cream);
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .sort-select {
+            padding: 0.42rem 0.7rem;
+            border: 1px solid var(--sage);
+            border-radius: 7px;
+            background: var(--cream);
+            color: var(--olive-dark);
+            font-family: "Emilys Candy", serif;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+
+        .ideas-list {
+            list-style: none;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .idea-item {
+            background: rgba(255, 253, 248, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            transition: border-color 0.15s ease;
+        }
+
+        .idea-item:hover {
+            border-color: var(--sage);
+        }
+
+        .idea-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .idea-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .type-badge {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: var(--save-bg);
+            color: var(--save-text);
+            border: 1px solid var(--save-border);
+        }
+
+        .idea-date {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.2rem;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-delete:hover {
+            color: var(--over-text);
+            background: var(--over-bg);
+        }
+
+        .idea-note-text {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .idea-file-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background: var(--neutral-bg);
+            border: 1px dashed var(--sage);
+            border-radius: 10px;
+            padding: 0.75rem 0.95rem;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-size: 1rem;
+            color: var(--olive-dark);
+            word-break: break-all;
+        }
+
+        .file-size {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .file-download-link {
+            text-decoration: none;
+            background: var(--olive);
+            color: var(--cream);
+            padding: 0.38rem 0.85rem;
+            border-radius: 7px;
+            font-size: 0.92rem;
+            white-space: nowrap;
+        }
+
+        .file-download-link:hover {
+            background: var(--olive-dark);
+        }
+
+        .idea-preview-img {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            object-fit: contain;
+            background: var(--cream);
+        }
+
+        .idea-file-desc {
+            font-size: 0.96rem;
+            color: var(--muted);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.75rem 1.25rem;
+            color: var(--muted);
+            font-size: 1.08rem;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(45, 51, 40, 0.42);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--cream);
+            border: 1px solid var(--sage);
+            border-radius: 14px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(45, 51, 40, 0.2);
+        }
+
+        .modal-card.wide {
+            max-width: 540px;
+            text-align: left;
+        }
+
+        .modal-card h2 {
+            font-size: 1.7rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            margin-bottom: 0.35rem;
+            text-align: center;
+        }
+
+        .modal-card p {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+            word-break: break-word;
+            text-align: center;
+        }
+
+        .type-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .choice-btn {
+            background: rgba(255, 253, 248, 0.92);
+            border: 1px solid var(--sage);
+            border-radius: 12px;
+            padding: 1.25rem 0.9rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--olive-dark);
+            font-family: "Emilys Candy", serif;
+            font-size: 1.15rem;
+            transition: background-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .choice-btn:hover {
+            background: var(--save-bg);
+            border-color: var(--olive);
+            transform: translateY(-2px);
+        }
+
+        .choice-btn svg {
+            width: 30px;
+            height: 30px;
+            color: var(--olive);
+        }
+
+        .choice-btn span.sub {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.68rem;
+            color: var(--muted);
+        }
+
+        .notepad-area {
+            width: 100%;
+            min-height: 220px;
+            padding: 1rem;
+            border: 1px solid var(--sage);
+            border-radius: 10px;
+            background: rgba(255, 253, 248, 0.96);
+            font-family: "Emilys Candy", serif;
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        .notepad-area:focus,
+        .file-desc-input:focus {
+            border-color: var(--olive);
+            box-shadow: 0 0 0 0.2rem rgba(101, 123, 89, 0.18);
+        }
+
+        .file-drop-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            border: 2px dashed var(--sage);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            background: rgba(255, 253, 248, 0.8);
+            cursor: pointer;
+            text-align: center;
+            margin-bottom: 0.85rem;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .file-drop-label:hover {
+            border-color: var(--olive);
+            background: var(--save-bg);
+        }
+
+        .file-drop-label input[type="file"] {
+            display: none;
+        }
+
+        .selected-file-label {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.78rem;
+            color: var(--olive-dark);
+            word-break: break-all;
+        }
+
+        .file-error {
+            color: var(--over-text);
+            background: var(--over-bg);
+            border: 1px solid var(--over-border);
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.92rem;
+            margin-bottom: 0.85rem;
+            display: none;
+            text-align: center;
+        }
+
+        .file-desc-input {
+            width: 100%;
+            min-height: 75px;
+            padding: 0.7rem 0.85rem;
+            border: 1px solid var(--sage);
+            border-radius: 10px;
+            background: rgba(255, 253, 248, 0.96);
+            font-family: "Emilys Candy", serif;
+            font-size: 0.98rem;
+            color: var(--text);
+            resize: vertical;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .site-footer {
+            background: rgba(243, 237, 221, 0.92);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand {
+            font-size: 1.35rem;
+            color: var(--olive-dark);
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                background: rgba(255, 253, 248, 0.72);
+                border: 1px solid var(--olive);
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                display: block;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.55rem 0.85rem;
+            }
+
+            .type-choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M10 4h4M12 6l-6 6h12l-6-6z" />
+                    <path d="M7 12v9h10v-9" />
+                    <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+                </svg>
+                Pixie + Wizard
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="ideas.html" class="active" aria-current="page">Ideas</a></li>
+                <li><a href="planner.html">Planner</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="top-action-bar">
+            <button type="button" class="btn-primary" id="openAddIdeaBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                </svg>
+                Add an Idea
+            </button>
+            <div class="sync-status" id="syncStatus">Saved locally</div>
+        </div>
+
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <path d="M58 14 Q48 7 40 14 Q48 21 58 14 Z" />
+                <path d="M102 14 Q112 7 120 14 Q112 21 102 14 Z" />
+                <circle cx="80" cy="14" r="3" />
+                <circle cx="80" cy="7" r="3" />
+                <circle cx="80" cy="21" r="3" />
+                <circle cx="73" cy="14" r="3" />
+                <circle cx="87" cy="14" r="3" />
+            </svg>
+            <h1>Wedding Ideas</h1>
+            <p>A shared board for notes, inspiration, and small files.</p>
+        </header>
+
+        <section class="ideas-card">
+            <div class="ideas-toolbar">
+                <span class="toolbar-left">
+                    Saved Ideas
+                    <span class="count-badge" id="ideasCount">0</span>
+                </span>
+                <select id="sortSelect" class="sort-select" aria-label="Sort ideas">
+                    <option value="latest">Sort: Latest First</option>
+                    <option value="oldest">Sort: Oldest First</option>
+                </select>
+            </div>
+            <ul class="ideas-list" id="ideasList"></ul>
+            <div class="empty-state" id="emptyState">No ideas yet. Click "Add an Idea" above to save your first note or
+                file.</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd</div>
+            <p>Collecting little sparks of inspiration...</p>
+        </div>
+    </footer>
+
+    <!-- Step 1: Choose Idea Type Modal -->
+    <div class="modal-overlay" id="typeModal" role="dialog" aria-modal="true" aria-labelledby="typeModalTitle">
+        <div class="modal-card">
+            <h2 id="typeModalTitle">Choose Idea Type</h2>
+            <p>What would you like to add to the board?</p>
+            <div class="type-choice-grid">
+                <button type="button" class="choice-btn" id="chooseTextBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 2v6h6M8 13h8M8 17h5" />
+                    </svg>
+                    Text Note
+                    <span class="sub">Blank Notepad</span>
+                </button>
+                <button type="button" class="choice-btn" id="chooseFileBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    Upload File
+                    <span class="sub">Max 700 KB</span>
+                </button>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="closeTypeModalBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2A: Text Notepad Modal -->
+    <div class="modal-overlay" id="textModal" role="dialog" aria-modal="true" aria-labelledby="textModalTitle">
+        <div class="modal-card wide">
+            <h2 id="textModalTitle">New Idea Note</h2>
+            <p>Write down your thoughts, links, or plans.</p>
+            <textarea id="notepadInput" class="notepad-area" placeholder="Start typing your idea..."></textarea>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelTextBtn">Cancel</button>
+                <button type="button" class="btn-primary" id="submitTextBtn">Submit Idea</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2B: File Upload Modal -->
+    <div class="modal-overlay" id="fileModal" role="dialog" aria-modal="true" aria-labelledby="fileModalTitle">
+        <div class="modal-card wide">
+            <h2 id="fileModalTitle">Upload a File</h2>
+            <p>Any file type up to 700 KB.</p>
+            <label class="file-drop-label" for="fileInput">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" style="color: var(--olive);" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Click to select a file</span>
+                <span class="selected-file-label" id="selectedFileLabel">No file selected</span>
+                <input type="file" id="fileInput" />
+            </label>
+            <div class="file-error" id="fileError"></div>
+            <textarea id="fileDescInput" class="file-desc-input"
+                placeholder="Optional description or note about this file..."></textarea>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelFileBtn">Cancel</button>
+                <button type="button" class="btn-primary" id="submitFileBtn">Upload Idea</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <h2 id="deleteModalTitle">Delete Idea?</h2>
+            <p id="deleteModalText">Are you sure you want to remove this idea? This cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const USE_FIREBASE = true;
+        const FIREBASE_COLLECTION = 'wedding_ideas';
+        const MAX_FILE_BYTES = 700 * 1024; // 700 KB
+        const STORAGE_KEY = 'wedding_ideas_data_v1';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBv4fmhtx66KSMU9LDEhuGvPPxqJUd7rBI",
+            authDomain: "matrimony-13eff.firebaseapp.com",
+            projectId: "matrimony-13eff",
+            storageBucket: "matrimony-13eff.firebasestorage.app",
+            messagingSenderId: "988463540080",
+            appId: "1:988463540080:web:b32c354e529467069b11b5",
+            measurementId: "G-9BHVRS5JH9"
+        };
+
+        let db = null, firestoreFns = null;
+        let ideas = [];
+        let sortBy = 'latest';
+        let selectedFile = null;
+        let pendingDeleteIdea = null;
+
+        // DOM Elements
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const syncStatus = document.getElementById('syncStatus');
+        const openAddIdeaBtn = document.getElementById('openAddIdeaBtn');
+        const ideasCount = document.getElementById('ideasCount');
+        const sortSelect = document.getElementById('sortSelect');
+        const ideasList = document.getElementById('ideasList');
+        const emptyState = document.getElementById('emptyState');
+
+        const typeModal = document.getElementById('typeModal');
+        const chooseTextBtn = document.getElementById('chooseTextBtn');
+        const chooseFileBtn = document.getElementById('chooseFileBtn');
+        const closeTypeModalBtn = document.getElementById('closeTypeModalBtn');
+
+        const textModal = document.getElementById('textModal');
+        const notepadInput = document.getElementById('notepadInput');
+        const cancelTextBtn = document.getElementById('cancelTextBtn');
+        const submitTextBtn = document.getElementById('submitTextBtn');
+
+        const fileModal = document.getElementById('fileModal');
+        const fileInput = document.getElementById('fileInput');
+        const selectedFileLabel = document.getElementById('selectedFileLabel');
+        const fileError = document.getElementById('fileError');
+        const fileDescInput = document.getElementById('fileDescInput');
+        const cancelFileBtn = document.getElementById('cancelFileBtn');
+        const submitFileBtn = document.getElementById('submitFileBtn');
+
+        const deleteModal = document.getElementById('deleteModal');
+        const deleteModalText = document.getElementById('deleteModalText');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        // Navbar Toggle
+        menuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuBtn.classList.toggle('is-open', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        function setSyncStatus(msg) {
+            if (syncStatus) syncStatus.textContent = msg;
+        }
+
+        function formatBytes(bytes) {
+            if (bytes < 1024) return `${bytes} B`;
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function formatDate(ts) {
+            return new Date(ts).toLocaleString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function closeAllModals() {
+            typeModal.classList.remove('open');
+            textModal.classList.remove('open');
+            fileModal.classList.remove('open');
+            deleteModal.classList.remove('open');
+            pendingDeleteIdea = null;
+        }
+
+        // Firebase Initialization
+        async function initFirebase() {
+            if (!USE_FIREBASE) return;
+            try {
+                const [{initializeApp}, firestore] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+                ]);
+                db = firestore.getFirestore(initializeApp(firebaseConfig));
+                firestoreFns = firestore;
+                setSyncStatus('Connected to Firebase');
+            } catch (err) {
+                setSyncStatus('Firebase error — using local storage');
+            }
+        }
+
+        function saveLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ideas, sortBy}));
+            } catch (e) {
+                // LocalStorage quota may be exceeded if many files are saved
+            }
+        }
+
+        async function loadIdeas() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    ideas = Array.isArray(parsed.ideas) ? parsed.ideas : [];
+                    sortBy = parsed.sortBy || 'latest';
+                }
+            } catch (e) { }
+
+            if (db && firestoreFns) {
+                try {
+                    const snap = await firestoreFns.getDocs(firestoreFns.collection(db, FIREBASE_COLLECTION));
+                    ideas = snap.docs.map(docSnap => ({id: docSnap.id, ...docSnap.data()}));
+                    saveLocal();
+                    setSyncStatus('Synced with Firebase');
+                } catch (e) {
+                    setSyncStatus('Using local backup');
+                }
+            }
+            sortSelect.value = sortBy;
+        }
+
+        async function persistNewIdea(idea) {
+            ideas.push(idea);
+            saveLocal();
+            renderIdeas();
+
+            if (db && firestoreFns) {
+                setSyncStatus('Saving to Firebase...');
+                try {
+                    const {id, ...data} = idea;
+                    await firestoreFns.setDoc(firestoreFns.doc(db, FIREBASE_COLLECTION, id), data);
+                    setSyncStatus('Synced with Firebase');
+                } catch (e) {
+                    setSyncStatus('Sync failed — saved locally');
+                }
+            }
+        }
+
+        async function removeIdea(id) {
+            ideas = ideas.filter(item => item.id !== id);
+            saveLocal();
+            renderIdeas();
+
+            if (db && firestoreFns) {
+                setSyncStatus('Deleting from Firebase...');
+                try {
+                    await firestoreFns.deleteDoc(firestoreFns.doc(db, FIREBASE_COLLECTION, id));
+                    setSyncStatus('Synced with Firebase');
+                } catch (e) {
+                    setSyncStatus('Delete sync failed — removed locally');
+                }
+            }
+        }
+
+        // Render Ideas
+        function renderIdeas() {
+            ideasList.innerHTML = '';
+            ideasCount.textContent = ideas.length;
+            emptyState.style.display = ideas.length === 0 ? 'block' : 'none';
+
+            const sorted = [...ideas].sort((a, b) =>
+                sortBy === 'oldest' ? (a.createdAt || 0) - (b.createdAt || 0) : (b.createdAt || 0) - (a.createdAt || 0)
+            );
+
+            sorted.forEach(idea => {
+                const li = document.createElement('li');
+                li.className = 'idea-item';
+
+                const header = document.createElement('div');
+                header.className = 'idea-header';
+
+                const meta = document.createElement('div');
+                meta.className = 'idea-meta';
+
+                const badge = document.createElement('span');
+                badge.className = 'type-badge';
+                badge.textContent = idea.type === 'file' ? 'File' : 'Note';
+
+                const dateSpan = document.createElement('span');
+                dateSpan.className = 'idea-date';
+                dateSpan.textContent = formatDate(idea.createdAt || Date.now());
+
+                meta.append(badge, dateSpan);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'btn-delete';
+                delBtn.title = 'Delete idea';
+                delBtn.setAttribute('aria-label', 'Delete idea');
+                delBtn.textContent = '×';
+                delBtn.addEventListener('click', () => openDeleteModal(idea));
+
+                header.append(meta, delBtn);
+                li.appendChild(header);
+
+                if (idea.type === 'text') {
+                    const textDiv = document.createElement('div');
+                    textDiv.className = 'idea-note-text';
+                    textDiv.textContent = idea.content || '';
+                    li.appendChild(textDiv);
+                } else if (idea.type === 'file') {
+                    const fileBox = document.createElement('div');
+                    fileBox.className = 'idea-file-box';
+
+                    const info = document.createElement('div');
+                    info.className = 'file-info';
+
+                    const nameWrap = document.createElement('div');
+                    const nameEl = document.createElement('div');
+                    nameEl.className = 'file-name';
+                    nameEl.textContent = idea.fileName || 'Attachment';
+                    const sizeEl = document.createElement('div');
+                    sizeEl.className = 'file-size';
+                    sizeEl.textContent = formatBytes(idea.fileSize || 0);
+                    nameWrap.append(nameEl, sizeEl);
+                    info.appendChild(nameWrap);
+
+                    const dlLink = document.createElement('a');
+                    dlLink.className = 'file-download-link';
+                    dlLink.href = idea.fileData || '#';
+                    dlLink.download = idea.fileName || 'download';
+                    dlLink.textContent = 'Download';
+
+                    fileBox.append(info, dlLink);
+                    li.appendChild(fileBox);
+
+                    if (idea.fileType && idea.fileType.startsWith('image/') && idea.fileData) {
+                        const img = document.createElement('img');
+                        img.className = 'idea-preview-img';
+                        img.src = idea.fileData;
+                        img.alt = idea.fileName || 'Uploaded image';
+                        li.appendChild(img);
+                    }
+
+                    if (idea.description) {
+                        const descDiv = document.createElement('div');
+                        descDiv.className = 'idea-file-desc';
+                        descDiv.textContent = idea.description;
+                        li.appendChild(descDiv);
+                    }
+                }
+
+                ideasList.appendChild(li);
+            });
+        }
+
+        // Modal Handlers
+        openAddIdeaBtn.addEventListener('click', () => {
+            typeModal.classList.add('open');
+        });
+
+        closeTypeModalBtn.addEventListener('click', closeAllModals);
+
+        chooseTextBtn.addEventListener('click', () => {
+            typeModal.classList.remove('open');
+            notepadInput.value = '';
+            textModal.classList.add('open');
+            setTimeout(() => notepadInput.focus(), 50);
+        });
+
+        chooseFileBtn.addEventListener('click', () => {
+            typeModal.classList.remove('open');
+            selectedFile = null;
+            fileInput.value = '';
+            selectedFileLabel.textContent = 'No file selected';
+            fileDescInput.value = '';
+            fileError.style.display = 'none';
+            fileError.textContent = '';
+            fileModal.classList.add('open');
+        });
+
+        cancelTextBtn.addEventListener('click', closeAllModals);
+        cancelFileBtn.addEventListener('click', closeAllModals);
+        cancelDeleteBtn.addEventListener('click', closeAllModals);
+
+        [typeModal, textModal, fileModal, deleteModal].forEach(modal => {
+            modal.addEventListener('click', e => {
+                if (e.target === modal) closeAllModals();
+            });
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeAllModals();
+        });
+
+        // Submit Text Note
+        submitTextBtn.addEventListener('click', async () => {
+            const text = notepadInput.value.trim();
+            if (!text) {
+                notepadInput.focus();
+                return;
+            }
+            const idea = {
+                id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+                type: 'text',
+                content: text,
+                createdAt: Date.now()
+            };
+            closeAllModals();
+            await persistNewIdea(idea);
+        });
+
+        // File Validation
+        fileInput.addEventListener('change', () => {
+            fileError.style.display = 'none';
+            fileError.textContent = '';
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) {
+                selectedFile = null;
+                selectedFileLabel.textContent = 'No file selected';
+                return;
+            }
+            if (file.size > MAX_FILE_BYTES) {
+                selectedFile = null;
+                fileInput.value = '';
+                selectedFileLabel.textContent = 'No file selected';
+                fileError.textContent = `File is too large (${formatBytes(file.size)}). Maximum allowed size is 700 KB.`;
+                fileError.style.display = 'block';
+                return;
+            }
+            selectedFile = file;
+            selectedFileLabel.textContent = `${file.name} (${formatBytes(file.size)})`;
+        });
+
+        // Submit File
+        submitFileBtn.addEventListener('click', () => {
+            if (!selectedFile) {
+                fileError.textContent = 'Please select a file (max 700 KB) first.';
+                fileError.style.display = 'block';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = async () => {
+                const idea = {
+                    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+                    type: 'file',
+                    fileName: selectedFile.name,
+                    fileSize: selectedFile.size,
+                    fileType: selectedFile.type || 'application/octet-stream',
+                    fileData: reader.result,
+                    description: fileDescInput.value.trim(),
+                    createdAt: Date.now()
+                };
+                closeAllModals();
+                await persistNewIdea(idea);
+            };
+            reader.onerror = () => {
+                fileError.textContent = 'Could not read the selected file.';
+                fileError.style.display = 'block';
+            };
+            reader.readAsDataURL(selectedFile);
+        });
+
+        // Delete Confirmation
+        function openDeleteModal(idea) {
+            pendingDeleteIdea = idea;
+            const label = idea.type === 'file' ? `"${idea.fileName}"` : 'this note';
+            deleteModalText.textContent = `Are you sure you want to delete ${label}? This cannot be undone.`;
+            deleteModal.classList.add('open');
+        }
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+            if (!pendingDeleteIdea) return;
+            const id = pendingDeleteIdea.id;
+            closeAllModals();
+            await removeIdea(id);
+        });
+
+        // Sort Handler
+        sortSelect.addEventListener('change', () => {
+            sortBy = sortSelect.value;
+            saveLocal();
+            renderIdeas();
+        });
+
+        // Boot
+        (async () => {
+            await initFirebase();
+            await loadIdeas();
+            renderIdeas();
+        })();
+    </script>
+</body>
+
+</html>
