@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER // OUR WEDDING</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --text: #e2f1f8;
+            --muted: #6c809a;
+            --border: rgba(0, 240, 255, 0.36);
+            --neutral-bg: rgba(10, 12, 22, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--cyan) #0a0c16;
+        }
+
+        *::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: #0a0c16;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyan) 0%, var(--magenta) 100%);
+            border: 2px solid #0a0c16;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: 400;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.14) 0px,
+                    rgba(0, 0, 0, 0.14) 1px,
+                    transparent 1px,
+                    transparent 3px);
+            z-index: 999;
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-shadow: 0 0 10px rgba(252, 238, 9, 0.4);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--cyan);
+            background-color: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            line-height: 1.35;
+            padding: 0.45rem 0.95rem;
+            text-align: center;
+            white-space: nowrap;
+            text-transform: uppercase;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(0, 240, 255, 0.18);
+            border-color: var(--cyan);
+            color: var(--yellow);
+        }
+
+        .nav-links a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(0, 240, 255, 0.35);
+        }
+
+        .nav-links a.active {
+            color: var(--bg-dark);
+            background-color: var(--cyan);
+            border-color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .nav-links a.active:hover {
+            background-color: var(--yellow);
+            border-color: var(--yellow);
+        }
+
+        .menu-btn {
+            display: none;
+            background: rgba(14, 16, 28, 0.9);
+            border: 1px solid var(--cyan);
+            padding: 0.35rem 0.6rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.1rem;
+            color: var(--cyan);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 3rem 1.1rem 4rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .save-card {
+            width: 100%;
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+            padding: 2.85rem 2rem;
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.14), inset 0 0 18px rgba(0, 240, 255, 0.04);
+        }
+
+        .header-ornament {
+            width: 150px;
+            height: 26px;
+            margin: 0 auto 0.6rem;
+            display: block;
+            color: var(--cyan);
+            opacity: 0.85;
+        }
+
+        .eyebrow {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.18em;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            color: var(--magenta);
+            margin-bottom: 0.55rem;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.1rem, 6vw, 3.6rem);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1.18;
+            color: var(--yellow);
+            text-shadow: 0 0 14px rgba(252, 238, 9, 0.45), 3px 3px 0px var(--magenta);
+            margin-bottom: 0.65rem;
+        }
+
+        .wedding-date {
+            color: var(--cyan);
+            font-size: clamp(1.15rem, 2.8vw, 1.55rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 2.15rem;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .time-box {
+            background: var(--neutral-bg);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+            padding: 1.45rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.08);
+        }
+
+        .time-value {
+            font-family: "Orbitron", sans-serif;
+            font-weight: 900;
+            font-size: clamp(2.2rem, 5.4vw, 3.75rem);
+            line-height: 1;
+            color: var(--yellow);
+            text-shadow: 0 0 10px rgba(252, 238, 9, 0.35);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 0.5rem;
+        }
+
+        .time-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        .countdown-message {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.45rem;
+            color: var(--yellow);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.65rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+            box-shadow: 0 0 16px rgba(255, 0, 85, 0.45);
+            transition: transform 0.1s, background-color 0.15s, color 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.65);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.78rem 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.86rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.15s, color 0.15s;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-secondary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+        }
+
+        .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .footer-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                display: block;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.55rem 0.85rem;
+            }
+
+            .save-card {
+                padding: 2rem 1.1rem;
+            }
+
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .time-box {
+                padding: 1.15rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M10 4h4M12 6l-6 6h12l-6-6z" />
+                    <path d="M7 12v9h10v-9" />
+                    <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+                </svg>
+                Pixie + Wizard
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html" class="active" aria-current="page">Home</a></li>
+                <li><a href="photos.html">Photos</a></li>
+                <li><a href="rsvp.html">RSVP</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="pixard.html">Pixard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="save-card">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <circle cx="80" cy="14" r="4" />
+            </svg>
+
+            <p class="eyebrow">Save // The Date</p>
+            <h1 class="hero-title">We're Getting Married!</h1>
+            <p class="wedding-date">Saturday, 21 August 2027</p>
+
+            <div class="countdown-grid" id="countdownGrid" aria-live="polite">
+                <div class="time-box"><span class="time-value" id="days">--</span><span class="time-label">Days</span>
+                </div>
+                <div class="time-box"><span class="time-value" id="hours">--</span><span class="time-label">Hours</span>
+                </div>
+                <div class="time-box"><span class="time-value" id="minutes">--</span><span
+                        class="time-label">Minutes</span></div>
+                <div class="time-box"><span class="time-value" id="seconds">--</span><span
+                        class="time-label">Seconds</span></div>
+            </div>
+
+            <p class="countdown-message" id="countdownMessage">Today is the big day!</p>
+
+            <div class="cta-row">
+                <a href="rsvp.html" class="btn-primary">RSVP Now</a>
+                <a href="photos.html" class="btn-secondary">Share Photos</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd // Cyber</div>
+            <p>In sickness and in health...</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuBtn.classList.toggle('is-open', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        const targetDate = new Date('2027-08-21T00:00:00+05:30').getTime();
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const countdownGrid = document.getElementById('countdownGrid');
+        const countdownMessage = document.getElementById('countdownMessage');
+        const pad = n => String(n).padStart(2, '0');
+
+        function updateCountdown() {
+            const diff = targetDate - Date.now();
+            if (diff <= 0) {
+                countdownGrid.style.display = 'none';
+                countdownMessage.style.display = 'block';
+                return;
+            }
+            daysEl.textContent = Math.floor(diff / 86400000);
+            hoursEl.textContent = pad(Math.floor((diff / 3600000) % 24));
+            minutesEl.textContent = pad(Math.floor((diff / 60000) % 60));
+            secondsEl.textContent = pad(Math.floor((diff / 1000) % 60));
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+
+</html>

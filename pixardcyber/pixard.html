@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER // PIXARD HUB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --text: #e2f1f8;
+            --muted: #6c809a;
+            --border: rgba(0, 240, 255, 0.36);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--cyan) #0a0c16;
+        }
+
+        *::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: #0a0c16;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyan) 0%, var(--magenta) 100%);
+            border: 2px solid #0a0c16;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px);
+            z-index: 999;
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-decoration: none;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cyan);
+            background: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            padding: 0.45rem 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 240, 255, 0.18);
+            color: var(--yellow);
+        }
+
+        .menu-btn {
+            display: none;
+            background: rgba(14, 16, 28, 0.9);
+            border: 1px solid var(--cyan);
+            padding: 0.35rem 0.6rem;
+            color: var(--cyan);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 2.25rem auto 0;
+            padding: 0 1.1rem 3.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hub-view {
+            width: 100%;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--cyan);
+            opacity: 0.85;
+        }
+
+        header.page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--cyan);
+            font-size: 0.96rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hub-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+            padding: 1.55rem 1.4rem;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.08);
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--cyan);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
+        }
+
+        .hub-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        .hub-card p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+            }
+
+            .hub-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">Pixie + Wizard</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="ideas.html">Ideas</a></li>
+                <li><a href="planner.html">Planner</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hub-view" id="hubView">
+            <header class="page-header">
+                <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                    aria-hidden="true">
+                    <path d="M10 14 H58 M102 14 H150" />
+                    <circle cx="80" cy="14" r="4" />
+                </svg>
+                <h1>Pixard // Hub</h1>
+                <p>Everything Behind the Scenes for the Big Day</p>
+            </header>
+
+            <div class="hub-grid">
+                <a class="hub-card" href="budget.html">
+                    <h2>Budget</h2>
+                    <p>Track expected budget, vendors, sub-items, and edit history.</p>
+                </a>
+                <a class="hub-card" href="guests.html">
+                    <h2>Guests</h2>
+                    <p>Manage the guest list, formalities, and plus add-ons.</p>
+                </a>
+                <a class="hub-card" href="ideas.html">
+                    <h2>Ideas</h2>
+                    <p>Lightbulb over head</p>
+                </a>
+                <a class="hub-card" href="planner.html">
+                    <h2>Planner</h2>
+                    <p>For many are the plans of a mans heart...</p>
+                </a>
+                <a class="hub-card" href="tasks.html">
+                    <h2>Tasks</h2>
+                    <p>Stay on top of checklists, notes, and due dates.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd // Cyber</div>
+            <p>Behind the curtain...</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => {const isOpen = navLinks.classList.toggle('open'); menuBtn.classList.toggle('is-open', isOpen); menuBtn.setAttribute('aria-expanded', String(isOpen));});
+    </script>
+</body>
+
+</html>

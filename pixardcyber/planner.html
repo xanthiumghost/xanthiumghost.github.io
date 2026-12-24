@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER // PLANNER MATRIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --text: #e2f1f8;
+            --muted: #6c809a;
+            --border: rgba(0, 240, 255, 0.36);
+            --neutral-bg: rgba(10, 12, 22, 0.85);
+            --over-bg: rgba(255, 0, 85, 0.16);
+            --over-text: #ff4d88;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--cyan) #0a0c16;
+        }
+
+        *::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: #0a0c16;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyan) 0%, var(--magenta) 100%);
+            border: 2px solid #0a0c16;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px);
+            z-index: 999;
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-decoration: none;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cyan);
+            background: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            padding: 0.45rem 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links a.active {
+            color: var(--bg-dark);
+            background: var(--cyan);
+            font-weight: 700;
+        }
+
+        .menu-btn {
+            display: none;
+            background: rgba(14, 16, 28, 0.9);
+            border: 1px solid var(--cyan);
+            padding: 0.35rem 0.6rem;
+            color: var(--cyan);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 940px;
+            margin: 2rem auto 0;
+            padding: 0 1.1rem 3.5rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.65rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--cyan);
+            opacity: 0.85;
+        }
+
+        header.page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--cyan);
+            font-size: 0.96rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+
+        .planner-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+            padding: 1.35rem;
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.12);
+        }
+
+        .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cal-month {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        .cal-nav {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .btn-secondary {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.42rem 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+        }
+
+        .cal-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            color: var(--cyan);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .cal-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.35rem;
+        }
+
+        .day-btn {
+            aspect-ratio: 1 / 1;
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            background: var(--neutral-bg);
+            color: var(--text);
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .day-btn.muted {
+            opacity: 0.32;
+        }
+
+        .day-btn.today {
+            border-color: var(--yellow);
+            color: var(--yellow);
+        }
+
+        .day-btn.selected {
+            background: var(--magenta);
+            color: #fff;
+            border-color: var(--magenta);
+        }
+
+        .day-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--cyan);
+            margin-top: 2px;
+        }
+
+        .day-btn.selected .day-dot {
+            background: var(--yellow);
+        }
+
+        .sync-status {
+            margin-top: 0.85rem;
+            font-size: 0.88rem;
+            color: var(--cyan);
+            opacity: 0.8;
+            text-align: right;
+        }
+
+        .diary-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .diary-heading h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            color: var(--yellow);
+        }
+
+        .diary-count {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.76rem;
+            color: var(--cyan);
+        }
+
+        .event-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1.15rem;
+            padding: 0.9rem;
+            background: var(--neutral-bg);
+            border: 1px solid var(--border);
+        }
+
+        .event-form input[type="text"],
+        .event-form input[type="time"] {
+            padding: 0.6rem 0.75rem;
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            background: var(--panel-bg);
+            color: var(--yellow);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.98rem;
+            outline: none;
+        }
+
+        .event-form input[type="time"] {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.82rem;
+        }
+
+        .time-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+        }
+
+        .time-field label {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: var(--cyan);
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+
+        .time-field input {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.68rem 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+        }
+
+        .event-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .event-item {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: start;
+            gap: 0.65rem;
+            padding: 0.75rem 0.85rem;
+            background: var(--neutral-bg);
+            border: 1px solid var(--border);
+        }
+
+        .event-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 0.2rem;
+            accent-color: var(--cyan);
+            cursor: pointer;
+        }
+
+        .event-time {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            color: var(--cyan);
+            margin-bottom: 0.15rem;
+        }
+
+        .event-title {
+            font-size: 1.04rem;
+            color: var(--yellow);
+        }
+
+        .event-desc {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .event-item.done .event-title,
+        .event-item.done .event-desc {
+            text-decoration: line-through;
+            opacity: 0.65;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--magenta);
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            width: 26px;
+            height: 26px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background: var(--over-bg);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 1.5rem 0.75rem;
+            color: var(--muted);
+        }
+
+        .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 760px) {
+            .planner-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">Pixie + Wizard</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="ideas.html">Ideas</a></li>
+                <li><a href="planner.html" class="active" aria-current="page">Planner</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <circle cx="80" cy="14" r="4" />
+            </svg>
+            <h1>Planner // Grid</h1>
+            <p>Daily Diary &amp; Timed Events Synced With Tasks</p>
+        </header>
+
+        <section class="planner-grid">
+            <div class="card">
+                <div class="cal-header">
+                    <div class="cal-nav">
+                        <button type="button" class="btn-secondary" id="prevMonthBtn"
+                            aria-label="Previous month">‹</button>
+                        <button type="button" class="btn-secondary" id="todayBtn">Today</button>
+                        <button type="button" class="btn-secondary" id="nextMonthBtn" aria-label="Next month">›</button>
+                    </div>
+                    <div class="cal-month" id="calMonthLabel"></div>
+                </div>
+                <div class="cal-weekdays">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="cal-days" id="calDays"></div>
+                <div class="sync-status" id="syncStatus">Saved locally</div>
+            </div>
+
+            <div class="card">
+                <div class="diary-heading">
+                    <h2 id="selectedDateLabel"></h2><span class="diary-count" id="dayEventCount">0 entries</span>
+                </div>
+                <form class="event-form" id="eventForm">
+                    <input type="text" id="eventTitle" placeholder="Event or task title" required />
+                    <input type="text" id="eventDesc" placeholder="Diary notes / description (optional)" />
+                    <div class="time-row">
+                        <div class="time-field"><label for="startTime">Start time</label><input type="time"
+                                id="startTime" /></div>
+                        <div class="time-field"><label for="endTime">End time</label><input type="time" id="endTime" />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">+ Add to Day</button>
+                </form>
+                <ul class="event-list" id="eventList"></ul>
+                <div class="empty-state" id="emptyState">No entries for this date yet.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd // Cyber</div>
+            <p>Day by day...</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        const USE_FIREBASE = true;
+        const TASKS_DOC_PATH = {collection: 'wedding', docId: 'tasks'};
+        const PLANNER_TIMES_DOC_PATH = {collection: 'wedding', docId: 'plannerTimes'};
+        const firebaseConfig = {apiKey: "AIzaSyBv4fmhtx66KSMU9LDEhuGvPPxqJUd7rBI", authDomain: "matrimony-13eff.firebaseapp.com", projectId: "matrimony-13eff", storageBucket: "matrimony-13eff.firebasestorage.app", messagingSenderId: "988463540080", appId: "1:988463540080:web:b32c354e529467069b11b5", measurementId: "G-9BHVRS5JH9"};
+        const TASKS_STORAGE_KEY = 'wedding_tasks_data_v1';
+        const TIMES_STORAGE_KEY = 'wedding_planner_times_v1';
+        let db = null, firestoreFns = null, saveTimer = null, tasks = [], plannerTimes = {};
+        const today = new Date(), todayIso = toIsoDate(today.getFullYear(), today.getMonth(), today.getDate());
+        let viewYear = today.getFullYear(), viewMonth = today.getMonth(), selectedDate = todayIso;
+
+        const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks'), calMonthLabel = document.getElementById('calMonthLabel'), calDays = document.getElementById('calDays');
+        const prevMonthBtn = document.getElementById('prevMonthBtn'), nextMonthBtn = document.getElementById('nextMonthBtn'), todayBtn = document.getElementById('todayBtn');
+        const selectedDateLabel = document.getElementById('selectedDateLabel'), dayEventCount = document.getElementById('dayEventCount'), eventForm = document.getElementById('eventForm');
+        const eventTitleInput = document.getElementById('eventTitle'), eventDescInput = document.getElementById('eventDesc'), startTimeInput = document.getElementById('startTime'), endTimeInput = document.getElementById('endTime');
+        const eventList = document.getElementById('eventList'), emptyState = document.getElementById('emptyState'), syncStatus = document.getElementById('syncStatus');
+
+        menuBtn.addEventListener('click', () => {const isOpen = navLinks.classList.toggle('open'); menuBtn.classList.toggle('is-open', isOpen); menuBtn.setAttribute('aria-expanded', String(isOpen));});
+        function toIsoDate(y, m, d) {return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;}
+        function formatDisplayDate(iso) {const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-IN', {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'});}
+        function setSyncStatus(msg) {if (syncStatus) syncStatus.textContent = msg;}
+        function sanitizeTasksForSync(list) {return list.map(t => ({id: t.id, title: String(t.title || ''), description: String(t.description || ''), dueDate: String(t.dueDate || ''), done: Boolean(t.done)}));}
+
+        async function initFirebase() {if (!USE_FIREBASE) return; try {const [{initializeApp}, firestore] = await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')]); db = firestore.getFirestore(initializeApp(firebaseConfig)); firestoreFns = firestore; setSyncStatus('Connected to Firebase');} catch {setSyncStatus('Firebase error — using local storage');} }
+        async function loadData() {try {const st = JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY) || 'null'); if (st && Array.isArray(st.tasks)) tasks = sanitizeTasksForSync(st.tasks);} catch { } try {const tm = JSON.parse(localStorage.getItem(TIMES_STORAGE_KEY) || '{}'); if (tm && typeof tm === 'object') plannerTimes = tm;} catch { } if (db && firestoreFns) {try {const [ts, tms] = await Promise.all([firestoreFns.getDoc(firestoreFns.doc(db, TASKS_DOC_PATH.collection, TASKS_DOC_PATH.docId)), firestoreFns.getDoc(firestoreFns.doc(db, PLANNER_TIMES_DOC_PATH.collection, PLANNER_TIMES_DOC_PATH.docId))]); if (ts.exists() && Array.isArray(ts.data().tasks)) tasks = sanitizeTasksForSync(ts.data().tasks); if (tms.exists() && tms.data().times) plannerTimes = {...plannerTimes, ...tms.data().times}; localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify({tasks, filterBy: 'all'})); localStorage.setItem(TIMES_STORAGE_KEY, JSON.stringify(plannerTimes)); setSyncStatus('Synced with Tasks');} catch {setSyncStatus('Using local backup');} } }
+        function saveData() {const clean = sanitizeTasksForSync(tasks); try {const prev = JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY) || '{}'); localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify({tasks: clean, filterBy: prev.filterBy || 'all'})); localStorage.setItem(TIMES_STORAGE_KEY, JSON.stringify(plannerTimes));} catch { } if (db && firestoreFns) {setSyncStatus('Syncing with Tasks...'); clearTimeout(saveTimer); saveTimer = setTimeout(async () => {try {await Promise.all([firestoreFns.setDoc(firestoreFns.doc(db, TASKS_DOC_PATH.collection, TASKS_DOC_PATH.docId), {tasks: clean, updatedAt: new Date().toISOString()}), firestoreFns.setDoc(firestoreFns.doc(db, PLANNER_TIMES_DOC_PATH.collection, PLANNER_TIMES_DOC_PATH.docId), {times: plannerTimes, updatedAt: new Date().toISOString()})]); setSyncStatus('Synced with Tasks');} catch {setSyncStatus('Sync failed');} }, 400);} }
+
+        function renderCalendar() {
+            calMonthLabel.textContent = new Date(viewYear, viewMonth, 1).toLocaleDateString('en-IN', {month: 'long', year: 'numeric'});
+            const counts = new Map(); tasks.forEach(t => {if (t.dueDate) counts.set(t.dueDate, (counts.get(t.dueDate) || 0) + 1);});
+            const firstWeekday = new Date(viewYear, viewMonth, 1).getDay(), daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate(), prevDays = new Date(viewYear, viewMonth, 0).getDate();
+            calDays.innerHTML = '';
+            for (let i = firstWeekday - 1; i >= 0; i--) {const d = prevDays - i; calDays.appendChild(createDayButton(d, toIsoDate(viewYear, viewMonth - 1, d), true, false));}
+            for (let d = 1; d <= daysInMonth; d++) {const iso = toIsoDate(viewYear, viewMonth, d); calDays.appendChild(createDayButton(d, iso, false, counts.has(iso)));}
+            const trailing = (7 - (calDays.children.length % 7)) % 7;
+            for (let d = 1; d <= trailing; d++) calDays.appendChild(createDayButton(d, toIsoDate(viewYear, viewMonth + 1, d), true, false));
+        }
+        function createDayButton(dayNum, iso, isMuted, hasEvents) {const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'day-btn'; if (isMuted) btn.classList.add('muted'); if (iso === todayIso) btn.classList.add('today'); if (iso === selectedDate) btn.classList.add('selected'); btn.innerHTML = `<span>${dayNum}</span>${hasEvents ? '<span class="day-dot"></span>' : ''}`; btn.addEventListener('click', () => {selectedDate = iso; const [y, m] = iso.split('-').map(Number); viewYear = y; viewMonth = m - 1; renderCalendar(); renderDayEvents();}); return btn;}
+        function renderDayEvents() {
+            selectedDateLabel.textContent = formatDisplayDate(selectedDate);
+            const dayTasks = tasks.filter(t => t.dueDate === selectedDate).sort((a, b) => (plannerTimes[a.id]?.startTime || '99:99').localeCompare(plannerTimes[b.id]?.startTime || '99:99'));
+            dayEventCount.textContent = `${dayTasks.length} ${dayTasks.length === 1 ? 'entry' : 'entries'}`;
+            eventList.innerHTML = ''; emptyState.style.display = dayTasks.length === 0 ? 'block' : 'none';
+            dayTasks.forEach(task => {
+                const li = document.createElement('li'); li.className = `event-item${task.done ? ' done' : ''}`;
+                const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = Boolean(task.done); cb.addEventListener('change', () => {task.done = cb.checked; li.classList.toggle('done', task.done); saveData();});
+                const body = document.createElement('div'); const tm = plannerTimes[task.id] || {};
+                if (tm.startTime || tm.endTime) {const t = document.createElement('div'); t.className = 'event-time'; t.textContent = tm.startTime && tm.endTime ? `${tm.startTime} – ${tm.endTime}` : (tm.startTime || tm.endTime); body.appendChild(t);}
+                const title = document.createElement('div'); title.className = 'event-title'; title.textContent = task.title; body.appendChild(title);
+                if (task.description) {const desc = document.createElement('div'); desc.className = 'event-desc'; desc.textContent = task.description; body.appendChild(desc);}
+                const del = document.createElement('button'); del.type = 'button'; del.className = 'btn-delete'; del.textContent = '×'; del.addEventListener('click', () => {tasks = tasks.filter(t => t.id !== task.id); delete plannerTimes[task.id]; saveData(); renderCalendar(); renderDayEvents();});
+                li.append(cb, body, del); eventList.appendChild(li);
+            });
+        }
+
+        prevMonthBtn.addEventListener('click', () => {viewMonth = (viewMonth + 11) % 12; if (viewMonth === 11) viewYear--; renderCalendar();});
+        nextMonthBtn.addEventListener('click', () => {viewMonth = (viewMonth + 1) % 12; if (viewMonth === 0) viewYear++; renderCalendar();});
+        todayBtn.addEventListener('click', () => {viewYear = today.getFullYear(); viewMonth = today.getMonth(); selectedDate = todayIso; renderCalendar(); renderDayEvents();});
+        eventForm.addEventListener('submit', e => {e.preventDefault(); const title = eventTitleInput.value.trim(); if (!title) return; const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); tasks.unshift({id, title, description: eventDescInput.value.trim(), dueDate: selectedDate, done: false}); if (startTimeInput.value || endTimeInput.value) plannerTimes[id] = {startTime: startTimeInput.value || '', endTime: endTimeInput.value || ''}; eventTitleInput.value = ''; eventDescInput.value = ''; startTimeInput.value = ''; endTimeInput.value = ''; saveData(); renderCalendar(); renderDayEvents();});
+        (async () => {await initFirebase(); await loadData(); renderCalendar(); renderDayEvents();})();
+    </script>
+</body>
+
+</html>

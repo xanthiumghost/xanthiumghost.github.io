@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER // BUDGET MATRIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+
+    <!-- jsPDF + AutoTable for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --surface: rgba(18, 22, 38, 0.95);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --text: #e2f1f8;
+            --muted: #6c809a;
+            --border: rgba(0, 240, 255, 0.36);
+
+            --save-bg: rgba(0, 240, 255, 0.12);
+            --save-text: #00f0ff;
+            --save-border: rgba(0, 240, 255, 0.65);
+
+            --over-bg: rgba(255, 0, 85, 0.14);
+            --over-text: #ff4d88;
+            --over-border: rgba(255, 0, 85, 0.7);
+            --neutral-bg: rgba(10, 12, 22, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--cyan) rgba(10, 12, 22, 0.9);
+        }
+
+        *::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: #0a0c16;
+            border-left: 1px solid rgba(0, 240, 255, 0.25);
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyan) 0%, var(--magenta) 100%);
+            border: 2px solid #0a0c16;
+        }
+
+        *::-webkit-scrollbar-thumb:hover {
+            background: var(--yellow);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: 400;
+            line-height: 1.45;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Subtle CRT scanline overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.14) 0px,
+                    rgba(0, 0, 0, 0.14) 1px,
+                    transparent 1px,
+                    transparent 3px);
+            z-index: 999;
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-shadow: 0 0 10px rgba(252, 238, 9, 0.4);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--cyan);
+            background-color: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            line-height: 1.35;
+            padding: 0.45rem 0.95rem;
+            text-align: center;
+            white-space: nowrap;
+            text-transform: uppercase;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(0, 240, 255, 0.18);
+            border-color: var(--cyan);
+            color: var(--yellow);
+        }
+
+        .nav-links a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(0, 240, 255, 0.35);
+        }
+
+        .nav-links a.active {
+            color: var(--bg-dark);
+            background-color: var(--cyan);
+            border-color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .nav-links a.active:hover {
+            background-color: var(--yellow);
+            border-color: var(--yellow);
+        }
+
+        .menu-btn {
+            display: none;
+            background: rgba(14, 16, 28, 0.9);
+            border: 1px solid var(--cyan);
+            padding: 0.35rem 0.6rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.1rem;
+            color: var(--cyan);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 920px;
+            margin: 1.75rem auto 0;
+            padding: 0 1rem 3.25rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.65rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--cyan);
+            opacity: 0.85;
+        }
+
+        header.page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.55rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--cyan);
+            font-size: 0.96rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+
+        .summary-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.14), inset 0 0 16px rgba(0, 240, 255, 0.04);
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+            padding: 1.25rem 1.35rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .budget-input-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 1.05rem;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.28);
+            margin-bottom: 1.05rem;
+        }
+
+        .budget-input-row label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        .currency-input {
+            display: flex;
+            align-items: center;
+            background: var(--neutral-bg);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            padding: 0 0.7rem;
+            max-width: 100%;
+        }
+
+        .currency-symbol {
+            font-family: "Orbitron", sans-serif;
+            color: var(--magenta);
+            font-weight: 700;
+            margin-right: 0.35rem;
+            user-select: none;
+        }
+
+        .currency-input input {
+            border: none;
+            background: transparent;
+            padding: 0.55rem 0;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--yellow);
+            width: 145px;
+            max-width: 100%;
+            outline: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.85rem;
+        }
+
+        .stat-box {
+            padding: 0.85rem 0.95rem;
+            background: var(--neutral-bg);
+            border: 1px solid var(--border);
+        }
+
+        .stat-box.saving {
+            background: var(--save-bg);
+            border-color: var(--save-border);
+            color: var(--save-text);
+        }
+
+        .stat-box.over {
+            background: var(--over-bg);
+            border-color: var(--over-border);
+            color: var(--over-text);
+        }
+
+        .stat-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.92;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.28rem;
+            font-weight: 700;
+            word-break: break-word;
+            color: var(--yellow);
+        }
+
+        .stat-box.over .stat-value {
+            color: var(--over-text);
+        }
+
+        .stat-sub {
+            font-size: 0.86rem;
+            margin-top: 0.18rem;
+            color: var(--muted);
+        }
+
+        .progress-wrap {
+            margin-top: 1rem;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(0, 240, 255, 0.14);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan) 0%, var(--magenta) 100%);
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .progress-fill.over {
+            background: var(--magenta);
+        }
+
+        .sync-status {
+            margin-top: 0.65rem;
+            font-size: 0.86rem;
+            color: var(--cyan);
+            opacity: 0.8;
+            text-align: right;
+        }
+
+        .add-form {
+            display: grid;
+            grid-template-columns: 1fr 155px auto;
+            gap: 0.55rem;
+            margin-bottom: 1.25rem;
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+            padding: 0.9rem 1rem;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.1);
+        }
+
+        .add-form input[type="text"],
+        .add-form input[type="number"] {
+            padding: 0.65rem 0.82rem;
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            background: var(--neutral-bg);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.98rem;
+            color: var(--yellow);
+            outline: none;
+            min-width: 0;
+        }
+
+        .add-form input:focus {
+            border-color: var(--magenta);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.35);
+        }
+
+        .add-form-extras {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.65rem 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+            box-shadow: 0 0 14px rgba(255, 0, 85, 0.4);
+            transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
+        }
+
+        .btn-primary.plus-btn {
+            font-size: 1.3rem;
+            font-weight: 900;
+            line-height: 1;
+            min-width: 52px;
+        }
+
+        .btn-secondary {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.38rem 0.75rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+        }
+
+        .btn-secondary.plus-icon-btn {
+            font-size: 1.08rem;
+            font-weight: 900;
+            line-height: 1;
+            min-width: 30px;
+            padding: 0.25rem 0.55rem;
+        }
+
+        .btn-secondary.close-x-btn {
+            font-size: 1.08rem;
+            font-weight: 900;
+            line-height: 1;
+            min-width: 30px;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .board-shell {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+            overflow: hidden;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+        }
+
+        .checklist-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1.15rem;
+            background: rgba(0, 240, 255, 0.08);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toolbar-left {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--yellow);
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .sort-select {
+            padding: 0.4rem 0.65rem;
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            background: var(--neutral-bg);
+            color: var(--yellow);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.92rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .cards-grid {
+            list-style: none;
+            padding: 0.95rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .budget-card {
+            background: var(--surface);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+            padding: 0.85rem 0.92rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.58rem;
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.06);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            min-width: 0;
+        }
+
+        .budget-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+        }
+
+        .budget-card.done {
+            opacity: 0.78;
+            border-color: rgba(252, 238, 9, 0.45);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.48rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.32);
+        }
+
+        .card-top input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 0.25rem;
+            accent-color: var(--cyan);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .card-title-group {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.22rem;
+        }
+
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .card-title-input {
+            flex: 1 1 105px;
+            min-width: 0;
+            border: 1px solid transparent;
+            background: transparent;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--yellow);
+            padding: 0.12rem 0.32rem;
+            outline: none;
+        }
+
+        .budget-card.done .card-title-input {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .card-title-input:hover,
+        .card-title-input:focus {
+            border-color: var(--cyan);
+            background: var(--neutral-bg);
+        }
+
+        .estimate-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.6);
+            color: var(--cyan);
+            padding: 0.08rem 0.45rem;
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        .estimate-pill span {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+
+        .estimate-input {
+            width: 64px;
+            border: none;
+            background: transparent;
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--yellow);
+            text-align: right;
+            outline: none;
+        }
+
+        .card-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.1rem;
+            flex-shrink: 0;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--cyan);
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-icon:hover {
+            background: rgba(0, 240, 255, 0.16);
+            color: var(--yellow);
+        }
+
+        .btn-icon svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--magenta);
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            line-height: 1;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-delete:hover {
+            color: #fff;
+            background: var(--magenta);
+        }
+
+        .card-meta-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+        }
+
+        .card-meta-input {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            background: var(--neutral-bg);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.89rem;
+            color: var(--text);
+            padding: 0.24rem 0.48rem;
+            outline: none;
+        }
+
+        .card-meta-input::placeholder {
+            color: var(--muted);
+        }
+
+        .card-meta-input:hover,
+        .card-meta-input:focus {
+            border-color: var(--magenta);
+        }
+
+        .card-meta-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35rem;
+        }
+
+        .sub-section {
+            background: rgba(7, 7, 12, 0.65);
+            border: 1px solid rgba(0, 240, 255, 0.26);
+            padding: 0.55rem 0.64rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .sub-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.84rem;
+            color: var(--cyan);
+        }
+
+        .sub-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.26rem;
+            max-height: 175px;
+            overflow-y: auto;
+            padding-right: 0.15rem;
+        }
+
+        .sub-item {
+            display: grid;
+            grid-template-columns: auto 1fr 76px auto;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.22rem 0.32rem;
+            background: rgba(18, 22, 38, 0.9);
+            border: 1px solid rgba(0, 240, 255, 0.18);
+            min-width: 0;
+        }
+
+        .sub-item input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--yellow);
+            cursor: pointer;
+        }
+
+        .sub-item-name-input {
+            border: 1px solid transparent;
+            background: transparent;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.88rem;
+            color: var(--text);
+            padding: 0.1rem 0.25rem;
+            width: 100%;
+            min-width: 0;
+            outline: none;
+        }
+
+        .sub-item.done .sub-item-name-input {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .item-cost-input {
+            width: 100%;
+            min-width: 0;
+            padding: 0.26rem 0.38rem;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            background: var(--neutral-bg);
+            text-align: right;
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--yellow);
+            outline: none;
+        }
+
+        .add-sub-form {
+            display: none;
+            grid-template-columns: 1fr 76px auto auto;
+            gap: 0.3rem;
+            margin-top: 0.15rem;
+        }
+
+        .add-sub-form.open {
+            display: grid;
+        }
+
+        .add-sub-form input[type="text"],
+        .add-sub-form input[type="number"] {
+            padding: 0.32rem 0.45rem;
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            background: var(--neutral-bg);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.84rem;
+            color: var(--yellow);
+            min-width: 0;
+            outline: none;
+        }
+
+        .btn-sub-save {
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.28rem 0.58rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .card-footer-real {
+            margin-top: auto;
+            padding-top: 0.52rem;
+            border-top: 1px solid rgba(0, 240, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.9rem;
+            color: var(--cyan);
+            flex-wrap: wrap;
+        }
+
+        .real-amount-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
+            background: var(--neutral-bg);
+            border: 1px solid var(--yellow);
+            padding: 0.18rem 0.5rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--yellow);
+        }
+
+        .real-direct-input {
+            width: 78px;
+            border: none;
+            background: transparent;
+            text-align: right;
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--yellow);
+            outline: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.25rem 1.15rem;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .list-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 0.9rem 1.15rem;
+            background: rgba(0, 240, 255, 0.08);
+            border-top: 1px solid var(--border);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.86rem;
+            color: var(--yellow);
+        }
+
+        .currency-input input,
+        .stat-value,
+        .add-form input[type="number"],
+        .item-cost-input,
+        #footerTotal {
+            font-family: "Orbitron", sans-serif;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 1.35rem 1.1rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 5, 10, 0.78);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+            padding: 1.35rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal-card.history-card {
+            max-width: 540px;
+            text-align: left;
+        }
+
+        .modal-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-card p {
+            font-size: 0.94rem;
+            color: var(--cyan);
+            margin-bottom: 0.95rem;
+            word-break: break-word;
+        }
+
+        .history-list {
+            list-style: none;
+            max-height: 320px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            background: var(--neutral-bg);
+            margin-bottom: 1rem;
+        }
+
+        .history-row {
+            padding: 0.68rem 0.85rem;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+        }
+
+        .history-row:last-child {
+            border-bottom: none;
+        }
+
+        .history-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .history-date {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .history-totals {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            color: var(--yellow);
+        }
+
+        .history-snapshot {
+            font-size: 0.88rem;
+            color: var(--text);
+            background: rgba(18, 22, 38, 0.9);
+            padding: 0.42rem 0.6rem;
+        }
+
+        .history-empty {
+            padding: 1.15rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-card.history-card .modal-actions {
+            justify-content: flex-end;
+        }
+
+        .btn-danger {
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.52rem 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        @media (max-width: 680px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                display: block;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.42rem;
+                padding-top: 0.7rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 0.52rem 0.8rem;
+            }
+
+            .stats-grid,
+            .add-form-extras,
+            .card-meta-row {
+                grid-template-columns: 1fr;
+            }
+
+            .add-form {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-primary.plus-btn {
+                width: 100%;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                padding: 0.7rem;
+            }
+
+            .budget-input-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .currency-input,
+            .currency-input input {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .checklist-toolbar {
+                padding: 0.65rem 0.8rem;
+            }
+
+            .toolbar-right,
+            .toolbar-right .sort-select,
+            .toolbar-right .btn-secondary {
+                width: 100%;
+            }
+
+            .sub-item {
+                grid-template-columns: auto 1fr auto;
+            }
+
+            .sub-item .item-cost-input {
+                grid-column: 2 / 3;
+                text-align: left;
+            }
+
+            .add-sub-form.open {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .add-sub-form .btn-sub-save,
+            .add-sub-form .close-x-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v4M10 4h4M12 6l-6 6h12l-6-6z" />
+                    <path d="M7 12v9h10v-9" />
+                    <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+                </svg>
+                Pixie + Wizard
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html" class="active" aria-current="page">Budget</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="ideas.html">Ideas</a></li>
+                <li><a href="planner.html">Planner</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <path d="M58 14 Q48 7 40 14 Q48 21 58 14 Z" />
+                <path d="M102 14 Q112 7 120 14 Q112 21 102 14 Z" />
+                <circle cx="80" cy="14" r="3" />
+                <circle cx="80" cy="7" r="3" />
+                <circle cx="80" cy="21" r="3" />
+                <circle cx="73" cy="14" r="3" />
+                <circle cx="87" cy="14" r="3" />
+            </svg>
+            <h1>Budget // Matrix</h1>
+            <p>Estimate vs. Real Ledger Across Every Vendor Node</p>
+        </header>
+
+        <section class="summary-card">
+            <div class="budget-input-row">
+                <label for="expectedBudget">Total Expected Budget</label>
+                <div class="currency-input">
+                    <span class="currency-symbol">₹</span>
+                    <input type="number" id="expectedBudget" min="0" step="any" placeholder="0" />
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box" id="statusBox">
+                    <div class="stat-label" id="statusLabel">Status</div>
+                    <div class="stat-value" id="statusValue">₹0</div>
+                    <div class="stat-sub" id="statusSub">Enter an expected budget above</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Estimate</div>
+                    <div class="stat-value" id="totalEstimateValue">₹0</div>
+                    <div class="stat-sub">Near card titles</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Real</div>
+                    <div class="stat-value" id="totalItemsValue">₹0</div>
+                    <div class="stat-sub" id="itemCountSub">0 cards</div>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <div class="sync-status" id="syncStatus">Saved locally</div>
+        </section>
+
+        <form class="add-form" id="addForm">
+            <input type="text" id="itemName" placeholder="Card title (e.g., Photography, Venue)" required />
+            <input type="number" id="itemCost" min="0" step="any" placeholder="Estimate ($)" />
+            <button type="submit" class="btn-primary plus-btn" title="Add card" aria-label="Add card">+</button>
+            <div class="add-form-extras">
+                <input type="text" id="itemDesc" placeholder="Description (optional)" />
+                <input type="text" id="itemContacts" placeholder="Contacts (optional)" />
+                <input type="text" id="itemLocation" placeholder="Location (optional)" />
+            </div>
+        </form>
+
+        <section class="board-shell">
+            <div class="checklist-toolbar">
+                <span class="toolbar-left">Budget Cards</span>
+                <div class="toolbar-right">
+                    <select id="sortSelect" class="sort-select" aria-label="Sort cards">
+                        <option value="default">Sort: Added</option>
+                        <option value="name-asc">Title: A → Z</option>
+                        <option value="name-desc">Title: Z → A</option>
+                        <option value="cost-desc">Real: High → Low</option>
+                        <option value="cost-asc">Real: Low → High</option>
+                    </select>
+                    <button type="button" id="exportPdfBtn" class="btn-secondary">↓ Export PDF</button>
+                </div>
+            </div>
+            <ul class="cards-grid" id="budgetList"></ul>
+            <div class="empty-state" id="emptyState">No budget cards yet. Add your first card above.</div>
+            <div class="list-footer"><span>Total Real Allocated</span><span id="footerTotal">$0</span></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd // Cyber</div>
+            <p>For rich or poor...</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <h2 id="deleteModalTitle">Delete Card?</h2>
+            <p id="deleteModalText">Are you sure you want to remove this card from your budget?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary close-x-btn" id="cancelDeleteBtn" title="Cancel"
+                    aria-label="Cancel">×</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+        <div class="modal-card history-card">
+            <h2 id="historyModalTitle">Card History</h2>
+            <p class="history-item-subtitle" id="historyModalSubtitle"></p>
+            <ul class="history-list" id="historyList"></ul>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary close-x-btn" id="closeHistoryBtn" title="Close"
+                    aria-label="Close">×</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const USE_FIREBASE = true;
+        const FIREBASE_DOC_PATH = {collection: 'wedding', docId: 'budget'};
+        const firebaseConfig = {
+            apiKey: "AIzaSyBv4fmhtx66KSMU9LDEhuGvPPxqJUd7rBI",
+            authDomain: "matrimony-13eff.firebaseapp.com",
+            projectId: "matrimony-13eff",
+            storageBucket: "matrimony-13eff.firebasestorage.app",
+            messagingSenderId: "988463540080",
+            appId: "1:988463540080:web:b32c354e529467069b11b5",
+            measurementId: "G-9BHVRS5JH9"
+        };
+
+        let db = null, firestoreFns = null;
+        async function initFirebase() {
+            if (!USE_FIREBASE) return;
+            try {
+                const [{initializeApp}, firestore] = await Promise.all([
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+                    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+                ]);
+                db = firestore.getFirestore(initializeApp(firebaseConfig));
+                firestoreFns = firestore;
+                setSyncStatus('Connected to Firebase');
+            } catch (err) {
+                console.error('Firebase init failed:', err);
+                setSyncStatus('Firebase error — using local storage');
+            }
+        }
+
+        const STORAGE_KEY = 'wedding_budget_cards_v2';
+        const CURRENCY = '$';
+        let saveTimer = null;
+        const snapshotTimers = new Map();
+        let state = {expectedBudget: 0, items: [], sortBy: 'default'};
+
+        const expectedBudgetInput = document.getElementById('expectedBudget');
+        const statusBox = document.getElementById('statusBox');
+        const statusLabel = document.getElementById('statusLabel');
+        const statusValue = document.getElementById('statusValue');
+        const statusSub = document.getElementById('statusSub');
+        const totalEstimateValue = document.getElementById('totalEstimateValue');
+        const totalItemsValue = document.getElementById('totalItemsValue');
+        const itemCountSub = document.getElementById('itemCountSub');
+        const footerTotal = document.getElementById('footerTotal');
+        const progressFill = document.getElementById('progressFill');
+        const syncStatus = document.getElementById('syncStatus');
+        const addForm = document.getElementById('addForm');
+        const itemNameInput = document.getElementById('itemName');
+        const itemCostInput = document.getElementById('itemCost');
+        const itemDescInput = document.getElementById('itemDesc');
+        const itemContactsInput = document.getElementById('itemContacts');
+        const itemLocationInput = document.getElementById('itemLocation');
+        const sortSelect = document.getElementById('sortSelect');
+        const exportPdfBtn = document.getElementById('exportPdfBtn');
+        const budgetList = document.getElementById('budgetList');
+        const emptyState = document.getElementById('emptyState');
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const deleteModal = document.getElementById('deleteModal');
+        const deleteModalText = document.getElementById('deleteModalText');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+        let pendingDelete = null;
+        const historyModal = document.getElementById('historyModal');
+        const historyModalSubtitle = document.getElementById('historyModalSubtitle');
+        const historyList = document.getElementById('historyList');
+        const closeHistoryBtn = document.getElementById('closeHistoryBtn');
+
+        const CLOCK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuBtn.classList.toggle('is-open', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        function setSyncStatus(msg) {if (syncStatus) syncStatus.textContent = msg;}
+        function formatMoney(amount, forPdf = false) {
+            const formatted = Number(amount || 0).toLocaleString('en-IN', {maximumFractionDigits: 2});
+            return (forPdf ? 'INR ' : CURRENCY) + formatted;
+        }
+
+        function getRealCost(item) {
+            if (Array.isArray(item.subItems) && item.subItems.length > 0) {
+                return item.subItems.reduce((sum, s) => sum + (Number(s.cost) || 0), 0);
+            }
+            return Number(item.realCost ?? item.cost) || 0;
+        }
+
+        function ensureNormalizedItem(item) {
+            item.name = String(item.name || '');
+            item.description = String(item.description || '');
+            item.contacts = String(item.contacts || '');
+            item.location = String(item.location || '');
+            item.estimate = Math.max(0, Number(item.estimate ?? item.cost) || 0);
+            item.subItems = Array.isArray(item.subItems)
+                ? item.subItems.map((s, idx) => ({
+                    id: s.id || `sub-${idx}`,
+                    name: String(s.name || ''),
+                    cost: Math.max(0, Number(s.cost) || 0),
+                    done: Boolean(s.done)
+                }))
+                : [];
+            item.realCost = getRealCost(item);
+            item.history = Array.isArray(item.history) ? item.history : [];
+            return item;
+        }
+
+        function buildSnapshot(item) {
+            return {
+                date: new Date().toISOString(),
+                name: item.name,
+                description: item.description,
+                contacts: item.contacts,
+                location: item.location,
+                estimate: item.estimate,
+                realCost: getRealCost(item),
+                done: Boolean(item.done),
+                subItems: item.subItems.map(s => ({name: s.name, cost: s.cost, done: Boolean(s.done)}))
+            };
+        }
+
+        function recordCardSnapshot(item, immediate = false) {
+            ensureNormalizedItem(item);
+            const pushNow = () => {
+                const snap = buildSnapshot(item);
+                const prev = item.history[item.history.length - 1];
+                if (prev && JSON.stringify({...prev, date: undefined}) === JSON.stringify({...snap, date: undefined})) {
+                    return;
+                }
+                item.history.push(snap);
+                if (item.history.length > 30) item.history.shift();
+            };
+
+            if (immediate) {
+                pushNow();
+                return;
+            }
+            if (snapshotTimers.has(item.id)) clearTimeout(snapshotTimers.get(item.id));
+            snapshotTimers.set(item.id, setTimeout(() => {
+                pushNow();
+                saveState();
+                snapshotTimers.delete(item.id);
+            }, 800));
+        }
+
+        function openHistoryModal(item) {
+            historyModalSubtitle.textContent = `${item.name} — Previous Versions`;
+            historyList.innerHTML = '';
+            const entries = Array.isArray(item.history) ? [...item.history].reverse() : [];
+            if (!entries.length) {
+                historyList.innerHTML = '<li class="history-empty">No previous versions recorded yet.</li>';
+            } else {
+                entries.forEach(snap => {
+                    const li = document.createElement('li');
+                    li.className = 'history-row';
+
+                    const top = document.createElement('div');
+                    top.className = 'history-row-top';
+                    const dateEl = document.createElement('span');
+                    dateEl.className = 'history-date';
+                    dateEl.textContent = new Date(snap.date).toLocaleString('en-IN');
+
+                    const totalsEl = document.createElement('span');
+                    totalsEl.className = 'history-totals';
+                    totalsEl.textContent = `Est: ${formatMoney(snap.estimate)} · Real: ${formatMoney(snap.realCost)}`;
+                    top.append(dateEl, totalsEl);
+
+                    const body = document.createElement('div');
+                    body.className = 'history-snapshot';
+                    const details = [
+                        `Title: ${snap.name || 'Untitled'}`,
+                        snap.description ? `Notes: ${snap.description}` : null,
+                        snap.contacts ? `Contacts: ${snap.contacts}` : null,
+                        snap.location ? `Location: ${snap.location}` : null,
+                        snap.subItems && snap.subItems.length
+                            ? `Sub-items: ${snap.subItems.map(s => `${s.name} (${formatMoney(s.cost)})`).join(', ')}`
+                            : null
+                    ].filter(Boolean);
+                    body.textContent = details.join(' · ');
+
+                    li.append(top, body);
+                    historyList.appendChild(li);
+                });
+            }
+            historyModal.classList.add('open');
+        }
+
+        closeHistoryBtn.addEventListener('click', () => historyModal.classList.remove('open'));
+        historyModal.addEventListener('click', e => {if (e.target === historyModal) historyModal.classList.remove('open');});
+
+        function openDeleteModal(target) {
+            pendingDelete = target;
+            deleteModalText.textContent = target.type === 'sub'
+                ? `Are you sure you want to delete sub-item "${target.getName()}"?`
+                : `Are you sure you want to delete card "${target.getName()}"? This cannot be undone.`;
+            deleteModal.classList.add('open');
+        }
+
+        function closeDeleteModal() {pendingDelete = null; deleteModal.classList.remove('open');}
+        cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+        deleteModal.addEventListener('click', e => {if (e.target === deleteModal) closeDeleteModal();});
+        document.addEventListener('keydown', e => {if (e.key === 'Escape') {closeDeleteModal(); historyModal.classList.remove('open');} });
+
+        confirmDeleteBtn.addEventListener('click', () => {
+            if (!pendingDelete) return;
+            if (pendingDelete.type === 'item') {
+                state.items = state.items.filter(i => i.id !== pendingDelete.itemId);
+            } else {
+                const parent = state.items.find(i => i.id === pendingDelete.itemId);
+                if (parent) {
+                    recordCardSnapshot(parent, true);
+                    parent.subItems = parent.subItems.filter(s => s.id !== pendingDelete.subId);
+                    parent.realCost = getRealCost(parent);
+                }
+            }
+            closeDeleteModal();
+            saveState();
+            renderList();
+            updateSummary();
+        });
+
+        function getSortedItems() {
+            const list = [...state.items];
+            if (state.sortBy === 'name-asc') return list.sort((a, b) => a.name.localeCompare(b.name));
+            if (state.sortBy === 'name-desc') return list.sort((a, b) => b.name.localeCompare(a.name));
+            if (state.sortBy === 'cost-desc') return list.sort((a, b) => getRealCost(b) - getRealCost(a));
+            if (state.sortBy === 'cost-asc') return list.sort((a, b) => getRealCost(a) - getRealCost(b));
+            return list;
+        }
+
+        async function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('wedding_budget_data_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state.expectedBudget = Number(parsed.expectedBudget) || 0;
+                    state.items = Array.isArray(parsed.items) ? parsed.items.map(ensureNormalizedItem) : [];
+                    state.sortBy = parsed.sortBy || 'default';
+                }
+            } catch (err) {console.error(err);}
+
+            if (db && firestoreFns) {
+                try {
+                    const snap = await firestoreFns.getDoc(firestoreFns.doc(db, FIREBASE_DOC_PATH.collection, FIREBASE_DOC_PATH.docId));
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        state.expectedBudget = Number(data.expectedBudget) || 0;
+                        if (Array.isArray(data.items) && data.items.length) {
+                            state.items = data.items.map(ensureNormalizedItem);
+                        }
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        setSyncStatus('Synced with Firebase');
+                    }
+                } catch (err) {setSyncStatus('Using local backup');}
+            }
+            expectedBudgetInput.value = state.expectedBudget || '';
+            sortSelect.value = state.sortBy;
+        }
+
+        function saveState() {
+            try {localStorage.setItem(STORAGE_KEY, JSON.stringify(state));} catch (err) { }
+            if (db && firestoreFns) {
+                setSyncStatus('Saving to Firebase...');
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(async () => {
+                    try {
+                        await firestoreFns.setDoc(firestoreFns.doc(db, FIREBASE_DOC_PATH.collection, FIREBASE_DOC_PATH.docId), {
+                            expectedBudget: state.expectedBudget,
+                            items: state.items,
+                            updatedAt: new Date().toISOString()
+                        });
+                        setSyncStatus('Synced with Firebase');
+                    } catch (err) {setSyncStatus('Sync failed — saved locally');}
+                }, 500);
+            }
+        }
+
+        function updateSummary() {
+            const totalEstimate = state.items.reduce((sum, item) => sum + (Number(item.estimate) || 0), 0);
+            const totalReal = state.items.reduce((sum, item) => sum + getRealCost(item), 0);
+            const expected = Number(state.expectedBudget) || 0;
+            const diff = expected - totalReal;
+            const doneCount = state.items.filter(i => i.done).length;
+
+            totalEstimateValue.textContent = formatMoney(totalEstimate);
+            totalItemsValue.textContent = formatMoney(totalReal);
+            footerTotal.textContent = formatMoney(totalReal);
+            itemCountSub.textContent = `${state.items.length} ${state.items.length === 1 ? 'card' : 'cards'} · ${doneCount} checked`;
+
+            statusBox.classList.remove('saving', 'over');
+            progressFill.classList.remove('over');
+            if (expected === 0 && totalReal === 0) {
+                statusLabel.textContent = 'Remaining / Savings';
+                statusValue.textContent = formatMoney(0);
+                statusSub.textContent = 'Enter an expected budget above';
+                progressFill.style.width = '0%';
+            } else if (diff < 0) {
+                statusBox.classList.add('over');
+                statusLabel.textContent = 'Over Budget By';
+                statusValue.textContent = formatMoney(Math.abs(diff));
+                statusSub.textContent = `Exceeds your ${formatMoney(expected)} target`;
+                progressFill.classList.add('over');
+                progressFill.style.width = '100%';
+            } else {
+                statusBox.classList.add('saving');
+                statusLabel.textContent = totalReal === 0 ? 'Expected Savings' : 'Saving / Remaining';
+                statusValue.textContent = formatMoney(diff);
+                statusSub.textContent = diff === 0 ? 'Exact budget match' : `Within your ${formatMoney(expected)} target`;
+                progressFill.style.width = `${expected > 0 ? Math.min(100, (totalReal / expected) * 100) : 0}%`;
+            }
+        }
+
+        function renderList() {
+            budgetList.innerHTML = '';
+            emptyState.style.display = state.items.length === 0 ? 'block' : 'none';
+
+            getSortedItems().forEach(item => {
+                ensureNormalizedItem(item);
+                const hasSubs = item.subItems.length > 0;
+                const realTotal = getRealCost(item);
+
+                const card = document.createElement('li');
+                card.className = `budget-card${item.done ? ' done' : ''}`;
+
+                const top = document.createElement('div');
+                top.className = 'card-top';
+
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = Boolean(item.done);
+                checkbox.setAttribute('aria-label', `Mark ${item.name} completed`);
+                checkbox.addEventListener('change', () => {
+                    recordCardSnapshot(item, true);
+                    item.done = checkbox.checked;
+                    card.classList.toggle('done', item.done);
+                    saveState();
+                    updateSummary();
+                });
+
+                const titleGroup = document.createElement('div');
+                titleGroup.className = 'card-title-group';
+
+                const titleRow = document.createElement('div');
+                titleRow.className = 'card-title-row';
+
+                const titleInput = document.createElement('input');
+                titleInput.type = 'text';
+                titleInput.className = 'card-title-input';
+                titleInput.value = item.name;
+                titleInput.addEventListener('blur', () => {
+                    const next = titleInput.value.trim();
+                    if (next && next !== item.name) {
+                        recordCardSnapshot(item, true);
+                        item.name = next;
+                        saveState();
+                        updateSummary();
+                    } else {
+                        titleInput.value = item.name;
+                    }
+                });
+
+                const estPill = document.createElement('div');
+                estPill.className = 'estimate-pill';
+                estPill.title = 'Estimated cost';
+                estPill.innerHTML = `<span>Est ${CURRENCY}</span>`;
+                const estInput = document.createElement('input');
+                estInput.type = 'number';
+                estInput.min = '0';
+                estInput.step = 'any';
+                estInput.className = 'estimate-input';
+                estInput.value = item.estimate || '';
+                estInput.placeholder = '0';
+                estInput.addEventListener('focus', () => recordCardSnapshot(item, true));
+                estInput.addEventListener('input', () => {
+                    item.estimate = Math.max(0, Number(estInput.value) || 0);
+                    saveState();
+                    updateSummary();
+                    recordCardSnapshot(item, false);
+                });
+                estPill.appendChild(estInput);
+
+                titleRow.append(titleInput, estPill);
+                titleGroup.appendChild(titleRow);
+
+                const actions = document.createElement('div');
+                actions.className = 'card-actions';
+
+                const historyBtn = document.createElement('button');
+                historyBtn.type = 'button';
+                historyBtn.className = 'btn-icon';
+                historyBtn.title = 'View version history';
+                historyBtn.setAttribute('aria-label', 'View version history');
+                historyBtn.innerHTML = CLOCK_SVG;
+                historyBtn.addEventListener('click', () => openHistoryModal(item));
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'btn-delete';
+                delBtn.title = 'Delete card';
+                delBtn.setAttribute('aria-label', 'Delete card');
+                delBtn.textContent = '×';
+                delBtn.addEventListener('click', () => openDeleteModal({type: 'item', itemId: item.id, getName: () => item.name}));
+
+                actions.append(historyBtn, delBtn);
+                top.append(checkbox, titleGroup, actions);
+                card.appendChild(top);
+
+                const metaFields = document.createElement('div');
+                metaFields.className = 'card-meta-fields';
+
+                const descInput = document.createElement('input');
+                descInput.type = 'text';
+                descInput.className = 'card-meta-input';
+                descInput.placeholder = 'Description (optional)';
+                descInput.value = item.description;
+                descInput.addEventListener('focus', () => recordCardSnapshot(item, true));
+                descInput.addEventListener('blur', () => {
+                    item.description = descInput.value.trim();
+                    saveState();
+                });
+
+                const metaRow = document.createElement('div');
+                metaRow.className = 'card-meta-row';
+
+                const contactsInput = document.createElement('input');
+                contactsInput.type = 'text';
+                contactsInput.className = 'card-meta-input';
+                contactsInput.placeholder = 'Contacts (optional)';
+                contactsInput.value = item.contacts;
+                contactsInput.addEventListener('focus', () => recordCardSnapshot(item, true));
+                contactsInput.addEventListener('blur', () => {
+                    item.contacts = contactsInput.value.trim();
+                    saveState();
+                });
+
+                const locationInput = document.createElement('input');
+                locationInput.type = 'text';
+                locationInput.className = 'card-meta-input';
+                locationInput.placeholder = 'Location (optional)';
+                locationInput.value = item.location;
+                locationInput.addEventListener('focus', () => recordCardSnapshot(item, true));
+                locationInput.addEventListener('blur', () => {
+                    item.location = locationInput.value.trim();
+                    saveState();
+                });
+
+                metaRow.append(contactsInput, locationInput);
+                metaFields.append(descInput, metaRow);
+                card.appendChild(metaFields);
+
+                const subSection = document.createElement('div');
+                subSection.className = 'sub-section';
+
+                const subHeader = document.createElement('div');
+                subHeader.className = 'sub-section-header';
+                const subTitle = document.createElement('span');
+                subTitle.textContent = `Sub-items (${item.subItems.length})`;
+
+                const addSubToggle = document.createElement('button');
+                addSubToggle.type = 'button';
+                addSubToggle.className = 'btn-secondary plus-icon-btn';
+                addSubToggle.title = 'Add sub-item';
+                addSubToggle.setAttribute('aria-label', 'Add sub-item');
+                addSubToggle.textContent = '+';
+                subHeader.append(subTitle, addSubToggle);
+                subSection.appendChild(subHeader);
+
+                const subList = document.createElement('ul');
+                subList.className = 'sub-list';
+
+                const addSubForm = document.createElement('form');
+                addSubForm.className = 'add-sub-form';
+                const sName = document.createElement('input');
+                sName.type = 'text';
+                sName.placeholder = 'Sub-item name';
+                sName.required = true;
+                const sCost = document.createElement('input');
+                sCost.type = 'number';
+                sCost.min = '0';
+                sCost.step = 'any';
+                sCost.placeholder = 'Amount';
+                const sSave = document.createElement('button');
+                sSave.type = 'submit';
+                sSave.className = 'btn-sub-save';
+                sSave.title = 'Save sub-item';
+                sSave.setAttribute('aria-label', 'Save sub-item');
+                sSave.textContent = '+';
+                const sCancel = document.createElement('button');
+                sCancel.type = 'button';
+                sCancel.className = 'btn-secondary close-x-btn';
+                sCancel.title = 'Cancel sub-item';
+                sCancel.setAttribute('aria-label', 'Cancel sub-item');
+                sCancel.textContent = '×';
+                sCancel.addEventListener('click', () => addSubForm.classList.remove('open'));
+
+                const realDirectInput = document.createElement('input');
+                realDirectInput.type = 'number';
+                realDirectInput.min = '0';
+                realDirectInput.step = 'any';
+                realDirectInput.className = 'real-direct-input';
+                realDirectInput.value = realTotal || '';
+                realDirectInput.placeholder = '0';
+
+                item.subItems.forEach(sub => {
+                    const subRow = document.createElement('li');
+                    subRow.className = `sub-item${sub.done ? ' done' : ''}`;
+
+                    const subCb = document.createElement('input');
+                    subCb.type = 'checkbox';
+                    subCb.checked = Boolean(sub.done);
+                    subCb.addEventListener('change', () => {
+                        recordCardSnapshot(item, true);
+                        sub.done = subCb.checked;
+                        subRow.classList.toggle('done', sub.done);
+                        saveState();
+                    });
+
+                    const subName = document.createElement('input');
+                    subName.type = 'text';
+                    subName.className = 'sub-item-name-input';
+                    subName.value = sub.name;
+                    subName.addEventListener('blur', () => {
+                        const next = subName.value.trim();
+                        if (next && next !== sub.name) {
+                            recordCardSnapshot(item, true);
+                            sub.name = next;
+                            saveState();
+                        } else {
+                            subName.value = sub.name;
+                        }
+                    });
+
+                    const subCost = document.createElement('input');
+                    subCost.type = 'number';
+                    subCost.min = '0';
+                    subCost.step = 'any';
+                    subCost.className = 'item-cost-input';
+                    subCost.value = sub.cost || '';
+                    subCost.addEventListener('focus', () => recordCardSnapshot(item, true));
+                    subCost.addEventListener('input', () => {
+                        sub.cost = Math.max(0, Number(subCost.value) || 0);
+                        const sumReal = getRealCost(item);
+                        item.realCost = sumReal;
+                        realDirectInput.value = sumReal || '';
+                        saveState();
+                        updateSummary();
+                        recordCardSnapshot(item, false);
+                    });
+
+                    const subDel = document.createElement('button');
+                    subDel.type = 'button';
+                    subDel.className = 'btn-delete';
+                    subDel.title = 'Delete sub-item';
+                    subDel.setAttribute('aria-label', 'Delete sub-item');
+                    subDel.textContent = '×';
+                    subDel.addEventListener('click', () => openDeleteModal({type: 'sub', itemId: item.id, subId: sub.id, getName: () => sub.name}));
+
+                    subRow.append(subCb, subName, subCost, subDel);
+                    subList.appendChild(subRow);
+                });
+
+                addSubForm.addEventListener('submit', e => {
+                    e.preventDefault();
+                    if (!sName.value.trim()) return;
+                    recordCardSnapshot(item, true);
+                    const amount = Math.max(0, Number(sCost.value) || 0);
+                    item.subItems.push({id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`, name: sName.value.trim(), cost: amount, done: false});
+                    item.realCost = getRealCost(item);
+                    saveState();
+                    renderList();
+                    updateSummary();
+                });
+
+                addSubForm.append(sName, sCost, sSave, sCancel);
+                addSubToggle.addEventListener('click', () => {
+                    addSubForm.classList.toggle('open');
+                    if (addSubForm.classList.contains('open')) sName.focus();
+                });
+
+                if (hasSubs) subSection.appendChild(subList);
+                subSection.appendChild(addSubForm);
+                card.appendChild(subSection);
+
+                const footerReal = document.createElement('div');
+                footerReal.className = 'card-footer-real';
+                const realLabel = document.createElement('span');
+                realLabel.textContent = hasSubs ? 'Real Total (sub-items)' : 'Real Total';
+
+                const realWrap = document.createElement('div');
+                realWrap.className = 'real-amount-wrap';
+                realWrap.innerHTML = `<span>${CURRENCY}</span>`;
+
+                if (hasSubs) {
+                    realDirectInput.readOnly = true;
+                } else {
+                    realDirectInput.addEventListener('focus', () => recordCardSnapshot(item, true));
+                    realDirectInput.addEventListener('input', () => {
+                        item.realCost = Math.max(0, Number(realDirectInput.value) || 0);
+                        saveState();
+                        updateSummary();
+                        recordCardSnapshot(item, false);
+                    });
+                }
+
+                realWrap.appendChild(realDirectInput);
+                footerReal.append(realLabel, realWrap);
+                card.appendChild(footerReal);
+
+                budgetList.appendChild(card);
+            });
+        }
+
+        function exportToPDF() {
+            const {jsPDF} = window.jspdf;
+            const doc = new jsPDF();
+            const totalEstimate = state.items.reduce((sum, item) => sum + (Number(item.estimate) || 0), 0);
+            const totalReal = state.items.reduce((sum, item) => sum + getRealCost(item), 0);
+            const expected = Number(state.expectedBudget) || 0;
+            const diff = expected - totalReal;
+
+            doc.setFontSize(20);
+            doc.text('Wedding Budget Summary', 14, 20);
+            doc.setFontSize(11);
+            doc.text(`Expected Budget: ${formatMoney(expected, true)}`, 14, 32);
+            doc.text(`Total Estimate: ${formatMoney(totalEstimate, true)}`, 14, 39);
+            doc.text(`Total Real: ${formatMoney(totalReal, true)}`, 14, 46);
+            doc.text(diff < 0 ? `Over Budget by ${formatMoney(Math.abs(diff), true)}` : `Remaining / Savings: ${formatMoney(diff, true)}`, 14, 53);
+
+            doc.autoTable({
+                startY: 61,
+                head: [['#', 'Card', 'Details', 'Estimate', 'Real']],
+                body: getSortedItems().map((item, idx) => [
+                    idx + 1,
+                    item.name,
+                    [item.description, item.contacts, item.location].filter(Boolean).join(' | ') || '—',
+                    formatMoney(item.estimate, true),
+                    formatMoney(getRealCost(item), true)
+                ]),
+                foot: [['', 'Totals', '', formatMoney(totalEstimate, true), formatMoney(totalReal, true)]]
+            });
+            doc.save('wedding-budget.pdf');
+        }
+
+        expectedBudgetInput.addEventListener('input', () => {
+            state.expectedBudget = Math.max(0, Number(expectedBudgetInput.value) || 0);
+            saveState();
+            updateSummary();
+        });
+
+        sortSelect.addEventListener('change', () => {
+            state.sortBy = sortSelect.value;
+            saveState();
+            renderList();
+        });
+
+        exportPdfBtn.addEventListener('click', exportToPDF);
+
+        addForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = itemNameInput.value.trim();
+            if (!name) return;
+            const estimate = Math.max(0, Number(itemCostInput.value) || 0);
+            const newItem = ensureNormalizedItem({
+                id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+                name,
+                description: itemDescInput.value.trim(),
+                contacts: itemContactsInput.value.trim(),
+                location: itemLocationInput.value.trim(),
+                estimate,
+                realCost: 0,
+                done: false,
+                subItems: [],
+                history: []
+            });
+            newItem.history.push(buildSnapshot(newItem));
+            state.items.push(newItem);
+
+            itemNameInput.value = '';
+            itemCostInput.value = '';
+            itemDescInput.value = '';
+            itemContactsInput.value = '';
+            itemLocationInput.value = '';
+            itemNameInput.focus();
+
+            saveState();
+            renderList();
+            updateSummary();
+        });
+
+        (async () => {
+            await initFirebase();
+            await loadState();
+            renderList();
+            updateSummary();
+        })();
+    </script>
+</body>
+
+</html>

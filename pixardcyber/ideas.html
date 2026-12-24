@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER // IDEAS MATRIX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --surface: rgba(18, 22, 38, 0.95);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --text: #e2f1f8;
+            --muted: #6c809a;
+            --border: rgba(0, 240, 255, 0.36);
+            --save-bg: rgba(0, 240, 255, 0.12);
+            --save-text: #00f0ff;
+            --save-border: rgba(0, 240, 255, 0.65);
+            --over-bg: rgba(255, 0, 85, 0.14);
+            --over-text: #ff4d88;
+            --over-border: rgba(255, 0, 85, 0.7);
+            --neutral-bg: rgba(10, 12, 22, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--cyan) rgba(10, 12, 22, 0.9);
+        }
+
+        *::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: #0a0c16;
+            border-left: 1px solid rgba(0, 240, 255, 0.25);
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyan) 0%, var(--magenta) 100%);
+            border: 2px solid #0a0c16;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            color: var(--text);
+            font-family: 'Share Tech Mono', monospace;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg,
+                    rgba(0, 0, 0, 0.14) 0px,
+                    rgba(0, 0, 0, 0.14) 1px,
+                    transparent 1px,
+                    transparent 3px);
+            z-index: 999;
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-shadow: 0 0 10px rgba(252, 238, 9, 0.4);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--cyan);
+            background-color: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            padding: 0.45rem 0.95rem;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(0, 240, 255, 0.18);
+            color: var(--yellow);
+        }
+
+        .nav-links a.active {
+            color: var(--bg-dark);
+            background-color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .menu-btn {
+            display: none;
+            background: rgba(14, 16, 28, 0.9);
+            border: 1px solid var(--cyan);
+            padding: 0.35rem 0.6rem;
+            color: var(--cyan);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+            margin: 2rem auto 0;
+            padding: 0 1.1rem 3.5rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--cyan);
+            opacity: 0.85;
+        }
+
+        header.page-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--cyan);
+            font-size: 0.96rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+
+        .top-action-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.45rem;
+        }
+
+        .btn-primary {
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.78rem 1.75rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.92rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+            box-shadow: 0 0 18px rgba(255, 0, 85, 0.45);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--cyan);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--cyan);
+            border: 1px solid var(--cyan);
+            padding: 0.52rem 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--cyan);
+            color: var(--bg-dark);
+        }
+
+        .btn-danger {
+            background: var(--magenta);
+            color: #fff;
+            border: none;
+            padding: 0.52rem 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .sync-status {
+            font-size: 0.88rem;
+            color: var(--cyan);
+            opacity: 0.8;
+        }
+
+        .ideas-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+            overflow: hidden;
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.14);
+        }
+
+        .ideas-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.8rem 1.25rem;
+            background: rgba(0, 240, 255, 0.08);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toolbar-left {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.88rem;
+            color: var(--yellow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .count-badge {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--magenta);
+            color: #fff;
+            padding: 0.15rem 0.55rem;
+        }
+
+        .sort-select {
+            padding: 0.42rem 0.7rem;
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            background: var(--neutral-bg);
+            color: var(--yellow);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.94rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .ideas-list {
+            list-style: none;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .idea-item {
+            background: var(--surface);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 1rem 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .idea-item:hover {
+            border-color: var(--cyan);
+        }
+
+        .idea-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .idea-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .type-badge {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.18rem 0.55rem;
+            background: var(--save-bg);
+            color: var(--save-text);
+            border: 1px solid var(--save-border);
+        }
+
+        .idea-date {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--magenta);
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background: var(--magenta);
+            color: #fff;
+        }
+
+        .idea-note-text {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 1.04rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .idea-file-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            background: var(--neutral-bg);
+            border: 1px dashed rgba(0, 240, 255, 0.45);
+            padding: 0.75rem 0.95rem;
+        }
+
+        .file-name {
+            font-size: 1rem;
+            color: var(--yellow);
+            word-break: break-all;
+        }
+
+        .file-size {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .file-download-link {
+            text-decoration: none;
+            background: var(--cyan);
+            color: var(--bg-dark);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.4rem 0.85rem;
+        }
+
+        .idea-preview-img {
+            max-width: 100%;
+            max-height: 280px;
+            border: 1px solid var(--border);
+            object-fit: contain;
+            background: var(--neutral-bg);
+        }
+
+        .idea-file-desc {
+            font-size: 0.96rem;
+            color: var(--muted);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.75rem 1.25rem;
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 5, 10, 0.78);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--cyan);
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+        }
+
+        .modal-card.wide {
+            max-width: 540px;
+            text-align: left;
+        }
+
+        .modal-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 0.35rem;
+            text-align: center;
+        }
+
+        .modal-card p {
+            font-size: 0.96rem;
+            color: var(--cyan);
+            margin-bottom: 1.15rem;
+            text-align: center;
+        }
+
+        .type-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .choice-btn {
+            background: var(--surface);
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            padding: 1.25rem 0.9rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--yellow);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.92rem;
+        }
+
+        .choice-btn:hover {
+            background: rgba(0, 240, 255, 0.16);
+            border-color: var(--cyan);
+        }
+
+        .choice-btn svg {
+            width: 30px;
+            height: 30px;
+            color: var(--cyan);
+        }
+
+        .choice-btn span.sub {
+            font-size: 0.68rem;
+            color: var(--muted);
+        }
+
+        .notepad-area,
+        .file-desc-input {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid rgba(0, 240, 255, 0.5);
+            background: var(--neutral-bg);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            color: var(--yellow);
+            resize: vertical;
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        .notepad-area {
+            min-height: 220px;
+        }
+
+        .file-desc-input {
+            min-height: 75px;
+        }
+
+        .file-drop-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            border: 2px dashed rgba(0, 240, 255, 0.65);
+            padding: 1.5rem 1rem;
+            background: var(--neutral-bg);
+            cursor: pointer;
+            text-align: center;
+            margin-bottom: 0.85rem;
+        }
+
+        .file-drop-label input[type="file"] {
+            display: none;
+        }
+
+        .selected-file-label {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.78rem;
+            color: var(--yellow);
+            word-break: break-all;
+        }
+
+        .file-info-banner {
+            color: var(--save-text);
+            background: var(--save-bg);
+            border: 1px solid var(--save-border);
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.85rem;
+            display: none;
+            text-align: center;
+        }
+
+        .file-error {
+            color: var(--over-text);
+            background: var(--over-bg);
+            border: 1px solid var(--over-border);
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.85rem;
+            display: none;
+            text-align: center;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+            }
+
+            .type-choice-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">Pixie + Wizard</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="ideas.html" class="active" aria-current="page">Ideas</a></li>
+                <li><a href="planner.html">Planner</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="top-action-bar">
+            <button type="button" class="btn-primary" id="openAddIdeaBtn">+ Add an Idea</button>
+            <div class="sync-status" id="syncStatus">Saved locally</div>
+        </div>
+
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <circle cx="80" cy="14" r="4" />
+            </svg>
+            <h1>Ideas // Board</h1>
+            <p>Notes, Inspiration &amp; Auto-Fit Uploads</p>
+        </header>
+
+        <section class="ideas-card">
+            <div class="ideas-toolbar">
+                <span class="toolbar-left">Saved Ideas <span class="count-badge" id="ideasCount">0</span></span>
+                <select id="sortSelect" class="sort-select" aria-label="Sort ideas">
+                    <option value="latest">Sort: Latest First</option>
+                    <option value="oldest">Sort: Oldest First</option>
+                </select>
+            </div>
+            <ul class="ideas-list" id="ideasList"></ul>
+            <div class="empty-state" id="emptyState">No ideas yet. Click "Add an Idea" above to save your first note or
+                file.</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">PixArd // Cyber</div>
+            <p>Collecting little sparks of inspiration...</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="typeModal" role="dialog" aria-modal="true" aria-labelledby="typeModalTitle">
+        <div class="modal-card">
+            <h2 id="typeModalTitle">Choose Idea Type</h2>
+            <p>What would you like to add to the board?</p>
+            <div class="type-choice-grid">
+                <button type="button" class="choice-btn" id="chooseTextBtn">Text Note<span class="sub">Blank
+                        Notepad</span></button>
+                <button type="button" class="choice-btn" id="chooseFileBtn">Upload File<span class="sub">Auto-fit ≤ 700
+                        KB</span></button>
+            </div>
+            <div class="modal-actions"><button type="button" class="btn-secondary"
+                    id="closeTypeModalBtn">Cancel</button></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="textModal" role="dialog" aria-modal="true" aria-labelledby="textModalTitle">
+        <div class="modal-card wide">
+            <h2 id="textModalTitle">New Idea Note</h2>
+            <p>Write down your thoughts, links, or plans.</p>
+            <textarea id="notepadInput" class="notepad-area" placeholder="Start typing your idea..."></textarea>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelTextBtn">Cancel</button>
+                <button type="button" class="btn-primary" id="submitTextBtn">Submit Idea</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="fileModal" role="dialog" aria-modal="true" aria-labelledby="fileModalTitle">
+        <div class="modal-card wide">
+            <h2 id="fileModalTitle">Upload a File</h2>
+            <p>Images are auto-compressed to ≤ 700 KB. Other files try ZIP compression first.</p>
+            <label class="file-drop-label" for="fileInput">
+                <span>Click to select a file</span>
+                <span class="selected-file-label" id="selectedFileLabel">No file selected</span>
+                <input type="file" id="fileInput" />
+            </label>
+            <div class="file-info-banner" id="fileInfoBanner"></div>
+            <div class="file-error" id="fileError"></div>
+            <textarea id="fileDescInput" class="file-desc-input"
+                placeholder="Optional description or note about this file..."></textarea>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelFileBtn">Cancel</button>
+                <button type="button" class="btn-primary" id="submitFileBtn">Upload Idea</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="modal-card">
+            <h2 id="deleteModalTitle">Delete Idea?</h2>
+            <p id="deleteModalText">Are you sure you want to remove this idea? This cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const USE_FIREBASE = true;
+        const FIREBASE_COLLECTION = 'wedding_ideas';
+        const MAX_FILE_BYTES = 700 * 1024;
+        const STORAGE_KEY = 'wedding_ideas_data_v1';
+        const firebaseConfig = {
+            apiKey: "AIzaSyBv4fmhtx66KSMU9LDEhuGvPPxqJUd7rBI",
+            authDomain: "matrimony-13eff.firebaseapp.com",
+            projectId: "matrimony-13eff",
+            storageBucket: "matrimony-13eff.firebasestorage.app",
+            messagingSenderId: "988463540080",
+            appId: "1:988463540080:web:b32c354e529467069b11b5",
+            measurementId: "G-9BHVRS5JH9"
+        };
+
+        let db = null, firestoreFns = null, ideas = [], sortBy = 'latest', preparedPayload = null, pendingDeleteIdea = null;
+
+        const menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks'), syncStatus = document.getElementById('syncStatus');
+        const openAddIdeaBtn = document.getElementById('openAddIdeaBtn'), ideasCount = document.getElementById('ideasCount'), sortSelect = document.getElementById('sortSelect');
+        const ideasList = document.getElementById('ideasList'), emptyState = document.getElementById('emptyState');
+        const typeModal = document.getElementById('typeModal'), chooseTextBtn = document.getElementById('chooseTextBtn'), chooseFileBtn = document.getElementById('chooseFileBtn'), closeTypeModalBtn = document.getElementById('closeTypeModalBtn');
+        const textModal = document.getElementById('textModal'), notepadInput = document.getElementById('notepadInput'), cancelTextBtn = document.getElementById('cancelTextBtn'), submitTextBtn = document.getElementById('submitTextBtn');
+        const fileModal = document.getElementById('fileModal'), fileInput = document.getElementById('fileInput'), selectedFileLabel = document.getElementById('selectedFileLabel');
+        const fileInfoBanner = document.getElementById('fileInfoBanner'), fileError = document.getElementById('fileError'), fileDescInput = document.getElementById('fileDescInput'), cancelFileBtn = document.getElementById('cancelFileBtn'), submitFileBtn = document.getElementById('submitFileBtn');
+        const deleteModal = document.getElementById('deleteModal'), deleteModalText = document.getElementById('deleteModalText'), cancelDeleteBtn = document.getElementById('cancelDeleteBtn'), confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        menuBtn.addEventListener('click', () => {const isOpen = navLinks.classList.toggle('open'); menuBtn.classList.toggle('is-open', isOpen); menuBtn.setAttribute('aria-expanded', String(isOpen));});
+        function setSyncStatus(msg) {if (syncStatus) syncStatus.textContent = msg;}
+        function formatBytes(bytes) {return bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(2)} MB`;}
+        function formatDate(ts) {return new Date(ts).toLocaleString('en-IN', {day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});}
+        function closeAllModals() {[typeModal, textModal, fileModal, deleteModal].forEach(m => m.classList.remove('open')); pendingDeleteIdea = null;}
+
+        const CRC_TABLE = (() => {const t = new Uint32Array(256); for (let i = 0; i < 256; i++) {let c = i; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); t[i] = c >>> 0;} return t;})();
+        function crc32(bytes) {let crc = 0xffffffff; for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8); return (crc ^ 0xffffffff) >>> 0;}
+        async function deflateRaw(bytes) {if (typeof CompressionStream === 'undefined') return null; try {const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw')); return new Uint8Array(await new Response(s).arrayBuffer());} catch {return null;} }
+        async function createZipBlob(filename, bytes) {
+            const nameBytes = new TextEncoder().encode(filename), crc = crc32(bytes), deflated = await deflateRaw(bytes);
+            const useDeflate = deflated && deflated.length < bytes.length, payload = useDeflate ? deflated : bytes, method = useDeflate ? 8 : 0;
+            const localHeader = new Uint8Array(30 + nameBytes.length), lv = new DataView(localHeader.buffer);
+            lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(8, method, true); lv.setUint32(14, crc, true); lv.setUint32(18, payload.length, true); lv.setUint32(22, bytes.length, true); lv.setUint16(26, nameBytes.length, true); localHeader.set(nameBytes, 30);
+            const centralDir = new Uint8Array(46 + nameBytes.length), cv = new DataView(centralDir.buffer);
+            cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(10, method, true); cv.setUint32(16, crc, true); cv.setUint32(20, payload.length, true); cv.setUint32(24, bytes.length, true); cv.setUint16(28, nameBytes.length, true); centralDir.set(nameBytes, 46);
+            const eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+            ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, 1, true); ev.setUint16(10, 1, true); ev.setUint32(12, centralDir.length, true); ev.setUint32(16, localHeader.length + payload.length, true);
+            return new Blob([localHeader, payload, centralDir, eocd], {type: 'application/zip'});
+        }
+        function blobToDataUrl(blob) {return new Promise((resolve, reject) => {const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('Encode failed')); r.readAsDataURL(blob);});}
+        function loadImageFromFile(file) {return new Promise((resolve, reject) => {const u = URL.createObjectURL(file), img = new Image(); img.onload = () => {URL.revokeObjectURL(u); resolve(img);}; img.onerror = () => {URL.revokeObjectURL(u); reject(new Error('Decode failed'));}; img.src = u;});}
+        function canvasToBlob(canvas, type, q) {return new Promise(resolve => canvas.toBlob(resolve, type, q));}
+        async function compressImageToLimit(file, maxBytes) {
+            const img = await loadImageFromFile(file); let w = img.naturalWidth, h = img.naturalHeight;
+            const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+            for (let p = 0; p < 8; p++) {
+                canvas.width = Math.max(1, Math.round(w)); canvas.height = Math.max(1, Math.round(h));
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                let lo = 0.25, hi = 0.9, best = null;
+                for (let s = 0; s < 6; s++) {const q = (lo + hi) / 2, b = await canvasToBlob(canvas, 'image/jpeg', q); if (b && b.size <= maxBytes) {best = b; lo = q;} else hi = q;}
+                if (best) return {blob: best, fileName: `${file.name.replace(/\.[^.]+$/, '') || 'image'}.jpg`, fileType: 'image/jpeg', note: `Compressed from ${formatBytes(file.size)} to ${formatBytes(best.size)}`};
+                w *= 0.72; h *= 0.72;
+            }
+            return null;
+        }
+        async function prepareFileForStorage(file) {
+            if (file.size <= MAX_FILE_BYTES) return {blob: file, fileName: file.name, fileType: file.type || 'application/octet-stream', note: null};
+            if (file.type && file.type.startsWith('image/')) {const c = await compressImageToLimit(file, MAX_FILE_BYTES); if (c) return c;}
+            const zipBlob = await createZipBlob(file.name, new Uint8Array(await file.arrayBuffer()));
+            if (zipBlob.size <= MAX_FILE_BYTES) return {blob: zipBlob, fileName: `${file.name}.zip`, fileType: 'application/zip', note: `Zipped from ${formatBytes(file.size)} to ${formatBytes(zipBlob.size)}`};
+            return {error: `Even after compression/ZIP, "${file.name}" is ${formatBytes(zipBlob.size)} (limit is 700 KB).`};
+        }
+
+        async function initFirebase() {
+            if (!USE_FIREBASE) return;
+            try {const [{initializeApp}, firestore] = await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')]); db = firestore.getFirestore(initializeApp(firebaseConfig)); firestoreFns = firestore; setSyncStatus('Connected to Firebase');} catch {setSyncStatus('Firebase error — using local storage');}
+        }
+        function saveLocal() {try {localStorage.setItem(STORAGE_KEY, JSON.stringify({ideas, sortBy}));} catch { } }
+        async function loadIdeas() {
+            try {const s = localStorage.getItem(STORAGE_KEY); if (s) {const p = JSON.parse(s); ideas = Array.isArray(p.ideas) ? p.ideas : []; sortBy = p.sortBy || 'latest';} } catch { }
+            if (db && firestoreFns) {try {const snap = await firestoreFns.getDocs(firestoreFns.collection(db, FIREBASE_COLLECTION)); ideas = snap.docs.map(d => ({id: d.id, ...d.data()})); saveLocal(); setSyncStatus('Synced with Firebase');} catch {setSyncStatus('Using local backup');} }
+            sortSelect.value = sortBy;
+        }
+        async function persistNewIdea(idea) {ideas.push(idea); saveLocal(); renderIdeas(); if (db && firestoreFns) {setSyncStatus('Saving to Firebase...'); try {const {id, ...data} = idea; await firestoreFns.setDoc(firestoreFns.doc(db, FIREBASE_COLLECTION, id), data); setSyncStatus('Synced with Firebase');} catch {setSyncStatus('Sync failed — saved locally');} } }
+        async function removeIdea(id) {ideas = ideas.filter(i => i.id !== id); saveLocal(); renderIdeas(); if (db && firestoreFns) {setSyncStatus('Deleting from Firebase...'); try {await firestoreFns.deleteDoc(firestoreFns.doc(db, FIREBASE_COLLECTION, id)); setSyncStatus('Synced with Firebase');} catch {setSyncStatus('Delete sync failed — removed locally');} } }
+
+        function renderIdeas() {
+            ideasList.innerHTML = ''; ideasCount.textContent = ideas.length; emptyState.style.display = ideas.length === 0 ? 'block' : 'none';
+            const sorted = [...ideas].sort((a, b) => sortBy === 'oldest' ? (a.createdAt || 0) - (b.createdAt || 0) : (b.createdAt || 0) - (a.createdAt || 0));
+            sorted.forEach(idea => {
+                const li = document.createElement('li'); li.className = 'idea-item';
+                const header = document.createElement('div'); header.className = 'idea-header';
+                const meta = document.createElement('div'); meta.className = 'idea-meta';
+                const badge = document.createElement('span'); badge.className = 'type-badge'; badge.textContent = idea.type === 'file' ? 'File' : 'Note';
+                const dateSpan = document.createElement('span'); dateSpan.className = 'idea-date'; dateSpan.textContent = formatDate(idea.createdAt || Date.now());
+                meta.append(badge, dateSpan);
+                const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'btn-delete'; delBtn.textContent = '×'; delBtn.addEventListener('click', () => openDeleteModal(idea));
+                header.append(meta, delBtn); li.appendChild(header);
+                if (idea.type === 'text') {const d = document.createElement('div'); d.className = 'idea-note-text'; d.textContent = idea.content || ''; li.appendChild(d);}
+                else {
+                    const box = document.createElement('div'); box.className = 'idea-file-box';
+                    const wrap = document.createElement('div'); wrap.innerHTML = `<div class="file-name">${idea.fileName || 'Attachment'}</div><div class="file-size">${formatBytes(idea.fileSize || 0)}</div>`;
+                    const dl = document.createElement('a'); dl.className = 'file-download-link'; dl.href = idea.fileData || '#'; dl.download = idea.fileName || 'download'; dl.textContent = 'Download';
+                    box.append(wrap, dl); li.appendChild(box);
+                    if (idea.fileType && idea.fileType.startsWith('image/') && idea.fileData) {const img = document.createElement('img'); img.className = 'idea-preview-img'; img.src = idea.fileData; li.appendChild(img);}
+                    if (idea.description) {const desc = document.createElement('div'); desc.className = 'idea-file-desc'; desc.textContent = idea.description; li.appendChild(desc);}
+                }
+                ideasList.appendChild(li);
+            });
+        }
+
+        openAddIdeaBtn.addEventListener('click', () => typeModal.classList.add('open'));
+        closeTypeModalBtn.addEventListener('click', closeAllModals);
+        chooseTextBtn.addEventListener('click', () => {typeModal.classList.remove('open'); notepadInput.value = ''; textModal.classList.add('open'); setTimeout(() => notepadInput.focus(), 50);});
+        chooseFileBtn.addEventListener('click', () => {typeModal.classList.remove('open'); preparedPayload = null; fileInput.value = ''; selectedFileLabel.textContent = 'No file selected'; fileInfoBanner.style.display = 'none'; fileError.style.display = 'none'; fileDescInput.value = ''; submitFileBtn.disabled = false; fileModal.classList.add('open');});
+        [cancelTextBtn, cancelFileBtn, cancelDeleteBtn].forEach(b => b.addEventListener('click', closeAllModals));
+        [typeModal, textModal, fileModal, deleteModal].forEach(m => m.addEventListener('click', e => {if (e.target === m) closeAllModals();}));
+        document.addEventListener('keydown', e => {if (e.key === 'Escape') closeAllModals();});
+        submitTextBtn.addEventListener('click', async () => {const text = notepadInput.value.trim(); if (!text) return notepadInput.focus(); const idea = {id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, type: 'text', content: text, createdAt: Date.now()}; closeAllModals(); await persistNewIdea(idea);});
+        fileInput.addEventListener('change', async () => {preparedPayload = null; fileInfoBanner.style.display = 'none'; fileError.style.display = 'none'; const file = fileInput.files && fileInput.files[0]; if (!file) return; selectedFileLabel.textContent = `${file.name} (${formatBytes(file.size)})`; submitFileBtn.disabled = true; const r = await prepareFileForStorage(file); submitFileBtn.disabled = false; if (r.error) {fileError.textContent = r.error; fileError.style.display = 'block'; return;} preparedPayload = r; if (r.note) {fileInfoBanner.textContent = `${r.note} → ready as ${r.fileName}`; fileInfoBanner.style.display = 'block';} });
+        submitFileBtn.addEventListener('click', async () => {if (!preparedPayload) return; submitFileBtn.disabled = true; try {const fileData = await blobToDataUrl(preparedPayload.blob); const idea = {id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, type: 'file', fileName: preparedPayload.fileName, fileSize: preparedPayload.blob.size, fileType: preparedPayload.fileType, fileData, description: fileDescInput.value.trim(), createdAt: Date.now()}; closeAllModals(); await persistNewIdea(idea);} finally {submitFileBtn.disabled = false;} });
+        function openDeleteModal(idea) {pendingDeleteIdea = idea; deleteModalText.textContent = `Are you sure you want to delete ${idea.type === 'file' ? `"${idea.fileName}"` : 'this note'}?`; deleteModal.classList.add('open');}
+        confirmDeleteBtn.addEventListener('click', async () => {if (!pendingDeleteIdea) return; const id = pendingDeleteIdea.id; closeAllModals(); await removeIdea(id);});
+        sortSelect.addEventListener('change', () => {sortBy = sortSelect.value; saveLocal(); renderIdeas();});
+        (async () => {await initFirebase(); await loadIdeas(); renderIdeas();})();
+    </script>
+</body>
+
+</html>
