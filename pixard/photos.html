@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Photos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Iceberg&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f3eddd;
+            --sage: #a9b08a;
+            --olive: #657b59;
+            --olive-dark: #4f6245;
+            --surface: rgba(255, 253, 248, 0.94);
+            --border: rgba(169, 176, 138, 0.45);
+            --text: #2d3328;
+            --muted: #616b59;
+            --neutral-bg: rgba(243, 237, 221, 0.72);
+
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --cyber-text: #e2f1f8;
+            --cyber-muted: #6c809a;
+            --cyber-border: rgba(0, 240, 255, 0.36);
+            --cyber-neutral-bg: rgba(10, 12, 22, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--olive) rgba(243, 237, 221, 0.75);
+        }
+
+        body {
+            font-family: "Iceberg", sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: linear-gradient(155deg, #f3eddd 0%, #ede8d5 48%, #dbe0cc 100%);
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            background-repeat: repeat;
+            background-size: 280px 280px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23657b59' stroke-width='1.5'%3E%3Ccircle cx='140' cy='140' r='30'/%3E%3C/svg%3E");
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(243, 237, 221, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            color: var(--olive-dark);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--olive-dark);
+            background: rgba(255, 253, 248, 0.72);
+            border: 1px solid var(--olive);
+            border-radius: 12px;
+            font-size: 1.02rem;
+            padding: 0.42rem 1.05rem;
+        }
+
+        .nav-links a.active {
+            color: var(--cream);
+            background: var(--olive);
+        }
+
+        .nav-theme-btn {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            background: var(--bg-dark);
+            border: 1px solid var(--cyan);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            padding: 0.48rem 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), 2px 2px 0px var(--magenta);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            color: var(--olive-dark);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 880px;
+            margin: 2rem auto 0;
+            padding: 0 1.1rem 3.5rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--olive);
+            opacity: 0.85;
+        }
+
+        header.page-header h1 {
+            font-size: 2.35rem;
+            color: var(--olive-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        header.page-header p {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            align-items: stretch;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.75rem 1.5rem;
+            box-shadow: 0 8px 24px rgba(101, 123, 89, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: var(--olive-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .card-sub {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .qr-frame {
+            background: #ffffff;
+            border: 2px solid var(--sage);
+            border-radius: 12px;
+            padding: 0.95rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .qr-frame img {
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+
+        .qr-caption {
+            font-size: 0.95rem;
+            color: var(--olive-dark);
+            margin-bottom: 1rem;
+        }
+
+        .upload-icon-wrap {
+            width: 68px;
+            height: 68px;
+            background: var(--neutral-bg);
+            border: 1px solid var(--sage);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--olive-dark);
+            margin-bottom: 1rem;
+        }
+
+        .steps-list {
+            width: 100%;
+            text-align: left;
+            list-style: none;
+            background: var(--neutral-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            margin-bottom: 1.35rem;
+            font-size: 0.98rem;
+            color: var(--text);
+        }
+
+        .steps-list li {
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+            margin-bottom: 0.6rem;
+        }
+
+        .steps-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            background: var(--olive);
+            color: var(--cream);
+            border-radius: 999px;
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .btn-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: auto;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 0.55rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1px solid var(--sage);
+            border-radius: 8px;
+            padding: 0.6rem 1.05rem;
+            font-size: 0.92rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .note-banner {
+            margin-top: 1.25rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--olive);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            text-align: center;
+            font-size: 0.96rem;
+            color: var(--text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--olive-dark);
+            color: var(--cream);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .site-footer {
+            background: rgba(243, 237, 221, 0.92);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-brand {
+            font-size: 1.3rem;
+            color: var(--olive-dark);
+        }
+
+        /* Cyberpunk Mode Overrides */
+        body.cyber-mode {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            background-attachment: scroll;
+            color: var(--cyber-text);
+            font-family: "Share Tech Mono", "Iceberg", monospace;
+        }
+
+        body.cyber-mode::before {
+            display: none;
+        }
+
+        body.cyber-mode::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px);
+            z-index: 999;
+        }
+
+        body.cyber-mode .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+        }
+
+        body.cyber-mode .brand {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .nav-links a {
+            color: var(--cyan);
+            background: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            border-radius: 0;
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.78rem;
+            padding: 0.45rem 0.95rem;
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .nav-links a.active {
+            color: var(--bg-dark);
+            background: var(--cyan);
+            font-weight: 700;
+        }
+
+        body.cyber-mode .nav-theme-btn {
+            color: var(--bg-dark);
+            background: var(--yellow);
+            border-color: var(--magenta);
+            box-shadow: 0 0 16px rgba(252, 238, 9, 0.4), 2px 2px 0px var(--cyan);
+        }
+
+        body.cyber-mode .header-ornament {
+            color: var(--cyan);
+        }
+
+        body.cyber-mode header.page-header h1 {
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+        }
+
+        body.cyber-mode header.page-header p {
+            color: var(--cyan);
+            font-size: 0.96rem;
+            letter-spacing: 0.06em;
+        }
+
+        body.cyber-mode .card {
+            background: var(--panel-bg);
+            border-color: var(--cyan);
+            border-radius: 0;
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+        }
+
+        body.cyber-mode .card h2 {
+            font-family: "Orbitron", sans-serif;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .qr-frame {
+            border-color: var(--cyan);
+            border-radius: 0;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+        }
+
+        body.cyber-mode .qr-caption {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        body.cyber-mode .upload-icon-wrap {
+            background: rgba(0, 240, 255, 0.12);
+            border-color: var(--cyan);
+            border-radius: 0;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+            color: var(--yellow);
+        }
+
+        body.cyber-mode .steps-list {
+            background: var(--cyber-neutral-bg);
+            border-color: var(--cyber-border);
+            border-radius: 0;
+        }
+
+        body.cyber-mode .step-num {
+            background: var(--magenta);
+            color: #fff;
+            border-radius: 0;
+        }
+
+        body.cyber-mode .btn-secondary {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--cyan);
+            border-color: var(--cyan);
+            border-radius: 0;
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .note-banner {
+            background: var(--panel-bg);
+            border-color: var(--cyber-border);
+            border-left-color: var(--yellow);
+            border-radius: 0;
+        }
+
+        body.cyber-mode .toast {
+            background: var(--magenta);
+            color: #fff;
+            border: 1px solid var(--yellow);
+            border-radius: 0;
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top-color: var(--cyber-border);
+            color: var(--cyber-muted);
+        }
+
+        body.cyber-mode .footer-brand {
+            font-family: "Orbitron", sans-serif;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 680px) {
+            .photos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a,
+            .nav-theme-btn {
+                width: 100%;
+                padding: 0.55rem 0.85rem;
+            }
+        }
+    
+        /* Neon cyan text color override for cyberpunk mode */
+        body.cyber-mode,
+        body.cyber-mode .idea-note-text,
+        body.cyber-mode .idea-date,
+        body.cyber-mode .idea-file-desc,
+        body.cyber-mode .guest-name-input,
+        body.cyber-mode .summary-box .value,
+        body.cyber-mode .currency-input input,
+        body.cyber-mode .add-item-bar input,
+        body.cyber-mode .vendor-row input,
+        body.cyber-mode .search-box input,
+        body.cyber-mode .card-estimate,
+        body.cyber-mode .stat-sub,
+        body.cyber-mode .empty-state,
+        body.cyber-mode .event-desc,
+        body.cyber-mode .task-desc-input,
+        body.cyber-mode .hub-card p,
+        body.cyber-mode .card-sub,
+        body.cyber-mode .steps-list {
+            color: var(--cyan);
+        }
+
+        body.cyber-mode input::placeholder,
+        body.cyber-mode textarea::placeholder {
+            color: rgba(0, 240, 255, 0.55);
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">Pixie + Wizard</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="photos.html" class="active" aria-current="page">Photos</a></li>
+                <li><a href="rsvp.html">RSVP</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="pixard.html">Pixard</a></li>
+                <li><button type="button" class="nav-theme-btn" id="themeToggleBtn">Cyberpunk</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <circle cx="80" cy="14" r="4" />
+            </svg>
+            <h1 id="pageTitle">Wedding Photos</h1>
+            <p id="pageSubtitle">Scan the QR code or use the upload link below to share your favorite moments with us.
+            </p>
+        </header>
+
+        <section class="photos-grid">
+            <div class="card">
+                <h2>Scan to Open Album</h2>
+                <p class="card-sub">Point your phone camera at the code to view the shared wedding photo folder.</p>
+                <div class="qr-frame"><img id="qrImage" alt="QR Code for Wedding Photo Album" width="200"
+                        height="200" /></div>
+                <p class="qr-caption">Google Drive Shared Folder</p>
+                <div class="btn-row">
+                    <button type="button" class="btn-secondary" id="copyLinkBtn">Copy Link</button>
+                    <a id="downloadQrBtn" class="btn-secondary" download="wedding-photos-qr.png">Download QR</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="upload-icon-wrap" aria-hidden="true">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                    </svg>
+                </div>
+                <h2>Share Your Shots</h2>
+                <p class="card-sub">Help us capture the day from every angle — candids, dance floor, and everything in
+                    between.</p>
+                <ul class="steps-list">
+                    <li><span class="step-num">1</span><span>Tap <strong>Upload via Google Form</strong> below to send
+                            your photos and videos.</span></li>
+                    <li><span class="step-num">2</span><span>Sign in with your Google account if prompted by Google
+                            Forms.</span></li>
+                    <li><span class="step-num">3</span><span>Browse everyone's shared memories inside the public album
+                            folder.</span></li>
+                </ul>
+                <div class="btn-stack">
+                    <a id="formUploadBtn" class="btn-secondary" target="_blank" rel="noopener noreferrer">Upload via
+                        Google Form</a>
+                    <a id="driveFolderBtn" class="btn-secondary" target="_blank" rel="noopener noreferrer">Upload
+                        directly to Google Drive</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="note-banner">Tip: Original quality photos and short clips are welcome! Please note that Google Forms
+            file uploads require a Google account.</div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand" id="footerBrand">PixArd</div>
+            <p>Till death do us part...</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Link copied!</div>
+
+    <script>
+        const THEME_KEY = 'pixard_theme_v1';
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const pageTitle = document.getElementById('pageTitle');
+        const pageSubtitle = document.getElementById('pageSubtitle');
+        const footerBrand = document.getElementById('footerBrand');
+
+        function applyTheme(isCyber) {
+            document.body.classList.toggle('cyber-mode', isCyber);
+            document.title = isCyber ? 'CYBER // WEDDING PHOTOS' : 'Wedding Photos';
+            themeToggleBtn.textContent = isCyber ? 'Wedding' : 'Cyberpunk';
+            pageTitle.textContent = isCyber ? 'Photos // Vault' : 'Wedding Photos';
+            pageSubtitle.textContent = isCyber
+                ? 'Scan the QR code or use the upload link below to share your favorite moments with us.'
+                : 'Scan the QR code or use the upload link below to share your favorite moments with us.';
+            footerBrand.textContent = isCyber ? 'PixArd // Cyber' : 'PixArd';
+        }
+
+        applyTheme(localStorage.getItem(THEME_KEY) === 'cyber');
+        themeToggleBtn.addEventListener('click', () => {
+            const nextCyber = !document.body.classList.contains('cyber-mode');
+            localStorage.setItem(THEME_KEY, nextCyber ? 'cyber' : 'wedding');
+            applyTheme(nextCyber);
+        });
+
+        const DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1PlAqeXz8c1cgZ1tDfb1MZI9QrJV_xbOQ?usp=drive_link';
+        const GOOGLE_FORM_URL = 'https://forms.gle/1EAi7jSU7gCpdJMd8';
+        const qrImage = document.getElementById('qrImage'), downloadQrBtn = document.getElementById('downloadQrBtn'), copyLinkBtn = document.getElementById('copyLinkBtn'), formUploadBtn = document.getElementById('formUploadBtn'), driveFolderBtn = document.getElementById('driveFolderBtn'), toast = document.getElementById('toast'), menuBtn = document.getElementById('menuBtn'), navLinks = document.getElementById('navLinks');
+
+        menuBtn.addEventListener('click', () => {const isOpen = navLinks.classList.toggle('open'); menuBtn.classList.toggle('is-open', isOpen); menuBtn.setAttribute('aria-expanded', String(isOpen));});
+        formUploadBtn.href = GOOGLE_FORM_URL; driveFolderBtn.href = DRIVE_FOLDER_URL;
+        const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=10&color=07070c&bgcolor=ffffff&data=${encodeURIComponent(DRIVE_FOLDER_URL)}`;
+        qrImage.src = qrApiUrl; downloadQrBtn.href = qrApiUrl;
+
+        let toastTimer = null;
+        copyLinkBtn.addEventListener('click', async () => {
+            try {await navigator.clipboard.writeText(DRIVE_FOLDER_URL);} catch {const temp = document.createElement('textarea'); temp.value = DRIVE_FOLDER_URL; document.body.appendChild(temp); temp.select(); document.execCommand('copy'); document.body.removeChild(temp);}
+            toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        });
+    </script>
+</body>
+
+</html>
