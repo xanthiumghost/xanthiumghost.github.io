@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Iceberg&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f3eddd;
+            --sage: #a9b08a;
+            --olive: #657b59;
+            --olive-dark: #4f6245;
+
+            --surface: rgba(255, 253, 248, 0.92);
+            --border: rgba(169, 176, 138, 0.45);
+            --text: #2d3328;
+            --muted: #616b59;
+
+            --save-bg: rgba(101, 123, 89, 0.14);
+            --save-text: #465a3c;
+            --save-border: #a9b08a;
+
+            --over-bg: #fdf0ee;
+            --over-text: #9e322e;
+            --over-border: #e6b8b5;
+            --neutral-bg: rgba(243, 237, 221, 0.72);
+
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --cyber-text: #e2f1f8;
+            --cyber-muted: #6c809a;
+            --cyber-border: rgba(0, 240, 255, 0.36);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--olive) rgba(243, 237, 221, 0.75);
+        }
+
+        *::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: rgba(243, 237, 221, 0.8);
+            border-radius: 999px;
+            border: 1px solid rgba(169, 176, 138, 0.35);
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--sage) 0%, var(--olive) 55%, var(--olive-dark) 100%);
+            border-radius: 999px;
+            border: 2px solid #f3eddd;
+        }
+
+        *::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--olive) 0%, var(--olive-dark) 100%);
+        }
+
+        body {
+            font-family: "Iceberg", sans-serif;
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: linear-gradient(155deg, #f3eddd 0%, #ede8d5 48%, #dbe0cc 100%);
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            background-repeat: repeat;
+            background-size: 280px 280px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23657b59' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Chapel --%3E%3Cg transform='translate(24,22)'%3E%3Cpath d='M22 10 L22 2 M18 6 L26 6'/%3E%3Cpath d='M22 10 L8 26 L36 26 Z'/%3E%3Crect x='10' y='26' width='24' height='22'/%3E%3Cpath d='M18 48 V38 a4 4 0 0 1 8 0 V48'/%3E%3Ccircle cx='22' cy='21' r='2'/%3E%3C/g%3E%3C!-- Flower --%3E%3Cg transform='translate(175,30)'%3E%3Ccircle cx='20' cy='20' r='3.5'/%3E%3Ccircle cx='20' cy='11' r='4.5'/%3E%3Ccircle cx='20' cy='29' r='4.5'/%3E%3Ccircle cx='11' cy='20' r='4.5'/%3E%3Ccircle cx='29' cy='20' r='4.5'/%3E%3Cpath d='M20 34 V48 M20 42 Q26 39 28 34'/%3E%3C/g%3E%3C!-- Wedding Rings --%3E%3Cg transform='translate(105,120)'%3E%3Ccircle cx='16' cy='20' r='10'/%3E%3Ccircle cx='28' cy='20' r='10'/%3E%3Cpath d='M22 7 L25 3 L28 7 L25 10 Z'/%3E%3C/g%3E%3C!-- Olive Sprig --%3E%3Cg transform='translate(20,175) rotate(-18)'%3E%3Cpath d='M6 40 Q26 24 48 6'/%3E%3Cpath d='M18 30 Q14 20 22 18 Q26 25 18 30 Z'/%3E%3Cpath d='M28 22 Q38 22 36 30 Q29 29 28 22 Z'/%3E%3Cpath d='M36 15 Q32 6 40 4 Q44 11 36 15 Z'/%3E%3C/g%3E%3C!-- Heart & Sparkle --%3E%3Cg transform='translate(205,180)'%3E%3Cpath d='M20 30 C10 22 6 16 6 11 a6 6 0 0 1 11 -3 L20 12 L23 8 a6 6 0 0 1 11 3 c0 5 -4 11 -14 19 Z'/%3E%3Cpath d='M44 8 V16 M40 12 H48'/%3E%3C/g%3E%3C!-- Small Buds --%3E%3Cg transform='translate(115,220)'%3E%3Cpath d='M10 28 V14 M10 20 Q4 17 5 12 M10 14 Q16 11 15 6'/%3E%3Ccircle cx='10' cy='10' r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(243, 237, 221, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            list-style: none;
+            overflow-x: auto;
+            scrollbar-width: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--olive-dark);
+            background-color: rgba(255, 253, 248, 0.72);
+            border: 1px solid var(--olive);
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.4;
+            padding: 0.45rem 1.15rem;
+            text-align: center;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(101, 123, 89, 0.16);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 0.25rem rgba(101, 123, 89, 0.35);
+        }
+
+        .nav-links a.active {
+            color: var(--cream);
+            background-color: var(--olive);
+            border-color: var(--olive-dark);
+        }
+
+        .nav-links a.active:hover {
+            background-color: var(--olive-dark);
+        }
+
+        .nav-theme-btn {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            background: var(--bg-dark);
+            border: 1px solid var(--cyan);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            padding: 0.48rem 0.95rem;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), 2px 2px 0px var(--magenta);
+            transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .nav-theme-btn:hover {
+            transform: translateY(-1px);
+            color: var(--cyan);
+            border-color: var(--yellow);
+            box-shadow: 0 0 16px rgba(252, 238, 9, 0.35), 2px 2px 0px var(--cyan);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.1rem;
+            color: var(--olive-dark);
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 860px;
+            margin: 2.25rem auto 0;
+            padding: 0 1.25rem 3.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--olive);
+            opacity: 0.8;
+        }
+
+        /* Hub View */
+        .hub-view {
+            width: 100%;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        header.page-header h1 {
+            font-size: 2.45rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        header.page-header p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hub-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.6rem 1.4rem;
+            text-decoration: none;
+            color: var(--text);
+            box-shadow: 0 8px 24px rgba(101, 123, 89, 0.08);
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--olive);
+            box-shadow: 0 12px 28px rgba(101, 123, 89, 0.14);
+        }
+
+        .hub-card h2 {
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--olive-dark);
+        }
+
+        .hub-card p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .site-footer {
+            background: rgba(243, 237, 221, 0.92);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-brand {
+            font-size: 1.35rem;
+            color: var(--olive-dark);
+        }
+
+        /* Cyberpunk Mode Overrides */
+        body.cyber-mode {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+            background-attachment: scroll;
+            color: var(--cyber-text);
+            font-family: "Share Tech Mono", "Iceberg", monospace;
+            scrollbar-color: var(--cyan) #0a0c16;
+        }
+
+        body.cyber-mode::before {
+            display: none;
+        }
+
+        body.cyber-mode::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px,
+                    transparent 1px, transparent 3px);
+            z-index: 999;
+        }
+
+        body.cyber-mode *::-webkit-scrollbar-track {
+            background: #0a0c16;
+            border: none;
+        }
+
+        body.cyber-mode *::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyan) 0%, var(--magenta) 100%);
+            border: 2px solid #0a0c16;
+        }
+
+        body.cyber-mode .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+        }
+
+        body.cyber-mode .brand {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .nav-links a {
+            color: var(--cyan);
+            background: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            border-radius: 0;
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.78rem;
+            padding: 0.45rem 0.95rem;
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .nav-links a:hover {
+            background: rgba(0, 240, 255, 0.18);
+            color: var(--yellow);
+        }
+
+        body.cyber-mode .nav-theme-btn {
+            color: var(--bg-dark);
+            background: var(--yellow);
+            border-color: var(--magenta);
+            box-shadow: 0 0 16px rgba(252, 238, 9, 0.4), 2px 2px 0px var(--cyan);
+        }
+
+        body.cyber-mode .nav-theme-btn:hover {
+            color: var(--bg-dark);
+            background: var(--cyan);
+            border-color: var(--yellow);
+        }
+
+        body.cyber-mode .menu-btn {
+            background: rgba(14, 16, 28, 0.9);
+            border: 1px solid var(--cyan);
+            border-radius: 0;
+            color: var(--cyan);
+        }
+
+        body.cyber-mode .header-ornament {
+            color: var(--cyan);
+            opacity: 0.85;
+        }
+
+        body.cyber-mode header.page-header h1 {
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+        }
+
+        body.cyber-mode header.page-header p {
+            color: var(--cyan);
+            font-size: 0.96rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.88;
+        }
+
+        body.cyber-mode .hub-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 0;
+            clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+            color: var(--cyber-text);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.08);
+        }
+
+        body.cyber-mode .hub-card:hover {
+            border-color: var(--cyan);
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.25);
+        }
+
+        body.cyber-mode .hub-card h2 {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .hub-card p {
+            color: var(--cyber-muted);
+        }
+
+        body.cyber-mode .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top: 1px solid var(--cyber-border);
+            color: var(--cyber-muted);
+        }
+
+        body.cyber-mode .footer-brand {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.14em;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                background: rgba(255, 253, 248, 0.72);
+                border: 1px solid var(--olive);
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                display: block;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a,
+            .nav-theme-btn {
+                width: 100%;
+                padding: 0.55rem 0.85rem;
+            }
+
+            .hub-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+        /* Neon cyan text color override for cyberpunk mode */
+        body.cyber-mode,
+        body.cyber-mode .idea-note-text,
+        body.cyber-mode .idea-date,
+        body.cyber-mode .idea-file-desc,
+        body.cyber-mode .guest-name-input,
+        body.cyber-mode .summary-box .value,
+        body.cyber-mode .currency-input input,
+        body.cyber-mode .add-item-bar input,
+        body.cyber-mode .vendor-row input,
+        body.cyber-mode .search-box input,
+        body.cyber-mode .card-estimate,
+        body.cyber-mode .stat-sub,
+        body.cyber-mode .empty-state,
+        body.cyber-mode .event-desc,
+        body.cyber-mode .task-desc-input,
+        body.cyber-mode .hub-card p,
+        body.cyber-mode .card-sub,
+        body.cyber-mode .steps-list {
+            color: var(--cyan);
+        }
+
+        body.cyber-mode input::placeholder,
+        body.cyber-mode textarea::placeholder {
+            color: rgba(0, 240, 255, 0.55);
+        }
+
+    
+        /* Mobile optimization: full-width navbar buttons */
+        @media (max-width: 680px) {
+            .nav-links {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .nav-links li {
+                width: 100%;
+            }
+            .nav-links a,
+            .nav-theme-btn {
+                display: block;
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">
+                Pixie + Wizard
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="guests.html">Guests</a></li>
+                <li><a href="ideas.html">Ideas</a></li>
+                <li><a href="planner.html">Planner</a></li>
+                <li><a href="tasks.html">Tasks</a></li>
+                <li><button type="button" class="nav-theme-btn" id="themeToggleBtn">Cyberpunk</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hub-view" id="hubView">
+            <header class="page-header">
+                <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 14 H58 M102 14 H150" />
+                    <path d="M58 14 Q48 7 40 14 Q48 21 58 14 Z" />
+                    <path d="M102 14 Q112 7 120 14 Q112 21 102 14 Z" />
+                    <circle cx="80" cy="14" r="3" />
+                    <circle cx="80" cy="7" r="3" />
+                    <circle cx="80" cy="21" r="3" />
+                    <circle cx="73" cy="14" r="3" />
+                    <circle cx="87" cy="14" r="3" />
+                </svg>
+                <h1 id="hubTitle">Pixard Hub</h1>
+                <p id="hubSubtitle">Everything behind the scenes for the big day.</p>
+            </header>
+
+            <div class="hub-grid">
+                <a class="hub-card" href="budget.html">
+                    <h2>Budget</h2>
+                    <p>Track expected budget, vendors, sub-items, and edit history.</p>
+                </a>
+                <a class="hub-card" href="guests.html">
+                    <h2>Guests</h2>
+                    <p>Manage the guest list, formalities, and plus add-ons.</p>
+                </a>
+                <a class="hub-card" href="ideas.html">
+                    <h2>Ideas</h2>
+                    <p>Lightbulb over head</p>
+                </a>
+                <a class="hub-card" href="planner.html">
+                    <h2>Planner</h2>
+                    <p>For many are the plans of a mans heart...</p>
+                </a>
+                <a class="hub-card" href="tasks.html">
+                    <h2>Tasks</h2>
+                    <p>Stay on top of checklists, notes, and due dates.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand" id="footerBrand">PixArd</div>
+            <p>Behind the curtain...</p>
+        </div>
+    </footer>
+
+    <script>
+        const THEME_KEY = 'pixard_theme_v1';
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const hubTitle = document.getElementById('hubTitle');
+        const hubSubtitle = document.getElementById('hubSubtitle');
+        const footerBrand = document.getElementById('footerBrand');
+
+        function applyTheme(isCyber) {
+            document.body.classList.toggle('cyber-mode', isCyber);
+            document.title = isCyber ? 'CYBER // PIXARD HUB' : 'Planning Hub';
+            themeToggleBtn.textContent = isCyber ? 'Wedding' : 'Cyberpunk';
+            hubTitle.textContent = isCyber ? 'Pixard // Hub' : 'Pixard Hub';
+            hubSubtitle.textContent = isCyber
+                ? 'Everything Behind the Scenes for the Big Day'
+                : 'Everything behind the scenes for the big day.';
+            footerBrand.textContent = isCyber ? 'PixArd // Cyber' : 'PixArd';
+        }
+
+        const savedTheme = localStorage.getItem(THEME_KEY) === 'cyber';
+        applyTheme(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const nextCyber = !document.body.classList.contains('cyber-mode');
+            localStorage.setItem(THEME_KEY, nextCyber ? 'cyber' : 'wedding');
+            applyTheme(nextCyber);
+        });
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuBtn.classList.toggle('is-open', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+    </script>
+</body>
+
+</html>
