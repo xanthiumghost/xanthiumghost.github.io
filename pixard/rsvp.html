@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSVP | Our Wedding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="../assets/img/flower.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Iceberg&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f3eddd;
+            --sage: #a9b08a;
+            --olive: #657b59;
+            --olive-dark: #4f6245;
+            --surface: rgba(255, 253, 248, 0.94);
+            --border: rgba(169, 176, 138, 0.45);
+            --text: #2d3328;
+            --muted: #616b59;
+            --neutral-bg: rgba(243, 237, 221, 0.72);
+            --danger-bg: #fdf0ee;
+            --danger-text: #9e322e;
+            --danger-border: #e6b8b5;
+
+            --bg-dark: #07070c;
+            --panel-bg: rgba(14, 16, 28, 0.92);
+            --cyan: #00f0ff;
+            --magenta: #ff0055;
+            --yellow: #fcee09;
+            --cyber-text: #e2f1f8;
+            --cyber-muted: #6c809a;
+            --cyber-border: rgba(0, 240, 255, 0.36);
+            --cyber-neutral-bg: rgba(10, 12, 22, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--olive) rgba(243, 237, 221, 0.75);
+        }
+
+        body {
+            font-family: "Iceberg", sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: linear-gradient(155deg, #f3eddd 0%, #ede8d5 48%, #dbe0cc 100%);
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            background-repeat: repeat;
+            background-size: 280px 280px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280' fill='none' stroke='%23657b59' stroke-width='1.5'%3E%3Ccircle cx='140' cy='140' r='30'/%3E%3C/svg%3E");
+        }
+
+        .navbar,
+        .container,
+        .site-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: rgba(243, 237, 221, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .nav-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0.85rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            color: var(--olive-dark);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--olive-dark);
+            background: rgba(255, 253, 248, 0.72);
+            border: 1px solid var(--olive);
+            border-radius: 12px;
+            font-size: 1.02rem;
+            padding: 0.42rem 1.05rem;
+        }
+
+        .nav-links a.active {
+            color: var(--cream);
+            background: var(--olive);
+        }
+
+        .nav-theme-btn {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            background: var(--bg-dark);
+            border: 1px solid var(--cyan);
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            padding: 0.48rem 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), 2px 2px 0px var(--magenta);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.35rem 0.6rem;
+            color: var(--olive-dark);
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 620px;
+            margin: 2.25rem auto 0;
+            padding: 0 1.1rem 3.5rem;
+            flex: 1;
+        }
+
+        header.page-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-ornament {
+            width: 140px;
+            height: 24px;
+            margin: 0 auto 0.35rem;
+            display: block;
+            color: var(--olive);
+            opacity: 0.85;
+        }
+
+        header.page-header h1 {
+            font-size: 2.35rem;
+            color: var(--olive-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        header.page-header p {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .rsvp-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 2rem 1.75rem;
+            box-shadow: 0 10px 28px rgba(101, 123, 89, 0.1);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            font-size: 1rem;
+            color: var(--olive-dark);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.78rem 0.95rem;
+            border: 1px solid var(--sage);
+            border-radius: 10px;
+            background: var(--cream);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1.08rem;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--olive-dark);
+            background: #fffdf8;
+        }
+
+        .choice-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .choice-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .choice-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .choice-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.95rem 1rem;
+            border-radius: 12px;
+            border: 1.5px solid var(--sage);
+            background: var(--neutral-bg);
+            color: var(--olive-dark);
+            font-size: 1.12rem;
+            text-align: center;
+            transition: all 0.18s ease;
+        }
+
+        .choice-option input[value="accepted"]:checked+.choice-box {
+            background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+            border-color: var(--olive-dark);
+            color: var(--cream);
+        }
+
+        .choice-option input[value="rejected"]:checked+.choice-box {
+            background: var(--danger-bg);
+            border-color: var(--danger-text);
+            color: var(--danger-text);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+            color: var(--cream);
+            border: none;
+            border-radius: 12px;
+            padding: 0.9rem 1.5rem;
+            font-family: inherit;
+            font-size: 1.15rem;
+            cursor: pointer;
+        }
+
+        .btn-submit:disabled,
+        .btn-export:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-export {
+            width: 100%;
+            margin-top: 0.7rem;
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1.5px solid var(--olive);
+            border-radius: 12px;
+            padding: 0.8rem 1.5rem;
+            font-family: inherit;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: background-color 0.18s ease;
+        }
+
+        .btn-export:hover:not(:disabled) {
+            background: rgba(101, 123, 89, 0.14);
+        }
+
+        .status-banner {
+            margin-top: 1.15rem;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .status-banner.show {
+            display: block;
+        }
+
+        .status-banner.success {
+            background: rgba(101, 123, 89, 0.15);
+            border: 1px solid var(--sage);
+            color: var(--olive-dark);
+        }
+
+        .status-banner.error {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-text);
+        }
+
+        /* Passcode Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 30, 22, 0.58);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.65rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+        }
+
+        .modal-card h2 {
+            font-size: 1.5rem;
+            color: var(--olive-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .modal-card p {
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-error {
+            color: var(--danger-text);
+            font-size: 0.95rem;
+            min-height: 1.25rem;
+            margin-top: -0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.65rem;
+            justify-content: flex-end;
+        }
+
+        .btn-secondary {
+            background: var(--cream);
+            color: var(--olive-dark);
+            border: 1px solid var(--sage);
+            border-radius: 10px;
+            padding: 0.65rem 1.15rem;
+            font-family: inherit;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .site-footer {
+            background: rgba(243, 237, 221, 0.92);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .footer-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-brand {
+            font-size: 1.3rem;
+            color: var(--olive-dark);
+        }
+
+        /* CyberPunk Mode Overrides */
+        body.cyber-mode {
+            background-color: var(--bg-dark) !important;
+            background-image: linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.06) 1px, transparent 1px) !important;
+            background-size: 36px 36px !important;
+            background-attachment: scroll !important;
+            color: var(--cyan) !important;
+            font-family: "Share Tech Mono", "Iceberg", monospace !important;
+            scrollbar-color: var(--cyan) rgba(10, 12, 22, 0.9);
+        }
+
+        body.cyber-mode::before {
+            display: none;
+        }
+
+        body.cyber-mode::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px,
+                    transparent 1px, transparent 3px);
+            z-index: 999;
+        }
+
+        body.cyber-mode .navbar {
+            background: rgba(10, 12, 22, 0.94);
+            border-bottom: 1px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15);
+        }
+
+        body.cyber-mode .brand {
+            font-family: "Orbitron", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .nav-links a {
+            color: var(--cyan);
+            background: rgba(14, 16, 28, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            border-radius: 0;
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.78rem;
+            padding: 0.45rem 0.95rem;
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .nav-links a.active {
+            color: var(--bg-dark);
+            background: var(--cyan);
+            font-weight: 700;
+        }
+
+        body.cyber-mode .nav-theme-btn {
+            color: var(--bg-dark);
+            background: var(--yellow);
+            border-color: var(--magenta);
+            box-shadow: 0 0 16px rgba(252, 238, 9, 0.4), 2px 2px 0px var(--cyan);
+        }
+
+        body.cyber-mode .header-ornament {
+            color: var(--cyan);
+        }
+
+        body.cyber-mode header.page-header h1 {
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            text-shadow: 0 0 12px rgba(252, 238, 9, 0.45), 2px 2px 0px var(--magenta);
+        }
+
+        body.cyber-mode header.page-header p {
+            color: var(--cyan);
+        }
+
+        body.cyber-mode .rsvp-card,
+        body.cyber-mode .modal-card {
+            background: var(--panel-bg);
+            border-color: var(--cyan);
+            border-radius: 0;
+            clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+            box-shadow: 0 0 24px rgba(0, 240, 255, 0.16);
+        }
+
+        body.cyber-mode .modal-card h2 {
+            font-family: "Orbitron", sans-serif;
+            color: var(--yellow);
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .modal-card p {
+            color: var(--cyan);
+        }
+
+        body.cyber-mode .modal-error {
+            color: #ff4d88;
+        }
+
+        body.cyber-mode .form-group label {
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.82rem;
+            color: var(--magenta);
+        }
+
+        body.cyber-mode .form-group input {
+            background: var(--cyber-neutral-bg);
+            border-color: var(--cyber-border);
+            border-radius: 0;
+            color: var(--cyan);
+        }
+
+        body.cyber-mode .form-group input::placeholder {
+            color: rgba(0, 240, 255, 0.55);
+        }
+
+        body.cyber-mode .choice-box {
+            background: var(--cyber-neutral-bg);
+            border-color: var(--cyber-border);
+            border-radius: 0;
+            color: var(--cyan);
+            font-family: "Orbitron", sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .choice-option input[value="accepted"]:checked+.choice-box {
+            background: var(--cyan);
+            border-color: var(--cyan);
+            color: var(--bg-dark);
+            font-weight: 700;
+        }
+
+        body.cyber-mode .choice-option input[value="rejected"]:checked+.choice-box {
+            background: rgba(255, 0, 85, 0.22);
+            border-color: var(--magenta);
+            color: #ff4d88;
+        }
+
+        body.cyber-mode .btn-submit {
+            background: var(--magenta) !important;
+            color: #fff !important;
+            border-radius: 0 !important;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+            font-family: "Orbitron", sans-serif !important;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            box-shadow: 0 0 16px rgba(255, 0, 85, 0.35);
+        }
+
+        body.cyber-mode .btn-export,
+        body.cyber-mode .btn-secondary {
+            background: rgba(0, 240, 255, 0.12) !important;
+            color: var(--cyan) !important;
+            border: 1.5px solid var(--cyan) !important;
+            border-radius: 0 !important;
+            font-family: "Orbitron", sans-serif !important;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        body.cyber-mode .status-banner.success {
+            background: rgba(0, 240, 255, 0.12);
+            border-color: var(--cyan);
+            border-radius: 0;
+            color: var(--yellow);
+        }
+
+        body.cyber-mode .status-banner.error {
+            background: rgba(255, 0, 85, 0.16);
+            border-color: var(--magenta);
+            border-radius: 0;
+            color: #ff4d88;
+        }
+
+        body.cyber-mode .site-footer {
+            background: rgba(10, 12, 22, 0.95);
+            border-top-color: var(--cyber-border);
+            color: var(--cyber-muted);
+        }
+
+        body.cyber-mode .footer-brand {
+            font-family: "Orbitron", sans-serif;
+            color: var(--cyan);
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 680px) {
+            .menu-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                cursor: pointer;
+            }
+
+            .menu-btn img {
+                width: 24px;
+                height: 24px;
+                object-fit: contain;
+                transition: transform 0.25s ease;
+            }
+
+            .menu-btn.is-open img {
+                transform: rotate(90deg);
+            }
+
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.45rem;
+                padding-top: 0.75rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a,
+            .nav-theme-btn {
+                display: block;
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+                padding: 0.55rem 0.85rem;
+            }
+
+            .choice-group {
+                grid-template-columns: 1fr;
+            }
+
+            .rsvp-card {
+                padding: 1.5rem 1.15rem;
+            }
+        }
+    
+
+        /* === UNIFIED NAVBAR & FOOTER === */
+        .navbar {
+            background: rgba(243, 237, 221, 0.94) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+            border-bottom: 1px solid var(--border) !important;
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 10 !important;
+            width: 100% !important;
+        }
+
+        .nav-inner {
+            max-width: 980px !important;
+            margin: 0 auto !important;
+            padding: 0.85rem 1.1rem !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 0.85rem !important;
+        }
+
+        .brand {
+            font-family: "Iceberg", sans-serif !important;
+            font-size: 1.5rem !important;
+            font-weight: 400 !important;
+            line-height: 1.2 !important;
+            letter-spacing: 0.02em !important;
+            color: var(--olive-dark) !important;
+            text-decoration: none !important;
+            white-space: nowrap !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.45rem !important;
+            flex-shrink: 0 !important;
+        }
+
+        .nav-links {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.55rem !important;
+            list-style: none !important;
+            flex-wrap: wrap !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .nav-links li {
+            display: flex !important;
+            align-items: center !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        .nav-links a {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-sizing: border-box !important;
+            height: 38px !important;
+            padding: 0 1.05rem !important;
+            font-family: "Iceberg", sans-serif !important;
+            font-size: 1.02rem !important;
+            font-weight: 400 !important;
+            line-height: 1 !important;
+            text-decoration: none !important;
+            color: var(--olive-dark) !important;
+            background-color: rgba(255, 253, 248, 0.72) !important;
+            border: 1px solid var(--olive) !important;
+            border-radius: 12px !important;
+            text-align: center !important;
+            white-space: nowrap !important;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease !important;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(101, 123, 89, 0.16) !important;
+            border-color: var(--olive-dark) !important;
+        }
+
+        .nav-links a.active {
+            color: var(--cream) !important;
+            background-color: var(--olive) !important;
+            border-color: var(--olive-dark) !important;
+        }
+
+        .nav-links a.active:hover {
+            background-color: var(--olive-dark) !important;
+        }
+
+        .nav-theme-btn {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-sizing: border-box !important;
+            height: 38px !important;
+            padding: 0 1.05rem !important;
+            font-family: "Orbitron", sans-serif !important;
+            font-size: 0.76rem !important;
+            font-weight: 700 !important;
+            line-height: 1 !important;
+            letter-spacing: 0.1em !important;
+            text-transform: uppercase !important;
+            color: var(--yellow) !important;
+            background: var(--bg-dark) !important;
+            border: 1px solid var(--cyan) !important;
+            border-radius: 0 !important;
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)) !important;
+            cursor: pointer !important;
+            white-space: nowrap !important;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3), 2px 2px 0px var(--magenta) !important;
+            transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
+        }
+
+        .nav-theme-btn:hover {
+            transform: translateY(-1px) !important;
+            color: var(--cyan) !important;
+            border-color: var(--yellow) !important;
+            box-shadow: 0 0 16px rgba(252, 238, 9, 0.35), 2px 2px 0px var(--cyan) !important;
+        }
+
+        .menu-btn {
+            display: none;
+            background: rgba(255, 253, 248, 0.72) !important;
+            border: 1px solid var(--olive) !important;
+            border-radius: 10px !important;
+            width: 40px !important;
+            height: 40px !important;
+            padding: 0 !important;
+            color: var(--olive-dark) !important;
+            cursor: pointer !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-shrink: 0 !important;
+        }
+
+        .menu-btn img {
+            width: 24px !important;
+            height: 24px !important;
+            object-fit: contain !important;
+            display: block !important;
+            transition: transform 0.25s ease !important;
+        }
+
+        .menu-btn.is-open img {
+            transform: rotate(90deg) !important;
+        }
+
+        .site-footer {
+            background: rgba(243, 237, 221, 0.92) !important;
+            border-top: 1px solid var(--border) !important;
+            padding: 1.5rem 1.25rem !important;
+            text-align: center !important;
+            color: var(--muted) !important;
+            font-size: 1rem !important;
+            line-height: 1.5 !important;
+            width: 100% !important;
+        }
+
+        .footer-inner {
+            max-width: 980px !important;
+            margin: 0 auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.4rem !important;
+        }
+
+        .footer-brand {
+            font-family: "Iceberg", sans-serif !important;
+            font-size: 1.3rem !important;
+            font-weight: 400 !important;
+            line-height: 1.2 !important;
+            letter-spacing: 0.02em !important;
+            color: var(--olive-dark) !important;
+        }
+
+        .site-footer p {
+            margin: 0 !important;
+            font-size: 1rem !important;
+            line-height: 1.45 !important;
+            color: var(--muted) !important;
+        }
+
+        /* CyberPunk Unified Navbar & Footer */
+        body.cyber-mode .navbar {
+            background: rgba(10, 12, 22, 0.94) !important;
+            border-bottom: 1px solid var(--cyan) !important;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.15) !important;
+        }
+
+        body.cyber-mode .brand {
+            font-family: "Orbitron", sans-serif !important;
+            font-size: 1.25rem !important;
+            font-weight: 900 !important;
+            letter-spacing: 0.08em !important;
+            color: var(--yellow) !important;
+            text-transform: uppercase !important;
+        }
+
+        body.cyber-mode .nav-links a {
+            color: var(--cyan) !important;
+            background: rgba(14, 16, 28, 0.85) !important;
+            border: 1px solid rgba(0, 240, 255, 0.55) !important;
+            border-radius: 0 !important;
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)) !important;
+            font-family: "Orbitron", sans-serif !important;
+            font-size: 0.78rem !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.06em !important;
+            padding: 0 0.95rem !important;
+            height: 38px !important;
+            text-transform: uppercase !important;
+        }
+
+        body.cyber-mode .nav-links a:hover {
+            background: rgba(0, 240, 255, 0.18) !important;
+            color: var(--yellow) !important;
+        }
+
+        body.cyber-mode .nav-links a.active {
+            color: var(--bg-dark) !important;
+            background: var(--cyan) !important;
+            border-color: var(--cyan) !important;
+            font-weight: 700 !important;
+        }
+
+        body.cyber-mode .nav-theme-btn {
+            color: var(--bg-dark) !important;
+            background: var(--yellow) !important;
+            border-color: var(--magenta) !important;
+            box-shadow: 0 0 16px rgba(252, 238, 9, 0.4), 2px 2px 0px var(--cyan) !important;
+            height: 38px !important;
+            padding: 0 0.95rem !important;
+            font-size: 0.76rem !important;
+        }
+
+        body.cyber-mode .nav-theme-btn:hover {
+            color: var(--bg-dark) !important;
+            background: var(--cyan) !important;
+            border-color: var(--yellow) !important;
+        }
+
+        body.cyber-mode .menu-btn {
+            background: rgba(14, 16, 28, 0.9) !important;
+            border: 1px solid var(--cyan) !important;
+            border-radius: 0 !important;
+            color: var(--cyan) !important;
+        }
+
+        body.cyber-mode .site-footer {
+            background: rgba(10, 12, 22, 0.95) !important;
+            border-top: 1px solid var(--cyber-border) !important;
+            color: var(--cyber-muted) !important;
+        }
+
+        body.cyber-mode .footer-brand {
+            font-family: "Orbitron", sans-serif !important;
+            font-size: 1.1rem !important;
+            letter-spacing: 0.14em !important;
+            color: var(--cyan) !important;
+            text-transform: uppercase !important;
+        }
+
+        body.cyber-mode .site-footer p {
+            color: var(--cyber-muted) !important;
+        }
+
+        @media (max-width: 680px) {
+            .menu-btn {
+                display: inline-flex !important;
+            }
+
+            .nav-inner {
+                flex-wrap: wrap !important;
+            }
+
+            .nav-links {
+                display: none !important;
+                width: 100% !important;
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.5rem !important;
+                padding-top: 0.75rem !important;
+            }
+
+            .nav-links.open {
+                display: flex !important;
+            }
+
+            .nav-links li {
+                width: 100% !important;
+            }
+
+            .nav-links a,
+            .nav-theme-btn {
+                display: flex !important;
+                width: 100% !important;
+                height: 42px !important;
+                padding: 0 0.85rem !important;
+                text-align: center !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+        }
+        /* === END UNIFIED NAVBAR & FOOTER === */
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="wedding.html" class="brand">
+                Pixie + Wizard
+            </a>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <img src="../assets/img/flower.png" alt="Menu" />
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="wedding.html">Home</a></li>
+                <li><a href="photos.html">Photos</a></li>
+                <li><a href="rsvp.html" class="active" aria-current="page">RSVP</a></li>
+                <li><a href="itinerary.html">Itinerary</a></li>
+                <li><a href="pixard.html">Pixard</a></li>
+                <li><button type="button" class="nav-theme-btn" id="themeToggleBtn">CyberPunk</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <svg class="header-ornament" viewBox="0 0 160 28" fill="none" stroke="currentColor" stroke-width="1.4"
+                aria-hidden="true">
+                <path d="M10 14 H58 M102 14 H150" />
+                <circle cx="80" cy="14" r="4" />
+            </svg>
+            <h1 id="pageTitle">RSVP</h1>
+            <p id="pageSubtitle">Let us know if you'll be celebrating with us on 21 August 2027.</p>
+        </header>
+
+        <section class="rsvp-card">
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label for="guestLookup">Name or Invite Code</label>
+                    <input type="text" id="guestLookup" name="guestLookup"
+                        placeholder="Your full name or 6-character code" required />
+                </div>
+
+                <div class="choice-group" role="radiogroup" aria-label="Invitation Response">
+                    <label class="choice-option">
+                        <input type="radio" name="response" value="accepted" required />
+                        <span class="choice-box">Accept Invite</span>
+                    </label>
+                    <label class="choice-option">
+                        <input type="radio" name="response" value="rejected" required />
+                        <span class="choice-box">Reject Invite</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">Send RSVP</button>
+                <button type="button" class="btn-export" id="exportBtn">Export RSVPs (TXT)</button>
+                <div class="status-banner" id="statusBanner" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Export Passcode Modal -->
+    <div class="modal-backdrop" id="passcodeModal" role="dialog" aria-modal="true" aria-labelledby="passcodeTitle">
+        <div class="modal-card">
+            <h2 id="passcodeTitle">Export Passcode</h2>
+            <p>Enter the organizer passcode to download wedding-rsvps.txt.</p>
+            <form id="passcodeForm">
+                <div class="form-group">
+                    <label for="passcodeInput">Passcode</label>
+                    <input type="password" id="passcodeInput" autocomplete="off" required />
+                </div>
+                <div class="modal-error" id="passcodeError" role="alert"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelPasscodeBtn">Cancel</button>
+                    <button type="submit" class="btn-submit" id="confirmPasscodeBtn"
+                        style="width:auto;padding:0.65rem 1.2rem;">
+                        Unlock & Export
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand" id="footerBrand">PixArd</div>
+            <p>Till death do us part...</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            getDocs,
+            orderBy,
+            query,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const THEME_KEY = "pixard_theme_v1";
+        const EXPORT_PASSCODE = "PIXARD27"; // Change to your organizer passcode
+
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        const pageTitle = document.getElementById("pageTitle");
+        const pageSubtitle = document.getElementById("pageSubtitle");
+        const footerBrand = document.getElementById("footerBrand");
+
+        function applyTheme(isCyber) {
+            document.body.classList.toggle("cyber-mode", isCyber);
+            document.title = isCyber ? "CYBER // RSVP" : "RSVP | Our Wedding";
+            themeToggleBtn.textContent = isCyber ? "Wedding" : "CyberPunk";
+            pageTitle.textContent = isCyber ? "RSVP // Signal" : "RSVP";
+            pageSubtitle.textContent = isCyber
+                ? "Confirm your attendance packet for 21 August 2027."
+                : "Let us know if you'll be celebrating with us on 21 August 2027.";
+            footerBrand.textContent = isCyber ? "PixArd // Cyber" : "PixArd";
+        }
+
+        applyTheme(localStorage.getItem(THEME_KEY) === "cyber");
+        themeToggleBtn.addEventListener("click", () => {
+            const nextCyber = !document.body.classList.contains("cyber-mode");
+            localStorage.setItem(THEME_KEY, nextCyber ? "cyber" : "wedding");
+            applyTheme(nextCyber);
+        });
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        menuBtn.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuBtn.classList.toggle("is-open", isOpen);
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        // photos.html does not contain a Firebase config; reusing the project's budget.html config.
+        const firebaseConfig = {
+            apiKey: "AIzaSyBv4fmhtx66KSMU9LDEhuGvPPxqJUd7rBI",
+            authDomain: "matrimony-13eff.firebaseapp.com",
+            projectId: "matrimony-13eff",
+            storageBucket: "matrimony-13eff.firebasestorage.app",
+            messagingSenderId: "988463540080",
+            appId: "1:988463540080:web:b32c354e529467069b11b5",
+            measurementId: "G-9BHVRS5JH9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const rsvpRef = collection(db, "rsvps");
+
+        let guestEntries = [];
+        let guestsLoaded = false;
+
+        function parseGuestsTxt(text) {
+            return text
+                .split(/\r?\n/)
+                .map((line) => line.replace(/^\uFEFF/, "").trim())
+                .filter(Boolean)
+                .map((line) => {
+                    const match = line.match(/^(.*?)[\s,\-:|]+([A-Za-z0-9]{6})$/);
+                    if (match) {
+                        return {
+                            name: match[1].trim(),
+                            code: match[2].trim()
+                        };
+                    }
+                    return { name: line, code: "" };
+                });
+        }
+
+        async function loadGuests() {
+            if (!window.location.protocol.startsWith("http")) return;
+            try {
+                const res = await fetch("./guests.txt", { cache: "no-store" });
+                if (!res.ok) {
+                    console.warn("Could not load guests.txt (HTTP " + res.status + ")");
+                    return;
+                }
+                const text = await res.text();
+                guestEntries = parseGuestsTxt(text);
+                guestsLoaded = true;
+            } catch (err) {
+                console.warn("Could not load guests.txt:", err);
+            }
+        }
+
+        loadGuests();
+
+        function findGuestMatch(input) {
+            const normalized = String(input || "").trim().toLowerCase();
+            if (!normalized) return null;
+
+            return (
+                guestEntries.find(
+                    (g) =>
+                        (g.code && g.code.toLowerCase() === normalized) ||
+                        g.name.toLowerCase() === normalized
+                ) || null
+            );
+        }
+
+        const rsvpForm = document.getElementById("rsvpForm");
+        const guestLookupInput = document.getElementById("guestLookup");
+        const submitBtn = document.getElementById("submitBtn");
+        const exportBtn = document.getElementById("exportBtn");
+        const statusBanner = document.getElementById("statusBanner");
+
+        const passcodeModal = document.getElementById("passcodeModal");
+        const passcodeForm = document.getElementById("passcodeForm");
+        const passcodeInput = document.getElementById("passcodeInput");
+        const passcodeError = document.getElementById("passcodeError");
+        const cancelPasscodeBtn = document.getElementById("cancelPasscodeBtn");
+
+        function showStatus(type, message) {
+            statusBanner.className = `status-banner show ${type}`;
+            statusBanner.textContent = message;
+        }
+
+        function openPasscodeModal() {
+            passcodeError.textContent = "";
+            passcodeForm.reset();
+            passcodeModal.classList.add("open");
+            passcodeInput.focus();
+        }
+
+        function closePasscodeModal() {
+            passcodeModal.classList.remove("open");
+            passcodeError.textContent = "";
+            passcodeForm.reset();
+        }
+
+        exportBtn.addEventListener("click", openPasscodeModal);
+        cancelPasscodeBtn.addEventListener("click", closePasscodeModal);
+        passcodeModal.addEventListener("click", (e) => {
+            if (e.target === passcodeModal) closePasscodeModal();
+        });
+
+        rsvpForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const rawInput = guestLookupInput.value.trim();
+            const selectedResponse = rsvpForm.querySelector('input[name="response"]:checked');
+
+            if (!rawInput || !selectedResponse) {
+                showStatus("error", "Please enter your name or invite code and select Accept or Reject Invite.");
+                return;
+            }
+
+            if (!guestsLoaded) {
+                await loadGuests();
+            }
+
+            const match = findGuestMatch(rawInput);
+            const resolvedName = match ? match.name : rawInput;
+            const resolvedCode = match ? match.code : null;
+            const status = selectedResponse.value;
+            const actionText = status === "accepted" ? "accepted" : "rejected";
+
+            submitBtn.disabled = true;
+            try {
+                await addDoc(rsvpRef, {
+                    name: resolvedName,
+                    submittedInput: rawInput,
+                    inviteCode: resolvedCode,
+                    matchedFromList: Boolean(match),
+                    status,
+                    createdAt: serverTimestamp()
+                });
+
+                showStatus("success", `${resolvedName} has ${actionText} the invite.`);
+                rsvpForm.reset();
+            } catch (err) {
+                showStatus("error", `Could not save RSVP: ${err.message}`);
+                console.error(err);
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        passcodeForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const entered = passcodeInput.value.trim();
+
+            if (entered !== EXPORT_PASSCODE) {
+                passcodeError.textContent = "Incorrect passcode.";
+                passcodeInput.select();
+                return;
+            }
+
+            closePasscodeModal();
+            exportBtn.disabled = true;
+
+            try {
+                if (!guestsLoaded) {
+                    await loadGuests();
+                }
+
+                const q = query(rsvpRef, orderBy("createdAt", "desc"));
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    showStatus("error", "No RSVPs found to export yet.");
+                    return;
+                }
+
+                const accepted = [];
+                const rejected = [];
+
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const match =
+                        findGuestMatch(data.inviteCode) ||
+                        findGuestMatch(data.submittedInput) ||
+                        findGuestMatch(data.name);
+
+                    const resolvedName = match ? match.name : (data.name || data.submittedInput || "Unknown");
+                    const code = match ? match.code : (data.inviteCode || "");
+                    const line = code ? `- ${resolvedName} (${code})` : `- ${resolvedName}`;
+
+                    if (data.status === "accepted") {
+                        accepted.push(line);
+                    } else if (data.status === "rejected") {
+                        rejected.push(line);
+                    }
+                });
+
+                const txtContent = [
+                    "WEDDING RSVPs",
+                    `Exported: ${new Date().toISOString()}`,
+                    "",
+                    `ACCEPTED (${accepted.length}):`,
+                    ...(accepted.length ? accepted : ["(none)"]),
+                    "",
+                    `REJECTED (${rejected.length}):`,
+                    ...(rejected.length ? rejected : ["(none)"])
+                ].join("\n");
+
+                const blob = new Blob([txtContent], { type: "text/plain;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "wedding-rsvps.txt";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showStatus("success", `Exported ${accepted.length + rejected.length} RSVP(s) to wedding-rsvps.txt.`);
+            } catch (err) {
+                showStatus("error", `Could not export RSVPs: ${err.message}`);
+                console.error(err);
+            } finally {
+                exportBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
