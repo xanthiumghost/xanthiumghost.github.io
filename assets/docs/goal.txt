@@ -1,0 +1,20 @@
+blue shrimp corp
+about: company that specializes in underwater travel
+how: swordfish
+why: because we can
+landlocked countries: air dropoffs, eject from helicopters
+
+how underwater travel
+1. book a sword. pickup coordinates. nearest ocean pickup location. drop off coordinates. anywhere. food optional. 
+2. types of food. minimal (1 days journey), basic (3 days journeys), intermediate (5 days), premium (7 days), xtreme (10 days)
+3. types of swordfish, steroids for faster fish, types of oxygen, defense against predators, sea routes
+4. a subsidiary of ghost industries, disciunt for passport citizens integrate passports, add passport numbers, gold frog payments, make passport number list
+
+make these changes
+1. enter pickup coordinates
+2. if valid, go to form dialog
+3. enter alias or passport number. passport list stored in ../assets/docs/passports.txt
+4. if passport number entered check in the list if present, enter corresponding email id from list automatically if alias, manually enter email
+5. enter dropoff coordinates as well, same rule a pickup, distance must be above 100km between both points
+6. choose food package. types of food. minimal (1 days journey), basic (3 days journeys), intermediate (5 days), premium (7 days), xtreme (10 days)
+7. if travelling at 80kmph along the sea route from a to b continously for 24 hours, calculate if the journey corrsponds to he food package selected, if food is too less or oo much give an alert
