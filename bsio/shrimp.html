@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blue Shrimp Corp.</title>
+    <link rel="shortcut icon" href="../assets/img/shrimp.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Audiowide&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=New+Rocker&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Google Sans"', 'sans-serif'],
+                        rocker: ['"New Rocker"', 'system-ui', 'sans-serif'],
+                        audiowide: ['"Audiowide"', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: "Google Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            background-color: #0B0057;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2 { font-family: "New Rocker", system-ui; font-weight: 400; font-style: normal; }
+        footer { font-family: "Audiowide", sans-serif; font-weight: 400; font-style: normal; }
+        #oceanCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+        @keyframes gentleCircleSway {
+            0% { transform: translate3d(0px, 0px, 0px); }
+            25% { transform: translate3d(4px, -3px, 0px); }
+            50% { transform: translate3d(0px, -6px, 0px); }
+            75% { transform: translate3d(-4px, -3px, 0px); }
+            100% { transform: translate3d(0px, 0px, 0px); }
+        }
+
+        .wave-sway { animation: gentleCircleSway 11s ease-in-out infinite; will-change: transform; }
+        .wave-sway-1 { animation-duration: 10.5s; animation-delay: 0s; }
+        .wave-sway-2 { animation-duration: 12.2s; animation-delay: -2.2s; }
+        .wave-sway-3 { animation-duration: 11.4s; animation-delay: -4.6s; }
+        .wave-sway-4 { animation-duration: 13s; animation-delay: -6.8s; }
+        .wave-sway-5 { animation-duration: 12.6s; animation-delay: -8.9s; }
+        .wave-sway-6 { animation-duration: 11.8s; animation-delay: -3.5s; }
+
+        .ocean-glass {
+            background: rgba(2, 12, 27, 0.51);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            border: 1px solid rgba(125, 211, 252, 0.24);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            transition: background-color 1.6s ease, border-color 1.6s ease, box-shadow 1.6s ease;
+        }
+
+        body.night-mode .ocean-glass {
+            background: rgba(5, 3, 24, 0.63);
+            border-color: rgba(61, 252, 192, 0.26);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), 0 0 22px rgba(97, 78, 242, 0.16);
+        }
+
+        .ocean-input {
+            background: rgba(2, 8, 20, 0.67);
+            border: 1px solid rgba(125, 211, 252, 0.34);
+            color: #ffffff;
+            color-scheme: dark;
+            transition: background-color 1.4s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .ocean-input::placeholder { color: rgba(224, 242, 254, 0.6); }
+        .ocean-input:focus {
+            outline: none;
+            border-color: rgba(125, 211, 252, 0.85);
+            box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.18);
+        }
+
+        body.night-mode .ocean-input { background: rgba(4, 2, 18, 0.77); border-color: rgba(61, 252, 192, 0.35); }
+        body.night-mode .ocean-input:focus { border-color: #3dfcc0; box-shadow: 0 0 0 3px rgba(61, 252, 192, 0.2); }
+
+        .ocean-panel-tint {
+            background: rgba(2, 10, 24, 0.43);
+            border: 1px solid rgba(125, 211, 252, 0.16);
+            transition: background-color 1.6s ease, border-color 1.6s ease;
+        }
+
+        body.night-mode .ocean-panel-tint { background: rgba(4, 2, 18, 0.53); border-color: rgba(61, 252, 192, 0.16); }
+
+        .mobile-nav-panel {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: max-height 0.4s ease, opacity 0.35s ease, transform 0.35s ease, margin-top 0.3s ease;
+        }
+
+        .mobile-nav-panel.is-open {
+            max-height: 400px;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            margin-top: 0.75rem;
+        }
+
+        #crabMenuBtn svg { transition: transform 0.3s ease; }
+        #crabMenuBtn[aria-expanded="true"] svg { transform: scale(1.1) rotate(-6deg); }
+
+        @media (min-width: 768px) {
+            .mobile-nav-panel { max-height: none; opacity: 1; transform: none; pointer-events: auto; overflow: visible; margin-top: 0; }
+        }
+        @media (max-width: 640px) {
+            @keyframes gentleCircleSway {
+                0% { transform: translate3d(0px, 0px, 0px); }
+                25% { transform: translate3d(2.5px, -2px, 0px); }
+                50% { transform: translate3d(0px, -3.5px, 0px); }
+                75% { transform: translate3d(-2.5px, -2px, 0px); }
+                100% { transform: translate3d(0px, 0px, 0px); }
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .wave-sway { animation: none; transform: none; }
+            .mobile-nav-panel { transition: none; }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-white antialiased selection:bg-sky-300 selection:text-sky-950">
+    <canvas id="oceanCanvas" aria-hidden="true"></canvas>
+
+    <!-- Header -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-5 sm:pt-6 pb-3 sm:pb-4 flex flex-col items-center gap-4 sm:gap-5">
+        <a href="#home" class="flex flex-col items-center gap-2 group focus:outline-none">
+            <div class="wave-sway wave-sway-1 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <img src="../assets/img/shrimp.png" alt="Blue Shrimp Logo"
+                    class="w-28 h-28 sm:w-36 sm:h-36 object-contain drop-shadow-[0_0_24px_rgba(125,211,252,0.45)]" />
+            </div>
+            <span class="text-xl sm:text-3xl uppercase tracking-[0.2em] sm:tracking-[0.26em] text-white font-extrabold drop-shadow">
+                Blue Shrimp Corp.
+            </span>
+        </a>
+
+        <!-- Responsive Navbar -->
+        <nav aria-label="Primary Navigation" class="wave-sway wave-sway-2 w-full ocean-glass rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5">
+            <div class="flex md:hidden items-center justify-between w-full">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-sky-200 pl-1">Navigate</span>
+                <button id="crabMenuBtn" type="button" aria-expanded="false" aria-controls="navLinksPanel"
+                    aria-label="Toggle navigation menu"
+                    class="p-1.5 rounded-xl ocean-panel-tint hover:bg-sky-500/25 active:scale-95 transition cursor-pointer flex items-center gap-1.5">
+                    <svg viewBox="0 0 64 48" class="w-8 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M16 18 C10 12, 8 6, 15 5 C19 4, 21 8, 17 11 C21 10, 24 14, 19 19 Z" fill="#fb7185" />
+                        <path d="M48 18 C54 12, 56 6, 49 5 C45 4, 43 8, 47 11 C43 10, 40 14, 45 19 Z" fill="#fb7185" />
+                        <path d="M16 26 L6 23 M17 31 L5 31 M19 36 L8 40" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+                        <path d="M48 26 L58 23 M47 31 L59 31 M45 36 L56 40" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+                        <ellipse cx="32" cy="28" rx="17" ry="12" fill="#f43f5e" />
+                        <ellipse cx="32" cy="26" rx="12" ry="7" fill="#fb7185" opacity="0.55" />
+                        <line x1="25" y1="17" x2="23" y2="11" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="39" y1="17" x2="41" y2="11" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="23" cy="10" r="2.6" fill="#082f49" />
+                        <circle cx="41" cy="10" r="2.6" fill="#082f49" />
+                        <circle cx="22.3" cy="9.3" r="0.8" fill="#ffffff" />
+                        <circle cx="40.3" cy="9.3" r="0.8" fill="#ffffff" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="navLinksPanel"
+                class="mobile-nav-panel flex flex-col md:flex-row items-stretch md:items-center justify-center gap-1.5 sm:gap-3 text-center">
+                <a href="#"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-500/30 border border-sky-300/40 hover:bg-sky-400/40 transition">
+                    Home
+                </a>
+                <a href="food.html"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    Food Packages
+                </a>
+                <a href="#"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    Reefs &amp; Currents
+                </a>
+                <a href="#"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    Now Travelling
+                </a>
+                <a href="about.html"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    About
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="home" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-col gap-4 sm:gap-6">
+        <!-- 1. Book a Sword -->
+        <section id="book-sword" class="wave-sway wave-sway-3 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col gap-4 sm:gap-5">
+            <div class="flex flex-col gap-1">
+                <h1 class="text-2xl sm:text-4xl tracking-tight text-white">Book a Sword</h1>
+                <p class="text-xs sm:text-sm text-white/90">
+                    Enter or auto-detect pickup coordinates within <span class="font-bold text-white">1 km</span> of a
+                    coastline or open water to open the booking dialog.
+                </p>
+            </div>
+
+            <form id="bookSwordForm" class="flex flex-col gap-3.5 sm:gap-4">
+                <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                    Pickup Coordinates (Latitude, Longitude)
+                    <input id="coordsInput" type="text" placeholder="e.g. 15.2993, 73.7900"
+                        class="ocean-input rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm" required />
+                </label>
+
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+                    <button type="submit"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-sm transition active:scale-95 cursor-pointer">
+                        Verify &amp; Book Sword
+                    </button>
+                    <button id="autoDetectBtn" type="button"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl ocean-panel-tint hover:bg-sky-900/70 text-white font-bold text-sm transition active:scale-95 cursor-pointer">
+                        Auto-Detect Coordinates
+                    </button>
+                </div>
+            </form>
+
+            <div id="geoStatus" role="status" aria-live="polite"
+                class="rounded-xl px-3.5 sm:px-4 py-3 text-xs sm:text-sm ocean-panel-tint text-white break-words">
+                Requesting location permission...
+            </div>
+        </section>
+
+        <!-- 2. Coral Reefs & Currents -->
+        <section id="reefs-currents" class="wave-sway wave-sway-4 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col gap-3.5 sm:gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-2xl sm:text-3xl tracking-tight text-white">Coral Reefs &amp; Currents</h2>
+                <span id="telemetryCoordBadge" class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-teal-400/20 text-white">
+                    TELEMETRY // AWAITING COORDS
+                </span>
+            </div>
+            <p class="text-sm sm:text-base leading-relaxed text-white/90">
+                Real-time marine, weather, and air-quality stats fetched for the active coordinates.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
+                <div class="rounded-xl ocean-panel-tint p-3.5 sm:p-4">
+                    <div class="text-white/80">DRIFT / CURRENT SPEED</div>
+                    <div id="statDriftSpeed" class="text-white text-base font-bold mt-1">--</div>
+                </div>
+                <div class="rounded-xl ocean-panel-tint p-3.5 sm:p-4">
+                    <div class="text-white/80">WATER TEMP (SST)</div>
+                    <div id="statWaterTemp" class="text-white text-base font-bold mt-1">--</div>
+                </div>
+                <div class="rounded-xl ocean-panel-tint p-3.5 sm:p-4">
+                    <div class="text-white/80">TIDE / WAVE HEIGHT</div>
+                    <div id="statWaveHeight" class="text-white text-base font-bold mt-1">--</div>
+                </div>
+                <div class="rounded-xl ocean-panel-tint p-3.5 sm:p-4">
+                    <div class="text-white/80">WEATHER &amp; AIR TEMP</div>
+                    <div id="statWeather" class="text-white text-base font-bold mt-1">--</div>
+                </div>
+                <div class="rounded-xl ocean-panel-tint p-3.5 sm:p-4">
+                    <div class="text-white/80">AIR QUALITY (AQI)</div>
+                    <div id="statAqi" class="text-white text-base font-bold mt-1">--</div>
+                </div>
+                <div class="rounded-xl ocean-panel-tint p-3.5 sm:p-4">
+                    <div class="text-white/80">WIND / SWELL DIR</div>
+                    <div id="statWindSwell" class="text-white text-base font-bold mt-1">--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Now Travelling -->
+        <section id="now-travelling" class="wave-sway wave-sway-5 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col gap-2.5 sm:gap-3">
+            <h2 class="text-2xl sm:text-3xl tracking-tight text-white">Now Travelling</h2>
+            <p id="swordfishNotice" class="text-sm sm:text-base leading-relaxed text-white/90">
+                Stats summary hub — live transit feed and booking records will link here from dedicated subpages later.
+            </p>
+        </section>
+
+        <!-- 4. Food Packages -->
+        <section id="food-packages" class="wave-sway wave-sway-6 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col gap-3.5 sm:gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-2xl sm:text-3xl tracking-tight text-white">Food Packages</h2>
+                <span class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-sky-400/20 text-white">
+                    80 KM/H × 24H ENDURANCE
+                </span>
+            </div>
+            <ul class="flex flex-col gap-2 sm:gap-2.5 text-xs sm:text-sm text-white">
+                <li class="rounded-xl ocean-panel-tint px-3.5 sm:px-4 py-3 flex flex-wrap justify-between gap-2">
+                    <span>🌊 Minimal — 1 day journey (up to 1,920 km)</span>
+                    <span class="text-white/80">1D</span>
+                </li>
+                <li class="rounded-xl ocean-panel-tint px-3.5 sm:px-4 py-3 flex flex-wrap justify-between gap-2">
+                    <span>🍤 Basic — 3 days journey (up to 5,760 km)</span>
+                    <span class="text-white/80">3D</span>
+                </li>
+                <li class="rounded-xl ocean-panel-tint px-3.5 sm:px-4 py-3 flex flex-wrap justify-between gap-2">
+                    <span>🍣 Intermediate — 5 days journey (up to 9,600 km)</span>
+                    <span class="text-white/80">5D</span>
+                </li>
+                <li class="rounded-xl ocean-panel-tint px-3.5 sm:px-4 py-3 flex flex-wrap justify-between gap-2">
+                    <span>🦞 Premium — 7 days journey (up to 13,440 km)</span>
+                    <span class="text-white/80">7D</span>
+                </li>
+                <li class="rounded-xl ocean-panel-tint px-3.5 sm:px-4 py-3 flex flex-wrap justify-between gap-2">
+                    <span>⚡ Xtreme — 10 days journey (up to 19,200 km)</span>
+                    <span class="text-white/80">10D</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Confirm Booking Dialog Box -->
+    <div id="bookingConfirmModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="ocean-glass w-full max-w-lg rounded-3xl p-6 sm:p-8 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h2 id="bookingModalTitle" class="text-2xl sm:text-3xl text-white">Confirm Details</h2>
+                    <p class="text-xs sm:text-sm mt-1 text-white/90">Pickup verified. Enter more details to complete the booking.</p>
+                </div>
+                <button id="closeModalBtn" type="button" aria-label="Close dialog"
+                    class="px-3 py-1.5 rounded-xl ocean-panel-tint hover:bg-sky-900/70 text-xs font-bold text-white cursor-pointer">
+                    Close
+                </button>
+            </div>
+
+            <form id="confirmBookingForm" class="flex flex-col gap-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                        Alias
+                        <input id="aliasInput" type="text" placeholder="e.g. ReefRunner"
+                            class="ocean-input rounded-xl px-3.5 py-2.5 text-sm" />
+                    </label>
+                    <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                        Passport (Optional)
+                        <input id="passportInput" type="text" maxlength="7" placeholder="e.g. A7K9M2P"
+                            class="ocean-input rounded-xl px-3.5 py-2.5 text-sm uppercase" />
+                    </label>
+                </div>
+                <div id="passportLookupNote" class="text-[11px] text-sky-200">Checking passports</div>
+
+                <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                    Email
+                    <input id="emailInput" type="email" required placeholder="pilot@blueshrimp.corp"
+                        class="ocean-input rounded-xl px-3.5 py-2.5 text-sm" />
+                </label>
+
+                <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                    Pickup Coordinates
+                    <input id="modalPickupInput" type="text" required placeholder="15.2993, 73.7900"
+                        class="ocean-input rounded-xl px-3.5 py-2.5 text-sm" />
+                </label>
+
+                <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                    Dropoff Coordinates
+                    <input id="modalDropoffInput" type="text" required placeholder="e.g. 18.9220, 72.8100"
+                        class="ocean-input rounded-xl px-3.5 py-2.5 text-sm" />
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                        📅 Booking Date
+                        <input id="bookingDateInput" type="date" required
+                            class="ocean-input rounded-xl px-3.5 py-2.5 text-sm" />
+                    </label>
+                    <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                        🕒 Booking Time
+                        <input id="bookingTimeInput" type="time" required
+                            class="ocean-input rounded-xl px-3.5 py-2.5 text-sm" />
+                    </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                    Food Package
+                    <select id="foodPackageSelect" class="ocean-input rounded-xl px-3.5 py-2.5 text-sm cursor-pointer">
+                        <option value="Minimal" data-days="1" class="bg-slate-950 text-white">🌊 Minimal (1 day)</option>
+                        <option value="Basic" data-days="3" class="bg-slate-950 text-white">🍤 Basic (3 days)</option>
+                        <option value="Intermediate" data-days="5" class="bg-slate-950 text-white">🍣 Intermediate (5 days)</option>
+                        <option value="Premium" data-days="7" class="bg-slate-950 text-white">🦞 Premium (7 days)</option>
+                        <option value="Xtreme" data-days="10" class="bg-slate-950 text-white">⚡ Xtreme (10 days)</option>
+                    </select>
+                </label>
+
+                <div id="routeEstimateBox" class="rounded-xl ocean-panel-tint px-3.5 py-2.5 text-xs text-sky-100">
+                    Enter dropoff coordinates to calculate distance, travel days (at 80 km/h × 24h), and food match.
+                </div>
+
+                <label class="flex flex-col gap-1.5 text-xs sm:text-sm font-bold text-white">
+                    Comments (optional)
+                    <textarea id="commentsInput" rows="2" placeholder="Any special requests?"
+                        class="ocean-input rounded-xl px-3.5 py-2.5 text-sm resize-none"></textarea>
+                </label>
+
+                <button type="submit"
+                    class="mt-1 w-full px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-sm transition active:scale-95 cursor-pointer">
+                    Swish!
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer with Phase Clock -->
+    <footer class="relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-6 sm:pb-8">
+        <div
+            class="wave-sway wave-sway-1 ocean-glass rounded-2xl px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <img src="../assets/img/shrimp.png" alt="" aria-hidden="true"
+                    class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" />
+                <span class="tracking-wide text-sm sm:text-base text-white">Blue shrimp Corp.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <span id="phaseBadge"
+                    class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-sky-400/20 text-white">
+                    PHASE // SYNCING
+                </span>
+                <span id="oceanClock"
+                    class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-black/35 border border-sky-300/35 text-white tabular-nums">
+                    00:00
+                </span>
+            </div>
+            <span class="text-xs sm:text-sm text-white/90">
+                Some people feel the waves, others just get wet.
+            </span>
+        </div>
+    </footer>
+
+    <!-- Firebase Firestore Booking Writer -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDXcFNqqZQgczmkAfyeMXoGchYJFV4eEXI",
+            authDomain: "geolog-notes.firebaseapp.com",
+            projectId: "geolog-notes",
+            storageBucket: "geolog-notes.firebasestorage.app",
+            messagingSenderId: "372677806663",
+            appId: "1:372677806663:web:66b800ddb0430696b8bf62",
+            measurementId: "G-SCE7SYS30T"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.saveSwordBookingToFirebase = async function (payload) {
+            const docRef = await addDoc(collection(db, "sword_bookings"), {
+                ...payload,
+                createdAt: serverTimestamp()
+            });
+            return docRef.id;
+        };
+    </script>
+
+    <script>
+        (function () {
+            const crabMenuBtn = document.getElementById('crabMenuBtn');
+            const navLinksPanel = document.getElementById('navLinksPanel');
+            if (crabMenuBtn && navLinksPanel) {
+                crabMenuBtn.addEventListener('click', () => {
+                    const isOpen = navLinksPanel.classList.toggle('is-open');
+                    crabMenuBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+                navLinksPanel.querySelectorAll('.nav-link').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth < 768) {
+                            navLinksPanel.classList.remove('is-open');
+                            crabMenuBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                });
+            }
+
+            const canvas = document.getElementById('oceanCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            const clockEl = document.getElementById('oceanClock');
+            const phaseBadgeEl = document.getElementById('phaseBadge');
+            const swordfishNoticeEl = document.getElementById('swordfishNotice');
+
+            let width = 0, height = 0, isDesktop = window.innerWidth >= 768;
+            let corals = [], jellyfish = [], plankton = [], fishSchools = [], whale = null, lastNightState = null;
+            let swordFade = 0, lastFrameTime = null, patrolStartedAt = null, patrolActivePrev = false;
+
+            const DAY_CYCLE_SECONDS = 720, FADE_SECONDS = 2.0;
+            const DAY_STOPS = [
+                { pos: 0.00, rgb: [0x0b, 0x00, 0x57], label: 'MIDNIGHT' },
+                { pos: 0.18, rgb: [0x1c, 0x18, 0x7a], label: 'PRE-DAWN' },
+                { pos: 0.25, rgb: [0xf4, 0x72, 0xb6], label: 'DAWN' },
+                { pos: 0.30, rgb: [0xff, 0x9e, 0x6d], label: 'SUNRISE' },
+                { pos: 0.42, rgb: [0x7d, 0xd6, 0xfa], label: 'MORNING' },
+                { pos: 0.54, rgb: [0x1a, 0xbc, 0xff], label: 'DAYLIGHT' },
+                { pos: 0.64, rgb: [0x3d, 0xfc, 0xc0], label: 'LAGOON' },
+                { pos: 0.74, rgb: [0x74, 0xd1, 0xf2], label: 'DUSK' },
+                { pos: 0.83, rgb: [0x61, 0x4e, 0xf2], label: 'TWILIGHT' },
+                { pos: 1.00, rgb: [0x0b, 0x00, 0x57], label: 'MIDNIGHT' },
+            ];
+            const CORAL_PALETTE = ['#fb7185', '#f472b6', '#f59e0b', '#38bdf8', '#2dd4bf', '#c084fc'];
+            const JELLY_PALETTE = [
+                { bell: 'rgba(125, 211, 252, 0.42)', glow: '#38bdf8' },
+                { bell: 'rgba(192, 132, 252, 0.42)', glow: '#c084fc' },
+                { bell: 'rgba(61, 252, 192, 0.38)', glow: '#3dfcc0' },
+                { bell: 'rgba(255, 158, 109, 0.38)', glow: '#ff9e6d' },
+            ];
+
+            function lerp(a, b, t) { return a + (b - a) * t; }
+            function sampleDayCycle(progress) {
+                for (let i = 0; i < DAY_STOPS.length - 1; i++) {
+                    const a = DAY_STOPS[i], b = DAY_STOPS[i + 1];
+                    if (progress >= a.pos && progress <= b.pos) {
+                        const span = Math.max(0.0001, b.pos - a.pos);
+                        const frac = (progress - a.pos) / span;
+                        const smooth = frac * frac * (3 - 2 * frac);
+                        return {
+                            rgb: [
+                                Math.round(lerp(a.rgb[0], b.rgb[0], smooth)),
+                                Math.round(lerp(a.rgb[1], b.rgb[1], smooth)),
+                                Math.round(lerp(a.rgb[2], b.rgb[2], smooth)),
+                            ],
+                            label: frac < 0.5 ? a.label : b.label,
+                        };
+                    }
+                }
+                return { rgb: DAY_STOPS[0].rgb, label: DAY_STOPS[0].label };
+            }
+
+            function getDailySeed() {
+                const now = new Date();
+                const key = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+                let hash = 0;
+                for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+                return { key, hash };
+            }
+
+            const dailySwordMeta = (function () {
+                const { key, hash } = getDailySeed();
+                return { key, windowStartHour: (hash % 20) + 2, dir: (hash >> 3) % 2 === 0 ? 1 : -1, yRatio: 0.24 + ((hash >> 7) % 40) / 100 };
+            })();
+
+            function buildCorals() {
+                corals = [];
+                const count = Math.max(5, Math.floor(width / 190));
+                for (let i = 0; i < count; i++) {
+                    corals.push({
+                        x: (i + 0.5) * (width / count) + (Math.random() - 0.5) * 60,
+                        baseY: height + 8, height: 65 + Math.random() * 95,
+                        branches: 3 + Math.floor(Math.random() * 3), swayPhase: Math.random() * Math.PI * 2,
+                        color: CORAL_PALETTE[i % CORAL_PALETTE.length],
+                    });
+                }
+            }
+
+            function buildJellyfish() {
+                const count = Math.max(8, Math.min(14, Math.floor(width / 130)));
+                jellyfish = [];
+                for (let i = 0; i < count; i++) {
+                    const palette = JELLY_PALETTE[i % JELLY_PALETTE.length];
+                    jellyfish.push({
+                        x: Math.random() * Math.max(width, 320), y: height * (0.1 + Math.random() * 0.72),
+                        radius: 13 + Math.random() * 17, speedY: 0.12 + Math.random() * 0.16,
+                        driftX: (Math.random() - 0.5) * 0.2, pulsePhase: Math.random() * Math.PI * 2,
+                        tentacles: 4 + Math.floor(Math.random() * 3), bellColor: palette.bell, glowColor: palette.glow,
+                    });
+                }
+            }
+
+            function buildPlankton() {
+                const count = Math.max(28, Math.min(72, Math.floor((width * height) / 26000)));
+                plankton = [];
+                for (let i = 0; i < count; i++) {
+                    const isBacteria = i % 3 === 0;
+                    plankton.push({
+                        x: Math.random() * Math.max(width, 320), y: Math.random() * Math.max(height, 320),
+                        vx: (Math.random() - 0.5) * 0.25, vy: -0.08 - Math.random() * 0.18,
+                        size: isBacteria ? 5 + Math.random() * 5 : 1.8 + Math.random() * 2.4,
+                        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.015,
+                        phase: Math.random() * Math.PI * 2, isBacteria, hue: i % 2 === 0 ? '#3dfcc0' : '#7dd6fa',
+                    });
+                }
+            }
+
+            function buildSchoolsAndWhale() {
+                const schoolDefs = [
+                    { count: 9, yRatio: 0.26, speed: 0.65, dir: 1, color: '#bae6fd' },
+                    { count: 11, yRatio: 0.48, speed: -0.52, dir: -1, color: '#99f6e4' },
+                    { count: 8, yRatio: 0.68, speed: 0.44, dir: 1, color: '#ddd6fe' },
+                ];
+                fishSchools = schoolDefs.map((def, sIdx) => ({
+                    ...def,
+                    x: ((sIdx + 0.5) / schoolDefs.length) * Math.max(width, 320),
+                    y: height * def.yRatio,
+                    members: Array.from({ length: def.count }, () => ({
+                        dx: (Math.random() - 0.5) * 140, dy: (Math.random() - 0.5) * 58,
+                        size: 6 + Math.random() * 5, phase: Math.random() * Math.PI * 2,
+                    })),
+                }));
+                whale = { x: width * 0.5, y: height * 0.56, speed: 0.24, dir: -1, phase: 0 };
+            }
+
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth; height = window.innerHeight; isDesktop = width >= 768;
+                canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                buildCorals(); buildJellyfish(); buildPlankton(); buildSchoolsAndWhale();
+            }
+
+            function drawCoralBranch(x, y, len, angle, depth, color) {
+                if (!ctx || depth <= 0) return;
+                const endX = x + Math.cos(angle) * len, endY = y + Math.sin(angle) * len;
+                ctx.strokeStyle = color; ctx.lineWidth = depth * 2.1; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(endX, endY); ctx.stroke();
+                ctx.fillStyle = color; ctx.beginPath(); ctx.arc(endX, endY, depth * 1.35, 0, Math.PI * 2); ctx.fill();
+                drawCoralBranch(endX, endY, len * 0.72, angle - 0.42, depth - 1, color);
+                drawCoralBranch(endX, endY, len * 0.72, angle + 0.42, depth - 1, color);
+            }
+
+            function drawWaveBand(baseY, amp, freq, speed, time, alpha, strokeColor) {
+                if (!ctx) return;
+                ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = strokeColor; ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                for (let x = 0; x <= width + 18; x += 18) {
+                    const y = baseY + Math.sin(x * freq + time * speed) * amp;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke(); ctx.restore();
+            }
+
+            function drawJellyfish(j, t) {
+                if (!ctx) return;
+                const pulse = Math.sin(t * 1.4 + j.pulsePhase);
+                const rx = j.radius * (1 + pulse * 0.08), ry = j.radius * (0.76 - pulse * 0.08);
+                ctx.save(); ctx.translate(j.x, j.y); ctx.strokeStyle = j.bellColor; ctx.lineWidth = 1.5;
+                for (let i = 0; i < j.tentacles; i++) {
+                    const offsetX = ((i / (j.tentacles - 1 || 1)) - 0.5) * rx * 1.4;
+                    const len = j.radius * (1.7 + (i % 2) * 0.5);
+                    ctx.beginPath(); ctx.moveTo(offsetX, ry * 0.25);
+                    const wave1 = Math.sin(t * 1.5 + i + j.pulsePhase) * 6;
+                    const wave2 = Math.cos(t * 1.2 + i + j.pulsePhase) * 8;
+                    ctx.bezierCurveTo(offsetX + wave1, ry * 0.25 + len * 0.35, offsetX + wave2, ry * 0.25 + len * 0.7, offsetX - wave1 * 0.6, ry * 0.25 + len);
+                    ctx.stroke();
+                }
+                ctx.shadowColor = j.glowColor; ctx.shadowBlur = 12; ctx.fillStyle = j.bellColor;
+                ctx.beginPath(); ctx.moveTo(-rx, 0); ctx.quadraticCurveTo(-rx, -ry * 1.35, 0, -ry * 1.35);
+                ctx.quadraticCurveTo(rx, -ry * 1.35, rx, 0); ctx.quadraticCurveTo(rx * 0.5, ry * 0.35, 0, ry * 0.1);
+                ctx.quadraticCurveTo(-rx * 0.5, ry * 0.35, -rx, 0); ctx.closePath(); ctx.fill(); ctx.restore();
+            }
+
+            function drawFishSchools(t, nightFactor) {
+                if (!ctx) return;
+                ctx.save(); ctx.globalAlpha = nightFactor > 0.5 ? 0.35 : 0.45;
+                for (const school of fishSchools) {
+                    school.x += school.speed;
+                    if (school.x > width + 180) school.x = -180;
+                    if (school.x < -180) school.x = width + 180;
+                    for (const m of school.members) {
+                        const fx = school.x + m.dx, fy = school.y + m.dy + Math.sin(t * 1.8 + m.phase) * 5;
+                        ctx.save(); ctx.translate(fx, fy); if (school.dir < 0) ctx.scale(-1, 1);
+                        ctx.fillStyle = school.color;
+                        ctx.beginPath(); ctx.ellipse(0, 0, m.size, m.size * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(-m.size * 0.9, 0); ctx.lineTo(-m.size * 1.55, -m.size * 0.48); ctx.lineTo(-m.size * 1.55, m.size * 0.48); ctx.closePath(); ctx.fill();
+                        ctx.restore();
+                    }
+                }
+                ctx.restore();
+            }
+
+            function drawWhale(t, nightFactor) {
+                if (!ctx || !whale) return;
+                whale.x += whale.speed * whale.dir;
+                if (whale.x < -220) { whale.dir = 1; whale.y = height * (0.42 + Math.random() * 0.25); }
+                else if (whale.x > width + 220) { whale.dir = -1; whale.y = height * (0.42 + Math.random() * 0.25); }
+                const bobY = whale.y + Math.sin(t * 0.55) * 14;
+                ctx.save(); ctx.translate(whale.x, bobY); if (whale.dir < 0) ctx.scale(-1, 1);
+                ctx.globalAlpha = nightFactor > 0.5 ? 0.32 : 0.28;
+                ctx.fillStyle = nightFactor > 0.5 ? '#7dd6fa' : '#0f172a';
+                ctx.beginPath(); ctx.moveTo(-96, 4); ctx.quadraticCurveTo(-20, -48, 74, -14); ctx.quadraticCurveTo(106, -4, 114, 10); ctx.quadraticCurveTo(72, 34, -22, 28); ctx.quadraticCurveTo(-72, 24, -96, 4); ctx.closePath(); ctx.fill();
+                const tailSwing = Math.sin(t * 1.1) * 12;
+                ctx.beginPath(); ctx.moveTo(-92, 6); ctx.quadraticCurveTo(-124, -18 + tailSwing, -144, -24 + tailSwing); ctx.quadraticCurveTo(-126, 6, -144, 26 + tailSwing); ctx.quadraticCurveTo(-120, 20 + tailSwing, -92, 12); ctx.closePath(); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(22, 12); ctx.quadraticCurveTo(4, 46, -24, 42); ctx.quadraticCurveTo(-6, 22, 4, 12); ctx.closePath(); ctx.fill();
+                ctx.restore();
+            }
+
+            const SWORDFISH_PATH = new Path2D('M-76 0 L-108 -24 C-112 -27 -117 -23 -115 -18 L-102 0 L-115 18 C-117 23 -112 27 -108 24 Z');
+            function drawDailySwordfish(simHours, t, dt) {
+                if (!ctx) return;
+                const endHour = (dailySwordMeta.windowStartHour + 2) % 24;
+                const inPatrolWindow = dailySwordMeta.windowStartHour < endHour
+                    ? simHours >= dailySwordMeta.windowStartHour && simHours < endHour
+                    : simHours >= dailySwordMeta.windowStartHour || simHours < endHour;
+                if (inPatrolWindow && !patrolActivePrev) patrolStartedAt = t;
+                patrolActivePrev = inPatrolWindow;
+                swordFade = inPatrolWindow ? Math.min(1, swordFade + dt / FADE_SECONDS) : Math.max(0, swordFade - dt / FADE_SECONDS);
+                if (swordFade <= 0.005) return;
+
+                const elapsedInPatrol = patrolStartedAt === null ? 0 : Math.max(0, t - patrolStartedAt);
+                const span = width + 320, rawX = ((elapsedInPatrol * 62) % span) - 160;
+                const x = dailySwordMeta.dir > 0 ? rawX : width - rawX;
+                const y = height * dailySwordMeta.yRatio + Math.sin(t * 1.9) * 14;
+                const bodyWave = Math.sin(t * 5.2), tailWave = Math.cos(t * 5.2) * 9;
+
+                ctx.save(); ctx.globalAlpha = swordFade; ctx.translate(x, y);
+                if (dailySwordMeta.dir < 0) ctx.scale(-1, 1);
+                ctx.shadowColor = '#ff7b00'; ctx.shadowBlur = 18; ctx.fillStyle = '#ff7b00';
+                ctx.beginPath(); ctx.moveTo(46, -4); ctx.lineTo(132, -2); ctx.quadraticCurveTo(137, 0, 132, 3); ctx.lineTo(46, 5); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#9333ea';
+                ctx.beginPath(); ctx.moveTo(-18, -14 + bodyWave * 2); ctx.quadraticCurveTo(-22, -52 + bodyWave * 3, -8, -54 + bodyWave * 3); ctx.quadraticCurveTo(14, -30 + bodyWave * 2, 18, -10); ctx.closePath(); ctx.fill();
+                const topGrad = ctx.createLinearGradient(-84, 0, 56, 0);
+                topGrad.addColorStop(0, '#7e22ce'); topGrad.addColorStop(0.55, '#a855f7'); topGrad.addColorStop(1, '#ff7b00');
+                ctx.fillStyle = topGrad;
+                ctx.beginPath(); ctx.moveTo(-78, tailWave * 0.4); ctx.quadraticCurveTo(-22, -24 + bodyWave * 3, 54, -4); ctx.lineTo(44, 8); ctx.quadraticCurveTo(-22, 12 + bodyWave * 2, -78, 6 + tailWave * 0.4); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#ffb347';
+                ctx.beginPath(); ctx.moveTo(-66, 6 + tailWave * 0.4); ctx.quadraticCurveTo(-10, 26 + bodyWave * 2, 54, 4); ctx.quadraticCurveTo(4, 14 + bodyWave * 2, -66, 6 + tailWave * 0.4); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#c026d3';
+                ctx.beginPath(); ctx.moveTo(14, 10); ctx.quadraticCurveTo(6, 38 + bodyWave * 4, -8, 44 + bodyWave * 4); ctx.quadraticCurveTo(-10, 24, 2, 10); ctx.closePath(); ctx.fill();
+                ctx.save(); ctx.translate(0, tailWave * 0.5); ctx.fillStyle = '#9333ea'; ctx.fill(SWORDFISH_PATH); ctx.restore();
+                ctx.shadowBlur = 0; ctx.fillStyle = '#1e1b4b'; ctx.beginPath(); ctx.arc(34, -1, 4.5, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+
+            function drawPlankton(p, t, nightFactor) {
+                if (!ctx || nightFactor <= 0.02) return;
+                const glowPulse = 0.55 + 0.45 * Math.sin(t * 2.2 + p.phase);
+                ctx.save(); ctx.globalAlpha = nightFactor * glowPulse * 0.85;
+                ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.shadowColor = p.hue; ctx.shadowBlur = 12;
+                if (p.isBacteria) {
+                    ctx.strokeStyle = p.hue; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(-p.size, 0); ctx.quadraticCurveTo(0, Math.sin(t * 3 + p.phase) * 2.4, p.size, 0); ctx.stroke();
+                    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.size * 0.55, 0, 1.3, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.fillStyle = p.hue; ctx.beginPath(); ctx.arc(0, 0, p.size, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function renderOcean(now) {
+                if (!ctx) return;
+                const t = now * 0.001;
+                const dt = lastFrameTime === null ? 0.016 : Math.min(0.1, (now - lastFrameTime) * 0.001);
+                lastFrameTime = now;
+
+                const cycleProgress = (t / DAY_CYCLE_SECONDS) % 1;
+                const simHours = cycleProgress * 24;
+                const hh = Math.floor(simHours), mm = Math.floor((simHours - hh) * 60);
+                if (clockEl) clockEl.textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+
+                const sampled = sampleDayCycle(cycleProgress);
+                const [r, g, b] = sampled.rgb;
+                if (phaseBadgeEl) phaseBadgeEl.textContent = `PHASE // ${sampled.label}`;
+
+                const topColor = `rgb(${r}, ${g}, ${b})`;
+                const midColor = `rgb(${Math.max(0, Math.round(r * 0.55))}, ${Math.max(0, Math.round(g * 0.55))}, ${Math.min(255, Math.round(b * 0.72 + 24))})`;
+                const bottomColor = `rgb(${Math.max(0, Math.round(r * 0.14))}, ${Math.max(0, Math.round(g * 0.12))}, ${Math.max(12, Math.round(b * 0.34))})`;
+
+                const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+                const nightFactor = Math.max(0, Math.min(1, (0.42 - luminance) / 0.32));
+                const isNight = nightFactor > 0.55;
+                if (isNight !== lastNightState) { document.body.classList.toggle('night-mode', isNight); lastNightState = isNight; }
+
+                const grad = ctx.createLinearGradient(0, 0, 0, height);
+                grad.addColorStop(0, topColor); grad.addColorStop(0.55, midColor); grad.addColorStop(1, bottomColor);
+                ctx.fillStyle = grad; ctx.fillRect(0, 0, width, height);
+
+                for (let row = 0; row < 5; row++) {
+                    drawWaveBand(height * (0.14 + row * 0.16), 9 + row * 1.5, 0.022 + row * 0.002, 0.38 + row * 0.07, t, 0.18, nightFactor > 0.5 ? '#3dfcc0' : '#ffffff');
+                }
+                if (isDesktop) {
+                    drawFishSchools(t, nightFactor);
+                    drawWhale(t, nightFactor);
+                    drawDailySwordfish(simHours, t, dt);
+                } else if (swordfishNoticeEl) {
+                    swordfishNoticeEl.textContent = 'Stats summary hub — mobile view shows waves & jellyfish; switch to desktop for fish schools, whale, and swordfish patrols.';
+                }
+                for (const j of jellyfish) {
+                    j.y -= j.speedY; j.x += j.driftX + Math.sin(t * 0.5 + j.pulsePhase) * 0.15;
+                    if (j.y < -j.radius * 3) { j.y = height + j.radius * 2; j.x = Math.random() * width; }
+                    if (j.x < -60) j.x = width + 60; if (j.x > width + 60) j.x = -60;
+                    drawJellyfish(j, t);
+                }
+                for (const p of plankton) {
+                    p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+                    if (p.y < -20) { p.y = height + 20; p.x = Math.random() * width; }
+                    if (p.x < -20) p.x = width + 20; if (p.x > width + 20) p.x = -20;
+                    drawPlankton(p, t, nightFactor);
+                }
+                ctx.save(); ctx.globalAlpha = nightFactor > 0.5 ? 0.24 : 0.34;
+                for (const c of corals) {
+                    const sway = Math.sin(t * 0.75 + c.swayPhase) * 0.1;
+                    for (let b = 0; b < c.branches; b++) {
+                        drawCoralBranch(c.x, c.baseY, c.height * 0.38, -Math.PI / 2 + ((b - (c.branches - 1) / 2) * 0.38) + sway, 3, c.color);
+                    }
+                }
+                ctx.restore();
+                requestAnimationFrame(renderOcean);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            requestAnimationFrame(renderOcean);
+
+            // Passport Lookup + Sea Route & Food Validation
+            const coordsInput = document.getElementById('coordsInput');
+            const autoDetectBtn = document.getElementById('autoDetectBtn');
+            const form = document.getElementById('bookSwordForm');
+            const statusEl = document.getElementById('geoStatus');
+            const modal = document.getElementById('bookingConfirmModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const confirmForm = document.getElementById('confirmBookingForm');
+            const aliasInput = document.getElementById('aliasInput');
+            const passportInput = document.getElementById('passportInput');
+            const passportLookupNote = document.getElementById('passportLookupNote');
+            const emailInput = document.getElementById('emailInput');
+            const modalPickupInput = document.getElementById('modalPickupInput');
+            const modalDropoffInput = document.getElementById('modalDropoffInput');
+            const bookingDateInput = document.getElementById('bookingDateInput');
+            const bookingTimeInput = document.getElementById('bookingTimeInput');
+            const foodPackageSelect = document.getElementById('foodPackageSelect');
+            const routeEstimateBox = document.getElementById('routeEstimateBox');
+            const commentsInput = document.getElementById('commentsInput');
+
+            const coordBadgeEl = document.getElementById('telemetryCoordBadge');
+            const statDriftEl = document.getElementById('statDriftSpeed');
+            const statWaterTempEl = document.getElementById('statWaterTemp');
+            const statWaveEl = document.getElementById('statWaveHeight');
+            const statWeatherEl = document.getElementById('statWeather');
+            const statAqiEl = document.getElementById('statAqi');
+            const statWindSwellEl = document.getElementById('statWindSwell');
+
+            let latestPickupCheck = null;
+            let passportMap = new Map();
+
+            async function loadPassportsList() {
+                const passportUrl = '../assets/docs/passport.txt';
+                try {
+                    const resp = await fetch(passportUrl, { cache: 'no-store' });
+                    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                    const text = (await resp.text()).replace(/^\uFEFF/, '');
+                    passportMap.clear();
+                    for (const rawLine of text.split(/\r?\n/)) {
+                        const line = rawLine.trim();
+                        if (!line || line.startsWith('#')) continue;
+                        const match = line.match(/^([A-Za-z0-9]{7})\s+(?:[-–—|,:\t]+\s*)?([^\s@]+@[^\s@]+)$/);
+                        if (match) passportMap.set(match[1].replace(/\s+/g, '').toUpperCase(), match[2].trim().toLowerCase());
+                    }
+                    if (passportLookupNote) passportLookupNote.textContent = `Loaded ${passportMap.size} record(s)`;
+                } catch (err) {
+                    if (passportLookupNote) passportLookupNote.textContent = `Could not load ${passportUrl} (${err.message}); enter email manually.`;
+                }
+            }
+
+            function syncPassportEmail() {
+                const code = (passportInput?.value || '').replace(/\s+/g, '').toUpperCase();
+                if (!code) {
+                    if (emailInput) emailInput.readOnly = false;
+                    if (passportLookupNote) passportLookupNote.textContent = `Loaded ${passportMap.size} record(s)`;
+                    return;
+                }
+                if (passportMap.has(code)) {
+                    const matchedEmail = passportMap.get(code);
+                    if (emailInput) { emailInput.value = matchedEmail; emailInput.readOnly = true; }
+                    if (passportLookupNote) passportLookupNote.textContent = `Passport ${code} found. Email linked: ${matchedEmail}.`;
+                } else {
+                    if (emailInput) emailInput.readOnly = false;
+                    if (passportLookupNote) passportLookupNote.textContent = 'Invalid passport number. Enter email';
+                }
+            }
+
+            function parseCoordinates(raw) {
+                const parts = String(raw || '').split(/[\s,;]+/).map((s) => s.trim()).filter(Boolean);
+                if (parts.length !== 2) return null;
+                const lat = Number(parts[0]), lng = Number(parts[1]);
+                if (Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+                return { lat, lng };
+            }
+
+            function haversineKm(a, b) {
+                const R = 6371, toRad = (d) => (d * Math.PI) / 180;
+                const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+                const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+                return 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+            }
+
+            function weatherCodeText(code) {
+                const map = { 0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Rime fog', 51: 'Light drizzle', 61: 'Rain', 80: 'Rain showers', 95: 'Thunderstorm' };
+                return map[code] || `Code ${code}`;
+            }
+
+            function degToCardinal(deg) {
+                if (typeof deg !== 'number' || Number.isNaN(deg)) return '--';
+                return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(deg / 45) % 8];
+            }
+
+            function setStatus(message, isError = false) {
+                if (!statusEl) return;
+                statusEl.textContent = message;
+                statusEl.className = isError
+                    ? 'rounded-xl px-3.5 sm:px-4 py-3 text-xs sm:text-sm bg-rose-950/75 border border-rose-400/50 text-rose-100 break-words'
+                    : 'rounded-xl px-3.5 sm:px-4 py-3 text-xs sm:text-sm ocean-panel-tint text-white break-words';
+            }
+
+            async function checkCoastlineProximity(lat, lng) {
+                const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lng}&current=wave_height,wave_direction,ocean_current_velocity,ocean_current_direction,sea_surface_temperature`;
+                const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m`;
+                const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lng}&current=us_aqi,european_aqi`;
+
+                const [marineRes, weatherRes, aqiRes] = await Promise.allSettled([
+                    fetch(marineUrl).then((r) => (r.ok ? r.json() : null)),
+                    fetch(weatherUrl).then((r) => (r.ok ? r.json() : null)),
+                    fetch(aqiUrl).then((r) => (r.ok ? r.json() : null)),
+                ]);
+
+                const marine = marineRes.status === 'fulfilled' ? marineRes.value?.current : null;
+                const weather = weatherRes.status === 'fulfilled' ? weatherRes.value?.current : null;
+                const aqi = aqiRes.status === 'fulfilled' ? aqiRes.value?.current : null;
+
+                let nearCoast = Boolean(marine && (marine.wave_height !== null || marine.sea_surface_temperature !== null || marine.ocean_current_velocity !== null));
+                let placeLabel = '';
+                try {
+                    const geoResp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=10`, { headers: { Accept: 'application/json' } });
+                    if (geoResp.ok) {
+                        const geoJson = await geoResp.json();
+                        placeLabel = geoJson?.display_name ? geoJson.display_name.split(',').slice(0, 2).join(',') : '';
+                        if (String(geoJson?.category || '') === 'natural' && ['coastline', 'bay', 'sea', 'ocean', 'beach', 'water'].includes(String(geoJson?.type || ''))) nearCoast = true;
+                    }
+                } catch (_) { }
+
+                return { lat, lng, nearCoast, placeLabel, marine, weather, aqi };
+            }
+
+            async function updateTelemetryCards(data) {
+                const { lat, lng, marine, weather, aqi } = data;
+                if (coordBadgeEl) coordBadgeEl.textContent = `TELEMETRY // ${lat.toFixed(3)}, ${lng.toFixed(3)}`;
+                if (statDriftEl) statDriftEl.textContent = typeof marine?.ocean_current_velocity === 'number' ? `${marine.ocean_current_velocity.toFixed(2)} m/s (${degToCardinal(marine.ocean_current_direction)})` : 'Landlocked / No current';
+                if (statWaterTempEl) statWaterTempEl.textContent = typeof marine?.sea_surface_temperature === 'number' ? `${marine.sea_surface_temperature.toFixed(1)} °C` : 'N/A';
+                if (statWaveEl) statWaveEl.textContent = typeof marine?.wave_height === 'number' ? `${marine.wave_height.toFixed(2)} m wave` : 'N/A';
+                if (statWeatherEl) statWeatherEl.textContent = typeof weather?.temperature_2m === 'number' ? `${weather.temperature_2m.toFixed(1)} °C · ${weatherCodeText(weather.weather_code)}` : 'Unavailable';
+                if (statAqiEl) {
+                    const aqiVal = aqi?.us_aqi ?? aqi?.european_aqi;
+                    statAqiEl.textContent = typeof aqiVal === 'number' ? `${Math.round(aqiVal)} AQI` : 'Unavailable';
+                }
+                if (statWindSwellEl) {
+                    const windTxt = typeof weather?.wind_speed_10m === 'number' ? `Wind ${weather.wind_speed_10m.toFixed(1)} km/h ${degToCardinal(weather.wind_direction_10m)}` : 'Wind --';
+                    const swellTxt = typeof marine?.wave_direction === 'number' ? `Swell ${degToCardinal(marine.wave_direction)}` : 'Swell --';
+                    statWindSwellEl.textContent = `${windTxt} · ${swellTxt}`;
+                }
+            }
+
+            function evaluateFoodPackage(distanceKm, packageDays) {
+                const journeyDays = distanceKm / (80 * 24);
+                const roundedDays = Math.max(0.1, Number(journeyDays.toFixed(2)));
+                if (journeyDays > packageDays) return { status: 'too_little', journeyDays: roundedDays, message: `Too little food: journey is ~${roundedDays} days at 80 km/h × 24h, which exceeds the ${packageDays}-day package.` };
+                if (packageDays - journeyDays > 2.5) return { status: 'too_much', journeyDays: roundedDays, message: `Too much food: journey is ~${roundedDays} days at 80 km/h × 24h, which is much shorter than the ${packageDays}-day package.` };
+                return { status: 'ok', journeyDays: roundedDays, message: `Food match OK: ~${roundedDays} days journey fits the ${packageDays}-day package.` };
+            }
+
+            function refreshRouteEstimatePreview() {
+                if (!routeEstimateBox) return;
+                const a = parseCoordinates(modalPickupInput?.value || '');
+                const b = parseCoordinates(modalDropoffInput?.value || '');
+                const pkgDays = Number(foodPackageSelect?.selectedOptions?.[0]?.dataset?.days || 1);
+                if (!a || !b) { routeEstimateBox.textContent = 'Enter dropoff coordinates to calculate distance, travel days and food compatibility.'; return; }
+                const distKm = haversineKm(a, b);
+                const evalRes = evaluateFoodPackage(distKm, pkgDays);
+                routeEstimateBox.textContent = `Distance: ${distKm.toFixed(1)} km · ${evalRes.message}`;
+            }
+
+            function setDefaultDateAndTime() {
+                const now = new Date();
+                if (bookingDateInput && !bookingDateInput.value) bookingDateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                if (bookingTimeInput && !bookingTimeInput.value) bookingTimeInput.value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            }
+
+            function openBookingModal(coordsText) {
+                if (!modal) return;
+                if (modalPickupInput) modalPickupInput.value = coordsText;
+                setDefaultDateAndTime();
+                refreshRouteEstimatePreview();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (aliasInput) aliasInput.focus();
+            }
+
+            function closeBookingModal() {
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            function requestAutoLocation() {
+                if (!navigator.geolocation) { setStatus('Geolocation is not supported in this browser. Enter pickup coordinates manually.', true); return; }
+                setStatus('Requesting location permission...');
+                navigator.geolocation.getCurrentPosition(
+                    async (pos) => {
+                        const lat = Number(pos.coords.latitude.toFixed(6)), lng = Number(pos.coords.longitude.toFixed(6));
+                        if (coordsInput) coordsInput.value = `${lat}, ${lng}`;
+                        const check = await checkCoastlineProximity(lat, lng);
+                        latestPickupCheck = check;
+                        await updateTelemetryCards(check);
+                        setStatus(
+                            check.nearCoast
+                                ? `Pickup OK (${lat.toFixed(4)}, ${lng.toFixed(4)}${check.placeLabel ? ` · ${check.placeLabel}` : ''}). Click Verify & Book Sword to continue.`
+                                : `Pickup is not within 1 km of coastline/water (${lat.toFixed(4)}, ${lng.toFixed(4)}).`,
+                            !check.nearCoast
+                        );
+                    },
+                    (err) => setStatus(`Location unavailable (${err.message}). Enter pickup coordinates manually.`, true),
+                    { enableHighAccuracy: true, timeout: 10000 }
+                );
+            }
+
+            if (autoDetectBtn) autoDetectBtn.addEventListener('click', requestAutoLocation);
+            if (closeModalBtn) closeModalBtn.addEventListener('click', closeBookingModal);
+            if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeBookingModal(); });
+            if (passportInput) { passportInput.addEventListener('input', syncPassportEmail); passportInput.addEventListener('blur', syncPassportEmail); }
+            if (modalPickupInput) modalPickupInput.addEventListener('input', refreshRouteEstimatePreview);
+            if (modalDropoffInput) modalDropoffInput.addEventListener('input', refreshRouteEstimatePreview);
+            if (foodPackageSelect) foodPackageSelect.addEventListener('change', refreshRouteEstimatePreview);
+
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const parsed = parseCoordinates(coordsInput?.value ?? '');
+                    if (!parsed) { setStatus('Enter valid pickup coordinates as "latitude, longitude" (e.g. 15.2993, 73.7900).', true); return; }
+                    setStatus('Checking pickup coastline proximity...');
+                    const check = await checkCoastlineProximity(parsed.lat, parsed.lng);
+                    latestPickupCheck = check;
+                    await updateTelemetryCards(check);
+                    if (!check.nearCoast) { setStatus(`Pickup blocked: (${parsed.lat}, ${parsed.lng}) is not within ~1 km of a coastline or water.`, true); return; }
+                    openBookingModal(`${parsed.lat}, ${parsed.lng}`);
+                });
+            }
+
+            if (confirmForm) {
+                confirmForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const alias = aliasInput?.value.trim() || '';
+                    const passport = (passportInput?.value || '').replace(/\s+/g, '').toUpperCase();
+                    if (!alias && !passport) { alert('Enter either an Alias or a Passport Number.'); return; }
+                    if (passport && passportMap.has(passport) && emailInput) emailInput.value = passportMap.get(passport);
+                    const email = emailInput?.value.trim() || '';
+                    const pickupParsed = parseCoordinates(modalPickupInput?.value || '');
+                    const dropoffParsed = parseCoordinates(modalDropoffInput?.value || '');
+                    if (!pickupParsed || !dropoffParsed) { alert('Enter valid pickup and dropoff coordinates as "latitude, longitude".'); return; }
+                    const distanceKm = haversineKm(pickupParsed, dropoffParsed);
+                    if (distanceKm <= 100) { alert(`Dropoff must be more than 100 km from pickup (current distance: ${distanceKm.toFixed(1)} km).`); return; }
+                    const dropoffCheck = await checkCoastlineProximity(dropoffParsed.lat, dropoffParsed.lng);
+                    if (!dropoffCheck.nearCoast) { alert('Dropoff coordinates must be within ~1 km of a coastline or water.'); return; }
+                    const pkg = foodPackageSelect?.value || 'Minimal';
+                    const pkgDays = Number(foodPackageSelect?.selectedOptions?.[0]?.dataset?.days || 1);
+                    const foodEval = evaluateFoodPackage(distanceKm, pkgDays);
+                    if (foodEval.status !== 'ok') alert(foodEval.message);
+                    const payload = {
+                        alias, passportNumber: passport, email,
+                        pickupCoordinates: `${pickupParsed.lat}, ${pickupParsed.lng}`,
+                        dropoffCoordinates: `${dropoffParsed.lat}, ${dropoffParsed.lng}`,
+                        routeDistanceKm: Number(distanceKm.toFixed(1)),
+                        estimatedJourneyDays: foodEval.journeyDays,
+                        foodWarning: foodEval.status,
+                        bookingDate: bookingDateInput?.value || '',
+                        bookingTime: bookingTimeInput?.value || '',
+                        foodPackage: pkg,
+                        comments: commentsInput?.value.trim() || '',
+                        placeLabel: latestPickupCheck?.placeLabel || '',
+                    };
+                    if (coordsInput) coordsInput.value = payload.pickupCoordinates;
+                    closeBookingModal();
+                    setStatus('Saving booking to Firebase...');
+                    try {
+                        const docId = await window.saveSwordBookingToFirebase(payload);
+                        setStatus(`Booked (${docId}): ${alias || passport} · ${payload.pickupCoordinates} → ${payload.dropoffCoordinates} (${payload.routeDistanceKm} km) · ${pkg}.`);
+                    } catch (err) {
+                        setStatus(`Booking validated, but Firebase write failed (${err?.message || 'check Firestore rules'}).`, true);
+                    }
+                });
+            }
+
+            loadPassportsList();
+            requestAutoLocation();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Blue Shrimp Corp.</title>
+    <link rel="shortcut icon" href="../assets/img/shrimp.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Audiowide&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=New+Rocker&display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Google Sans"', 'sans-serif'],
+                        rocker: ['"New Rocker"', 'system-ui', 'sans-serif'],
+                        audiowide: ['"Audiowide"', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: "Google Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            background-color: #0B0057;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2 { font-family: "New Rocker", system-ui; font-weight: 400; font-style: normal; }
+        footer { font-family: "Audiowide", sans-serif; font-weight: 400; font-style: normal; }
+        #oceanCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+        @keyframes gentleCircleSway {
+            0% { transform: translate3d(0px, 0px, 0px); }
+            25% { transform: translate3d(4px, -3px, 0px); }
+            50% { transform: translate3d(0px, -6px, 0px); }
+            75% { transform: translate3d(-4px, -3px, 0px); }
+            100% { transform: translate3d(0px, 0px, 0px); }
+        }
+
+        .wave-sway { animation: gentleCircleSway 11s ease-in-out infinite; will-change: transform; }
+        .wave-sway-1 { animation-duration: 10.5s; animation-delay: 0s; }
+        .wave-sway-2 { animation-duration: 12.2s; animation-delay: -2.2s; }
+        .wave-sway-3 { animation-duration: 11.4s; animation-delay: -4.6s; }
+        .wave-sway-4 { animation-duration: 13s; animation-delay: -6.8s; }
+        .wave-sway-5 { animation-duration: 12.6s; animation-delay: -8.9s; }
+        .wave-sway-6 { animation-duration: 11.8s; animation-delay: -3.5s; }
+
+        .ocean-glass {
+            background: rgba(2, 12, 27, 0.51);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            border: 1px solid rgba(125, 211, 252, 0.24);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            transition: background-color 1.6s ease, border-color 1.6s ease, box-shadow 1.6s ease;
+        }
+
+        body.night-mode .ocean-glass {
+            background: rgba(5, 3, 24, 0.63);
+            border-color: rgba(61, 252, 192, 0.26);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48), 0 0 22px rgba(97, 78, 242, 0.16);
+        }
+
+        .ocean-panel-tint {
+            background: rgba(2, 10, 24, 0.43);
+            border: 1px solid rgba(125, 211, 252, 0.16);
+            transition: background-color 1.6s ease, border-color 1.6s ease;
+        }
+
+        body.night-mode .ocean-panel-tint {
+            background: rgba(4, 2, 18, 0.53);
+            border-color: rgba(61, 252, 192, 0.16);
+        }
+
+        .mobile-nav-panel {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: max-height 0.4s ease, opacity 0.35s ease, transform 0.35s ease, margin-top 0.3s ease;
+        }
+
+        .mobile-nav-panel.is-open {
+            max-height: 400px;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            margin-top: 0.75rem;
+        }
+
+        #crabMenuBtn svg { transition: transform 0.3s ease; }
+        #crabMenuBtn[aria-expanded="true"] svg { transform: scale(1.1) rotate(-6deg); }
+
+        @media (min-width: 768px) {
+            .mobile-nav-panel { max-height: none; opacity: 1; transform: none; pointer-events: auto; overflow: visible; margin-top: 0; }
+        }
+        @media (max-width: 640px) {
+            @keyframes gentleCircleSway {
+                0% { transform: translate3d(0px, 0px, 0px); }
+                25% { transform: translate3d(2.5px, -2px, 0px); }
+                50% { transform: translate3d(0px, -3.5px, 0px); }
+                75% { transform: translate3d(-2.5px, -2px, 0px); }
+                100% { transform: translate3d(0px, 0px, 0px); }
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .wave-sway { animation: none; transform: none; }
+            .mobile-nav-panel { transition: none; }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col text-white antialiased selection:bg-sky-300 selection:text-sky-950">
+    <canvas id="oceanCanvas" aria-hidden="true"></canvas>
+
+    <!-- Header -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-5 sm:pt-6 pb-3 sm:pb-4 flex flex-col items-center gap-4 sm:gap-5">
+        <a href="shrimp.html" class="flex flex-col items-center gap-2 group focus:outline-none">
+            <div class="wave-sway wave-sway-1 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <img src="../assets/img/shrimp.png" alt="Blue Shrimp Logo"
+                    class="w-28 h-28 sm:w-36 sm:h-36 object-contain drop-shadow-[0_0_24px_rgba(125,211,252,0.45)]" />
+            </div>
+            <span class="text-xl sm:text-3xl uppercase tracking-[0.2em] sm:tracking-[0.26em] text-white font-extrabold drop-shadow">
+                Blue Shrimp Corp.
+            </span>
+        </a>
+
+        <!-- Responsive Navbar -->
+        <nav aria-label="Primary Navigation" class="wave-sway wave-sway-2 w-full ocean-glass rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5">
+            <div class="flex md:hidden items-center justify-between w-full">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-sky-200 pl-1">Navigate</span>
+                <button id="crabMenuBtn" type="button" aria-expanded="false" aria-controls="navLinksPanel"
+                    aria-label="Toggle navigation menu"
+                    class="p-1.5 rounded-xl ocean-panel-tint hover:bg-sky-500/25 active:scale-95 transition cursor-pointer flex items-center gap-1.5">
+                    <svg viewBox="0 0 64 48" class="w-8 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M16 18 C10 12, 8 6, 15 5 C19 4, 21 8, 17 11 C21 10, 24 14, 19 19 Z" fill="#fb7185" />
+                        <path d="M48 18 C54 12, 56 6, 49 5 C45 4, 43 8, 47 11 C43 10, 40 14, 45 19 Z" fill="#fb7185" />
+                        <path d="M16 26 L6 23 M17 31 L5 31 M19 36 L8 40" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+                        <path d="M48 26 L58 23 M47 31 L59 31 M45 36 L56 40" stroke="#f43f5e" stroke-width="3" stroke-linecap="round" />
+                        <ellipse cx="32" cy="28" rx="17" ry="12" fill="#f43f5e" />
+                        <ellipse cx="32" cy="26" rx="12" ry="7" fill="#fb7185" opacity="0.55" />
+                        <line x1="25" y1="17" x2="23" y2="11" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" />
+                        <line x1="39" y1="17" x2="41" y2="11" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" />
+                        <circle cx="23" cy="10" r="2.6" fill="#082f49" />
+                        <circle cx="41" cy="10" r="2.6" fill="#082f49" />
+                        <circle cx="22.3" cy="9.3" r="0.8" fill="#ffffff" />
+                        <circle cx="40.3" cy="9.3" r="0.8" fill="#ffffff" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="navLinksPanel"
+                class="mobile-nav-panel flex flex-col md:flex-row items-stretch md:items-center justify-center gap-1.5 sm:gap-3 text-center">
+                <a href="shrimp.html"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    Home
+                </a>
+                <a href="food.html"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    Food Packages
+                </a>
+                <a href="shrimp.html#book-sword"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    Book a Sword
+                </a>
+                <a href="shrimp.html#reefs-currents"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:bg-sky-500/20 transition">
+                    Reefs &amp; Currents
+                </a>
+                <a href="about.html" aria-current="page"
+                    class="nav-link px-3 sm:px-3.5 py-2 md:py-1.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-sky-500/30 border border-sky-300/40 hover:bg-sky-400/40 transition">
+                    About
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-3 sm:py-4 flex flex-col gap-4 sm:gap-6">
+        <section class="wave-sway wave-sway-3 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col gap-3 sm:gap-4">
+            <h1 class="text-2xl sm:text-4xl tracking-tight text-white">About Blue Shrimp Corp.</h1>
+            <p class="text-sm sm:text-base leading-relaxed text-white/90">
+                We are a totally legitimate, deeply serious logistics company that looked at commercial aviation,
+                high-speed rail, and luxury cruise liners and thought, <em>&ldquo;Nah, too dry.&rdquo;</em>
+                Blue Shrimp Corp. specializes exclusively in high-velocity underwater travel—because the ocean covers
+                71% of the Earth and nobody else was brave enough to commute through it.
+            </p>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <section class="wave-sway wave-sway-4 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-2xl sm:text-3xl tracking-tight text-white">How?</h2>
+                    <span class="text-[11px] px-2.5 py-1 rounded-full bg-teal-400/20 text-teal-100">PROPULSION</span>
+                </div>
+                <p class="text-sm sm:text-base leading-relaxed text-white/90">
+                    <strong>Swordfish.</strong> Obviously. Submarines are expensive, require paperwork, and lack
+                    personality. Our fleet of unionized, mildly caffeinated swordfish cruises at a brisk 80 km/h with
+                    zero fuel stops, questionable steering, and a complimentary nose cone built for aggressive lane changes.
+                </p>
+            </section>
+
+            <section class="wave-sway wave-sway-5 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-2xl sm:text-3xl tracking-tight text-white">Why?</h2>
+                    <span class="text-[11px] px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-100">MISSION</span>
+                </div>
+                <p class="text-sm sm:text-base leading-relaxed text-white/90">
+                    <strong>Because we can.</strong> Honestly, nobody stopped us. The board meeting lasted four minutes,
+                    nobody read the safety waiver, and now we have a booking form with live ocean telemetry. That counts as innovation.
+                </p>
+            </section>
+        </div>
+
+        <section class="wave-sway wave-sway-6 ocean-glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-2xl sm:text-3xl tracking-tight text-white">Landlocked Countries?</h2>
+                <span class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-rose-400/20 text-rose-100">
+                    AIR DROP PROTOCOL
+                </span>
+            </div>
+            <p class="text-sm sm:text-base leading-relaxed text-white/90">
+                No coastline? No problem—we don&rsquo;t discriminate against geography. If your destination doesn&rsquo;t
+                touch salt water, we simply switch to <strong>air dropoffs</strong>: you get a polite tap on the
+                shoulder, a slightly damp parachute, and a scenic <strong>ejection straight from a helicopter</strong>
+                right over your chosen drop zone. It&rsquo;s not technically a landing, it&rsquo;s a high-enthusiasm arrival.
+            </p>
+            <div class="rounded-xl ocean-panel-tint px-4 py-3 text-xs sm:text-sm text-sky-100 flex flex-wrap justify-between gap-2">
+                <span>🚁 Helicopter ejection altitude: &ldquo;High enough to reflect on your choices.&rdquo;</span>
+                <span class="text-white/75">REFUNDS: LOL</span>
+            </div>
+        </section>
+
+        <section class="ocean-panel-tint rounded-2xl px-4 sm:px-6 py-4 text-xs sm:text-sm text-white/75 leading-relaxed">
+            <p>
+                <span class="font-bold text-sky-200">* Official Footnote (in case the FBI is watching):</span>
+                Blue Shrimp Corp. is 100% fictional, purely satirical, and exists solely as a creative web project.
+                No real swordfish are being saddled, exploited, or clocked at 80 km/h, no passengers are being ejected
+                from helicopters over landlocked nations, and our &ldquo;booking&rdquo; form is strictly for laughs.
+                Please don&rsquo;t put us on a watchlist—we literally just like animated jellyfish. (or maybe we are
+                serious and you'll never know until your phone buzzes at 3am stating that an angry fish is waiting for you!)
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer with Phase Clock -->
+    <footer class="relative z-10 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-6 sm:pb-8">
+        <div
+            class="wave-sway wave-sway-1 ocean-glass rounded-2xl px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <img src="../assets/img/shrimp.png" alt="" aria-hidden="true"
+                    class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0" />
+                <span class="tracking-wide text-sm sm:text-base text-white">Blue shrimp Corp.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <span id="phaseBadge"
+                    class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-sky-400/20 text-white">
+                    PHASE // SYNCING
+                </span>
+                <span id="oceanClock"
+                    class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-black/35 border border-sky-300/35 text-white tabular-nums">
+                    00:00
+                </span>
+            </div>
+            <span class="text-xs sm:text-sm text-white/90">
+                Some people feel the waves, others just get wet.
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const crabMenuBtn = document.getElementById('crabMenuBtn');
+            const navLinksPanel = document.getElementById('navLinksPanel');
+            if (crabMenuBtn && navLinksPanel) {
+                crabMenuBtn.addEventListener('click', () => {
+                    const isOpen = navLinksPanel.classList.toggle('is-open');
+                    crabMenuBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+                navLinksPanel.querySelectorAll('.nav-link').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth < 768) {
+                            navLinksPanel.classList.remove('is-open');
+                            crabMenuBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                });
+            }
+
+            const canvas = document.getElementById('oceanCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            const clockEl = document.getElementById('oceanClock');
+            const phaseBadgeEl = document.getElementById('phaseBadge');
+
+            let width = 0, height = 0, isDesktop = window.innerWidth >= 768;
+            let corals = [], jellyfish = [], plankton = [], fishSchools = [], whale = null, lastNightState = null;
+
+            const DAY_CYCLE_SECONDS = 720;
+            const DAY_STOPS = [
+                { pos: 0.00, rgb: [0x0b, 0x00, 0x57], label: 'MIDNIGHT' },
+                { pos: 0.18, rgb: [0x1c, 0x18, 0x7a], label: 'PRE-DAWN' },
+                { pos: 0.25, rgb: [0xf4, 0x72, 0xb6], label: 'DAWN' },
+                { pos: 0.30, rgb: [0xff, 0x9e, 0x6d], label: 'SUNRISE' },
+                { pos: 0.42, rgb: [0x7d, 0xd6, 0xfa], label: 'MORNING' },
+                { pos: 0.54, rgb: [0x1a, 0xbc, 0xff], label: 'DAYLIGHT' },
+                { pos: 0.64, rgb: [0x3d, 0xfc, 0xc0], label: 'LAGOON' },
+                { pos: 0.74, rgb: [0x74, 0xd1, 0xf2], label: 'DUSK' },
+                { pos: 0.83, rgb: [0x61, 0x4e, 0xf2], label: 'TWILIGHT' },
+                { pos: 1.00, rgb: [0x0b, 0x00, 0x57], label: 'MIDNIGHT' },
+            ];
+            const CORAL_PALETTE = ['#fb7185', '#f472b6', '#f59e0b', '#38bdf8', '#2dd4bf', '#c084fc'];
+            const JELLY_PALETTE = [
+                { bell: 'rgba(125, 211, 252, 0.42)', glow: '#38bdf8' },
+                { bell: 'rgba(192, 132, 252, 0.42)', glow: '#c084fc' },
+                { bell: 'rgba(61, 252, 192, 0.38)', glow: '#3dfcc0' },
+                { bell: 'rgba(255, 158, 109, 0.38)', glow: '#ff9e6d' },
+            ];
+
+            function lerp(a, b, t) { return a + (b - a) * t; }
+            function sampleDayCycle(progress) {
+                for (let i = 0; i < DAY_STOPS.length - 1; i++) {
+                    const a = DAY_STOPS[i], b = DAY_STOPS[i + 1];
+                    if (progress >= a.pos && progress <= b.pos) {
+                        const span = Math.max(0.0001, b.pos - a.pos);
+                        const frac = (progress - a.pos) / span;
+                        const smooth = frac * frac * (3 - 2 * frac);
+                        return {
+                            rgb: [
+                                Math.round(lerp(a.rgb[0], b.rgb[0], smooth)),
+                                Math.round(lerp(a.rgb[1], b.rgb[1], smooth)),
+                                Math.round(lerp(a.rgb[2], b.rgb[2], smooth)),
+                            ],
+                            label: frac < 0.5 ? a.label : b.label,
+                        };
+                    }
+                }
+                return { rgb: DAY_STOPS[0].rgb, label: DAY_STOPS[0].label };
+            }
+
+            function buildCorals() {
+                corals = [];
+                const count = Math.max(5, Math.floor(width / 190));
+                for (let i = 0; i < count; i++) {
+                    corals.push({
+                        x: (i + 0.5) * (width / count) + (Math.random() - 0.5) * 60,
+                        baseY: height + 8,
+                        height: 65 + Math.random() * 95,
+                        branches: 3 + Math.floor(Math.random() * 3),
+                        swayPhase: Math.random() * Math.PI * 2,
+                        color: CORAL_PALETTE[i % CORAL_PALETTE.length],
+                    });
+                }
+            }
+
+            function buildJellyfish() {
+                const count = Math.max(8, Math.min(14, Math.floor(width / 130)));
+                jellyfish = [];
+                for (let i = 0; i < count; i++) {
+                    const palette = JELLY_PALETTE[i % JELLY_PALETTE.length];
+                    jellyfish.push({
+                        x: Math.random() * Math.max(width, 320),
+                        y: height * (0.1 + Math.random() * 0.72),
+                        radius: 13 + Math.random() * 17,
+                        speedY: 0.12 + Math.random() * 0.16,
+                        driftX: (Math.random() - 0.5) * 0.2,
+                        pulsePhase: Math.random() * Math.PI * 2,
+                        tentacles: 4 + Math.floor(Math.random() * 3),
+                        bellColor: palette.bell,
+                        glowColor: palette.glow,
+                    });
+                }
+            }
+
+            function buildPlankton() {
+                const count = Math.max(28, Math.min(72, Math.floor((width * height) / 26000)));
+                plankton = [];
+                for (let i = 0; i < count; i++) {
+                    const isBacteria = i % 3 === 0;
+                    plankton.push({
+                        x: Math.random() * Math.max(width, 320),
+                        y: Math.random() * Math.max(height, 320),
+                        vx: (Math.random() - 0.5) * 0.25,
+                        vy: -0.08 - Math.random() * 0.18,
+                        size: isBacteria ? 5 + Math.random() * 5 : 1.8 + Math.random() * 2.4,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: (Math.random() - 0.5) * 0.015,
+                        phase: Math.random() * Math.PI * 2,
+                        isBacteria,
+                        hue: i % 2 === 0 ? '#3dfcc0' : '#7dd6fa',
+                    });
+                }
+            }
+
+            function buildSchoolsAndWhale() {
+                const schoolDefs = [
+                    { count: 9, yRatio: 0.26, speed: 0.65, dir: 1, color: '#bae6fd' },
+                    { count: 11, yRatio: 0.48, speed: -0.52, dir: -1, color: '#99f6e4' },
+                    { count: 8, yRatio: 0.68, speed: 0.44, dir: 1, color: '#ddd6fe' },
+                ];
+                fishSchools = schoolDefs.map((def, sIdx) => ({
+                    ...def,
+                    x: ((sIdx + 0.5) / schoolDefs.length) * Math.max(width, 320),
+                    y: height * def.yRatio,
+                    members: Array.from({ length: def.count }, () => ({
+                        dx: (Math.random() - 0.5) * 140,
+                        dy: (Math.random() - 0.5) * 58,
+                        size: 6 + Math.random() * 5,
+                        phase: Math.random() * Math.PI * 2,
+                    })),
+                }));
+                whale = { x: width * 0.5, y: height * 0.56, speed: 0.24, dir: -1, phase: 0 };
+            }
+
+            function resizeCanvas() {
+                if (!canvas || !ctx) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth; height = window.innerHeight; isDesktop = width >= 768;
+                canvas.width = Math.floor(width * dpr); canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                buildCorals(); buildJellyfish(); buildPlankton(); buildSchoolsAndWhale();
+            }
+
+            function drawCoralBranch(x, y, len, angle, depth, color) {
+                if (!ctx || depth <= 0) return;
+                const endX = x + Math.cos(angle) * len, endY = y + Math.sin(angle) * len;
+                ctx.strokeStyle = color; ctx.lineWidth = depth * 2.1; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(endX, endY); ctx.stroke();
+                ctx.fillStyle = color; ctx.beginPath(); ctx.arc(endX, endY, depth * 1.35, 0, Math.PI * 2); ctx.fill();
+                drawCoralBranch(endX, endY, len * 0.72, angle - 0.42, depth - 1, color);
+                drawCoralBranch(endX, endY, len * 0.72, angle + 0.42, depth - 1, color);
+            }
+
+            function drawWaveBand(baseY, amp, freq, speed, time, alpha, strokeColor) {
+                if (!ctx) return;
+                ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = strokeColor; ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                for (let x = 0; x <= width + 18; x += 18) {
+                    const y = baseY + Math.sin(x * freq + time * speed) * amp;
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke(); ctx.restore();
+            }
+
+            function drawJellyfish(j, t) {
+                if (!ctx) return;
+                const pulse = Math.sin(t * 1.4 + j.pulsePhase);
+                const rx = j.radius * (1 + pulse * 0.08), ry = j.radius * (0.76 - pulse * 0.08);
+                ctx.save(); ctx.translate(j.x, j.y); ctx.strokeStyle = j.bellColor; ctx.lineWidth = 1.5;
+                for (let i = 0; i < j.tentacles; i++) {
+                    const offsetX = ((i / (j.tentacles - 1 || 1)) - 0.5) * rx * 1.4;
+                    const len = j.radius * (1.7 + (i % 2) * 0.5);
+                    ctx.beginPath(); ctx.moveTo(offsetX, ry * 0.25);
+                    const wave1 = Math.sin(t * 1.5 + i + j.pulsePhase) * 6;
+                    const wave2 = Math.cos(t * 1.2 + i + j.pulsePhase) * 8;
+                    ctx.bezierCurveTo(offsetX + wave1, ry * 0.25 + len * 0.35, offsetX + wave2, ry * 0.25 + len * 0.7, offsetX - wave1 * 0.6, ry * 0.25 + len);
+                    ctx.stroke();
+                }
+                ctx.shadowColor = j.glowColor; ctx.shadowBlur = 12; ctx.fillStyle = j.bellColor;
+                ctx.beginPath(); ctx.moveTo(-rx, 0); ctx.quadraticCurveTo(-rx, -ry * 1.35, 0, -ry * 1.35);
+                ctx.quadraticCurveTo(rx, -ry * 1.35, rx, 0); ctx.quadraticCurveTo(rx * 0.5, ry * 0.35, 0, ry * 0.1);
+                ctx.quadraticCurveTo(-rx * 0.5, ry * 0.35, -rx, 0); ctx.closePath(); ctx.fill(); ctx.restore();
+            }
+
+            function drawFishSchools(t, nightFactor) {
+                if (!ctx) return;
+                ctx.save(); ctx.globalAlpha = nightFactor > 0.5 ? 0.35 : 0.45;
+                for (const school of fishSchools) {
+                    school.x += school.speed;
+                    if (school.x > width + 180) school.x = -180;
+                    if (school.x < -180) school.x = width + 180;
+                    for (const m of school.members) {
+                        const fx = school.x + m.dx, fy = school.y + m.dy + Math.sin(t * 1.8 + m.phase) * 5;
+                        ctx.save(); ctx.translate(fx, fy); if (school.dir < 0) ctx.scale(-1, 1);
+                        ctx.fillStyle = school.color;
+                        ctx.beginPath(); ctx.ellipse(0, 0, m.size, m.size * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(-m.size * 0.9, 0); ctx.lineTo(-m.size * 1.55, -m.size * 0.48); ctx.lineTo(-m.size * 1.55, m.size * 0.48); ctx.closePath(); ctx.fill();
+                        ctx.restore();
+                    }
+                }
+                ctx.restore();
+            }
+
+            function drawWhale(t, nightFactor) {
+                if (!ctx || !whale) return;
+                whale.x += whale.speed * whale.dir;
+                if (whale.x < -220) { whale.dir = 1; whale.y = height * (0.42 + Math.random() * 0.25); }
+                else if (whale.x > width + 220) { whale.dir = -1; whale.y = height * (0.42 + Math.random() * 0.25); }
+                const bobY = whale.y + Math.sin(t * 0.55) * 14;
+                ctx.save(); ctx.translate(whale.x, bobY); if (whale.dir < 0) ctx.scale(-1, 1);
+                ctx.globalAlpha = nightFactor > 0.5 ? 0.32 : 0.28;
+                ctx.fillStyle = nightFactor > 0.5 ? '#7dd6fa' : '#0f172a';
+                ctx.beginPath(); ctx.moveTo(-96, 4); ctx.quadraticCurveTo(-20, -48, 74, -14); ctx.quadraticCurveTo(106, -4, 114, 10); ctx.quadraticCurveTo(72, 34, -22, 28); ctx.quadraticCurveTo(-72, 24, -96, 4); ctx.closePath(); ctx.fill();
+                const tailSwing = Math.sin(t * 1.1) * 12;
+                ctx.beginPath(); ctx.moveTo(-92, 6); ctx.quadraticCurveTo(-124, -18 + tailSwing, -144, -24 + tailSwing); ctx.quadraticCurveTo(-126, 6, -144, 26 + tailSwing); ctx.quadraticCurveTo(-120, 20 + tailSwing, -92, 12); ctx.closePath(); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(22, 12); ctx.quadraticCurveTo(4, 46, -24, 42); ctx.quadraticCurveTo(-6, 22, 4, 12); ctx.closePath(); ctx.fill();
+                ctx.restore();
+            }
+
+            function drawPlankton(p, t, nightFactor) {
+                if (!ctx || nightFactor <= 0.02) return;
+                const glowPulse = 0.55 + 0.45 * Math.sin(t * 2.2 + p.phase);
+                ctx.save(); ctx.globalAlpha = nightFactor * glowPulse * 0.85;
+                ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.shadowColor = p.hue; ctx.shadowBlur = 12;
+                if (p.isBacteria) {
+                    ctx.strokeStyle = p.hue; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+                    ctx.beginPath(); ctx.moveTo(-p.size, 0); ctx.quadraticCurveTo(0, Math.sin(t * 3 + p.phase) * 2.4, p.size, 0); ctx.stroke();
+                    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.size * 0.55, 0, 1.3, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.fillStyle = p.hue; ctx.beginPath(); ctx.arc(0, 0, p.size, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function renderOcean(now) {
+                if (!ctx) return;
+                const t = now * 0.001;
+                const cycleProgress = (t / DAY_CYCLE_SECONDS) % 1;
+                const simHours = cycleProgress * 24;
+                const hh = Math.floor(simHours), mm = Math.floor((simHours - hh) * 60);
+                if (clockEl) clockEl.textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+
+                const sampled = sampleDayCycle(cycleProgress);
+                const [r, g, b] = sampled.rgb;
+                if (phaseBadgeEl) phaseBadgeEl.textContent = `PHASE // ${sampled.label}`;
+
+                const topColor = `rgb(${r}, ${g}, ${b})`;
+                const midColor = `rgb(${Math.max(0, Math.round(r * 0.55))}, ${Math.max(0, Math.round(g * 0.55))}, ${Math.min(255, Math.round(b * 0.72 + 24))})`;
+                const bottomColor = `rgb(${Math.max(0, Math.round(r * 0.14))}, ${Math.max(0, Math.round(g * 0.12))}, ${Math.max(12, Math.round(b * 0.34))})`;
+
+                const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+                const nightFactor = Math.max(0, Math.min(1, (0.42 - luminance) / 0.32));
+                const isNight = nightFactor > 0.55;
+                if (isNight !== lastNightState) { document.body.classList.toggle('night-mode', isNight); lastNightState = isNight; }
+
+                const grad = ctx.createLinearGradient(0, 0, 0, height);
+                grad.addColorStop(0, topColor); grad.addColorStop(0.55, midColor); grad.addColorStop(1, bottomColor);
+                ctx.fillStyle = grad; ctx.fillRect(0, 0, width, height);
+
+                for (let row = 0; row < 5; row++) {
+                    drawWaveBand(height * (0.14 + row * 0.16), 9 + row * 1.5, 0.022 + row * 0.002, 0.38 + row * 0.07, t, 0.18, nightFactor > 0.5 ? '#3dfcc0' : '#ffffff');
+                }
+                if (isDesktop) { drawFishSchools(t, nightFactor); drawWhale(t, nightFactor); }
+                for (const j of jellyfish) {
+                    j.y -= j.speedY; j.x += j.driftX + Math.sin(t * 0.5 + j.pulsePhase) * 0.15;
+                    if (j.y < -j.radius * 3) { j.y = height + j.radius * 2; j.x = Math.random() * width; }
+                    if (j.x < -60) j.x = width + 60; if (j.x > width + 60) j.x = -60;
+                    drawJellyfish(j, t);
+                }
+                for (const p of plankton) {
+                    p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+                    if (p.y < -20) { p.y = height + 20; p.x = Math.random() * width; }
+                    if (p.x < -20) p.x = width + 20; if (p.x > width + 20) p.x = -20;
+                    drawPlankton(p, t, nightFactor);
+                }
+                ctx.save(); ctx.globalAlpha = nightFactor > 0.5 ? 0.24 : 0.34;
+                for (const c of corals) {
+                    const sway = Math.sin(t * 0.75 + c.swayPhase) * 0.1;
+                    for (let b = 0; b < c.branches; b++) {
+                        drawCoralBranch(c.x, c.baseY, c.height * 0.38, -Math.PI / 2 + ((b - (c.branches - 1) / 2) * 0.38) + sway, 3, c.color);
+                    }
+                }
+                ctx.restore();
+                requestAnimationFrame(renderOcean);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            requestAnimationFrame(renderOcean);
+        })();
+    </script>
+</body>
+
+</html>
