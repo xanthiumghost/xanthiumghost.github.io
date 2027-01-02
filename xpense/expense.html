@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" data-theme="hacker">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XPENSE // Expense Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040806'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%2300ff41' stroke-width='3'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%2300ff41' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='34' y1='42' x2='48' y2='42' stroke='%2300d9ff' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" crossorigin="anonymous"
+        referrerpolicy="no-referrer"></script>
+    <style>
+        /* =========================
+           THEME 1: HACKER (DEFAULT)
+           ========================= */
+        :root,
+        [data-theme="hacker"] {
+            --font-main: "JetBrains Mono", monospace;
+            --bg-main: #040806;
+            --bg-image:
+                radial-gradient(circle at 50% 0%, rgba(0, 255, 65, 0.08) 0%, transparent 55%),
+                repeating-linear-gradient(0deg, rgba(0, 255, 65, 0.025) 0px, rgba(0, 255, 65, 0.025) 1px, transparent 1px, transparent 3px);
+            --panel-bg: #07110b;
+            --row-bg: #030705;
+            --input-bg: #020604;
+            --pill-bg: #030a06;
+            --text-main: #d8ffe2;
+            --text-muted: #6e997a;
+            --placeholder: #456950;
+            --border-base: rgba(0, 255, 65, 0.28);
+            --border-subtle: rgba(0, 255, 65, 0.25);
+            --radius-card: 6px;
+
+            --title-color: #00ff41;
+            --title-glow: 0 0 10px rgba(0, 255, 65, 0.45);
+            --status-online: #00ff41;
+
+            --income-color: #00ff41;
+            --income-hover: #39ff6d;
+            --income-text-on: #020804;
+            --income-glow: rgba(0, 255, 65, 0.28);
+            --income-tint: rgba(0, 255, 65, 0.09);
+            --income-border: rgba(0, 255, 65, 0.45);
+
+            --expense-color: #ff2a55;
+            --expense-hover: #ff4d70;
+            --expense-text-on: #050203;
+            --expense-glow: rgba(255, 42, 85, 0.28);
+            --expense-tint: rgba(255, 42, 85, 0.1);
+            --expense-border: rgba(255, 42, 85, 0.45);
+
+            --balance-accent: #00d9ff;
+            --balance-tint: rgba(0, 217, 255, 0.08);
+            --balance-border: rgba(0, 217, 255, 0.42);
+            --balance-text-on: #02080a;
+
+            --nav-active-bg: #00ff41;
+            --nav-active-text: #020804;
+            --nav-active-glow: 0 0 12px rgba(0, 255, 65, 0.35);
+
+            --modal-bg: #06100a;
+            --modal-border: #ff2a55;
+            --modal-glow: rgba(255, 42, 85, 0.22);
+        }
+
+        /* =====================================
+           THEME 2: ACCOUNT (PURPLE / PINK / BLUE)
+           ===================================== */
+        [data-theme="account"] {
+            --font-main: "Inter", system-ui, -apple-system, sans-serif;
+            --bg-main: #0f0b1e;
+            --bg-image:
+                radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.2) 0%, transparent 50%);
+            --panel-bg: #17122b;
+            --row-bg: #120e24;
+            --input-bg: #0d0a1a;
+            --pill-bg: #120d24;
+            --text-main: #f3e8ff;
+            --text-muted: #a79bc9;
+            --placeholder: #6f6294;
+            --border-base: rgba(168, 85, 247, 0.3);
+            --border-subtle: rgba(168, 85, 247, 0.28);
+            --radius-card: 16px;
+
+            --title-color: #c084fc;
+            --title-glow: 0 0 14px rgba(168, 85, 247, 0.45);
+            --status-online: #3b82f6;
+
+            --income-color: #3b82f6;
+            --income-hover: #60a5fa;
+            --income-text-on: #f8fafc;
+            --income-glow: rgba(59, 130, 246, 0.32);
+            --income-tint: rgba(59, 130, 246, 0.14);
+            --income-border: rgba(59, 130, 246, 0.48);
+
+            --expense-color: #ec4899;
+            --expense-hover: #f472b6;
+            --expense-text-on: #ffffff;
+            --expense-glow: rgba(236, 72, 153, 0.32);
+            --expense-tint: rgba(236, 72, 153, 0.14);
+            --expense-border: rgba(236, 72, 153, 0.48);
+
+            --balance-accent: #a855f7;
+            --balance-tint: rgba(168, 85, 247, 0.16);
+            --balance-border: rgba(168, 85, 247, 0.5);
+            --balance-text-on: #ffffff;
+
+            --nav-active-bg: linear-gradient(135deg, #a855f7 0%, #ec4899 55%, #3b82f6 100%);
+            --nav-active-text: #ffffff;
+            --nav-active-glow: 0 6px 18px rgba(168, 85, 247, 0.38);
+
+            --modal-bg: #181230;
+            --modal-border: #ec4899;
+            --modal-glow: rgba(236, 72, 153, 0.25);
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-main);
+            background-image: var(--bg-image);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .mobile-shell {
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-base);
+            border-radius: var(--radius-card);
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+            transition: border-radius 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .term-title {
+            color: var(--title-color);
+            text-shadow: var(--title-glow);
+            letter-spacing: 0.03em;
+        }
+
+        .term-status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--status-online);
+            box-shadow: 0 0 8px var(--status-online);
+            margin-right: 6px;
+        }
+
+        .term-status-dot.offline {
+            background-color: #ffb800;
+            box-shadow: 0 0 8px #ffb800;
+        }
+
+        /* Theme switcher pills */
+        .theme-switcher {
+            display: inline-flex;
+            gap: 4px;
+            padding: 3px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-base);
+            border-radius: 999px;
+        }
+
+        .theme-btn {
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .theme-btn.active {
+            background: var(--nav-active-bg);
+            color: var(--nav-active-text);
+            box-shadow: var(--nav-active-glow);
+        }
+
+        /* Card 1 dynamic accent */
+        .card-tx.mode-expense {
+            border-top: 3px solid var(--expense-color) !important;
+            border-color: var(--expense-border);
+            background: linear-gradient(180deg, var(--expense-tint) 0%, var(--panel-bg) 76px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .card-tx.mode-income {
+            border-top: 3px solid var(--income-color) !important;
+            border-color: var(--income-border);
+            background: linear-gradient(180deg, var(--income-tint) 0%, var(--panel-bg) 76px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .tx-heading.mode-expense {
+            color: var(--expense-color) !important;
+        }
+
+        .tx-heading.mode-income {
+            color: var(--income-color) !important;
+        }
+
+        .btn-tx-submit.mode-expense {
+            background-color: var(--expense-color);
+            border-color: var(--expense-color);
+            color: var(--expense-text-on);
+            font-weight: 700;
+            border-radius: 999px;
+        }
+
+        .btn-tx-submit.mode-expense:hover,
+        .btn-tx-submit.mode-expense:focus-visible {
+            background-color: var(--expense-hover);
+            border-color: var(--expense-hover);
+            color: var(--expense-text-on);
+        }
+
+        .btn-tx-submit.mode-income {
+            background-color: var(--income-color);
+            border-color: var(--income-color);
+            color: var(--income-text-on);
+            font-weight: 700;
+            border-radius: 999px;
+        }
+
+        .btn-tx-submit.mode-income:hover,
+        .btn-tx-submit.mode-income:focus-visible {
+            background-color: var(--income-hover);
+            border-color: var(--income-hover);
+            color: var(--income-text-on);
+        }
+
+        .btn-income-pill {
+            color: var(--income-color);
+            border-color: var(--income-color);
+            background-color: transparent;
+        }
+
+        .btn-income-pill:hover,
+        .btn-check:checked+.btn-income-pill {
+            color: var(--income-text-on);
+            background-color: var(--income-color);
+            border-color: var(--income-color);
+            font-weight: 700;
+            box-shadow: 0 0 12px var(--income-glow);
+        }
+
+        .btn-expense-pill,
+        .btn-outline-danger {
+            color: var(--expense-color);
+            border-color: var(--expense-color);
+        }
+
+        .btn-expense-pill:hover,
+        .btn-check:checked+.btn-expense-pill,
+        .btn-outline-danger:hover {
+            color: var(--expense-text-on);
+            background-color: var(--expense-color);
+            border-color: var(--expense-color);
+            font-weight: 700;
+            box-shadow: 0 0 12px var(--expense-glow);
+        }
+
+        .btn-accent-outline {
+            color: var(--balance-accent);
+            border: 1px solid var(--balance-accent);
+            background-color: var(--balance-tint);
+        }
+
+        .btn-accent-outline:hover,
+        .btn-accent-outline:focus-visible,
+        .btn-accent-outline.active {
+            background-color: var(--balance-accent);
+            color: var(--balance-text-on);
+        }
+
+        .text-income {
+            color: var(--income-color) !important;
+        }
+
+        .text-expense {
+            color: var(--expense-color) !important;
+        }
+
+        .text-accent {
+            color: var(--balance-accent) !important;
+        }
+
+        .text-secondary {
+            color: var(--text-muted) !important;
+        }
+
+        .card-accent-2 {
+            border-top: 3px solid var(--balance-accent) !important;
+            border-color: var(--balance-border);
+            background: linear-gradient(180deg, var(--balance-tint) 0%, var(--panel-bg) 76px);
+        }
+
+        .tx-row {
+            background-color: var(--row-bg);
+            border-color: var(--border-base) !important;
+            border-radius: calc(var(--radius-card) - 2px);
+        }
+
+        .form-control,
+        .form-select {
+            background-color: var(--input-bg) !important;
+            border-color: var(--border-base) !important;
+            color: var(--text-main) !important;
+            color-scheme: dark;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--balance-accent) !important;
+            box-shadow: 0 0 0 0.2rem var(--balance-tint) !important;
+        }
+
+        .form-control::placeholder {
+            color: var(--placeholder);
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .info-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.2;
+            background-color: var(--pill-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            text-align: center;
+        }
+
+        .info-pill-btn:hover,
+        .info-pill-btn:focus-visible {
+            background-color: var(--balance-tint);
+            color: #ffffff;
+            border-color: var(--balance-accent);
+        }
+
+        .nav-pills .nav-link {
+            color: var(--text-muted);
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-base);
+            border-radius: var(--radius-card);
+        }
+
+        .nav-pills .nav-link.active {
+            color: var(--nav-active-text);
+            background: var(--nav-active-bg);
+            border-color: transparent;
+            box-shadow: var(--nav-active-glow);
+        }
+
+        .modal-content {
+            background-color: var(--modal-bg);
+            border: 1px solid var(--modal-border);
+            box-shadow: 0 0 28px var(--modal-glow);
+            border-radius: var(--radius-card);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-shell px-3 py-4 d-flex flex-column min-vh-100">
+        <!-- Top Header -->
+        <header class="mb-3">
+            <div class="d-flex flex-column gap-2">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <h1 class="h4 fw-bold mb-1 term-title" id="appTitle">&gt;_ XPENSE_MGR</h1>
+                        <p class="text-secondary small mb-0">
+                            <span class="term-status-dot" id="fbStatusDot"></span>
+                            <span id="fbStatusText">Connecting to Firebase...</span>
+                        </p>
+                    </div>
+
+                    <!-- Theme Switcher: Hacker vs Account (Purple/Pink/Blue) -->
+                    <div class="theme-switcher" role="group" aria-label="Theme Switcher">
+                        <button type="button" class="theme-btn active" data-set-theme="hacker">Hacker</button>
+                        <button type="button" class="theme-btn" data-set-theme="account">Account</button>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs directly under title -->
+                <ul class="nav nav-pills nav-fill gap-2" id="mainTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-semibold py-2" id="tab-manage-btn" data-bs-toggle="pill"
+                            data-bs-target="#pane-manage" type="button" role="tab" aria-controls="pane-manage"
+                            aria-selected="true">
+                            ./manage
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-semibold py-2" id="tab-transactions-btn" data-bs-toggle="pill"
+                            data-bs-target="#pane-transactions" type="button" role="tab"
+                            aria-controls="pane-transactions" aria-selected="false">
+                            ./logs (<span id="txCountBadge">0</span>)
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <!-- Tab Contents -->
+        <main class="tab-content flex-grow-1">
+            <!-- TAB 1 -->
+            <div class="tab-pane fade show active" id="pane-manage" role="tabpanel" aria-labelledby="tab-manage-btn">
+                <div class="d-flex flex-column gap-3">
+                    <!-- CARD 1: NEW TRANSACTION -->
+                    <section class="card card-tx mode-expense shadow-sm" id="txCard" aria-label="New Transaction">
+                        <div class="card-body d-flex flex-column gap-3">
+                            <h2 class="h6 fw-bold mb-0 tx-heading mode-expense" id="txCardHeading">&gt; NEW_TRANSACTION
+                            </h2>
+
+                            <form id="txForm" class="d-flex flex-column gap-3">
+                                <div>
+                                    <label class="form-label small text-secondary mb-1">TYPE</label>
+                                    <div class="d-flex gap-2" role="group" aria-label="Expense or Income">
+                                        <input type="radio" class="btn-check" name="txType" id="typeExpense"
+                                            value="expense" checked />
+                                        <label class="btn btn-expense-pill btn-sm rounded-pill flex-fill fw-semibold"
+                                            for="typeExpense">EXPENSE (-)</label>
+
+                                        <input type="radio" class="btn-check" name="txType" id="typeIncome"
+                                            value="income" />
+                                        <label class="btn btn-income-pill btn-sm rounded-pill flex-fill fw-semibold"
+                                            for="typeIncome">INCOME (+)</label>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="amountInput" class="form-label small text-secondary mb-1">AMOUNT</label>
+                                    <input type="number" step="0.01" min="0.01" class="form-control tabular-nums"
+                                        id="amountInput" placeholder="0.00" required />
+                                </div>
+
+                                <div>
+                                    <label for="dateInput" class="form-label small text-secondary mb-1">DATE</label>
+                                    <input type="date" class="form-control" id="dateInput" required />
+                                </div>
+
+                                <div>
+                                    <label for="descInput" class="form-label small text-secondary mb-1">COMMENTS</label>
+                                    <input type="text" class="form-control" id="descInput"
+                                        placeholder="e.g., Lunch, Salary credit" required />
+                                </div>
+
+                                <button type="submit" class="btn btn-tx-submit mode-expense w-100 py-2"
+                                    id="txSubmitBtn">
+                                    [ EXECUTE_SAVE ]
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- CARD 2: AMOUNT LEFT -->
+                    <section class="card card-accent-2 shadow-sm" aria-label="Amount Left">
+                        <div class="card-body d-flex flex-column gap-3 text-center">
+                            <div class="d-flex flex-column gap-1">
+                                <span class="text-uppercase text-accent fw-semibold small">&gt; AMOUNT_LEFT</span>
+                                <span class="fs-2 fw-bold tabular-nums" id="amountLeftDisplay">0.00</span>
+                            </div>
+
+                            <!-- Centered adjacent summary pills -->
+                            <div
+                                class="d-flex flex-wrap justify-content-center gap-2 pt-2 border-top border-secondary border-opacity-25 tabular-nums">
+                                <button type="button" class="btn rounded-pill info-pill-btn" data-bs-toggle="tooltip"
+                                    data-bs-placement="top" title="Total of all expense transactions deducted">
+                                    <span class="text-expense">EXPENSE:</span>
+                                    <span class="text-expense" id="pillTotalExpense">-0.00</span>
+                                </button>
+
+                                <button type="button" class="btn rounded-pill info-pill-btn" data-bs-toggle="tooltip"
+                                    data-bs-placement="top" title="Total of all income transactions added">
+                                    <span class="text-income">INCOME:</span>
+                                    <span class="text-income" id="pillTotalIncome">+0.00</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- TAB 2: DATE-WISE TRANSACTIONS TAB -->
+            <div class="tab-pane fade" id="pane-transactions" role="tabpanel" aria-labelledby="tab-transactions-btn">
+                <section class="card shadow-sm" aria-label="Transactions List">
+                    <div class="card-body d-flex flex-column gap-3">
+                        <h2 class="h6 fw-bold mb-0 term-title" id="logsHeading">&gt; TRANSACTION_LOGS</h2>
+
+                        <div class="d-flex flex-column gap-2">
+                            <div class="d-flex flex-column gap-1">
+                                <label for="calendarDateInput" class="form-label small text-secondary mb-0">
+                                    SELECT_DATE (CALENDAR)
+                                </label>
+                                <div class="d-flex gap-2">
+                                    <input type="date" class="form-control form-control-sm" id="calendarDateInput" />
+                                    <button type="button" class="btn btn-accent-outline btn-sm text-nowrap"
+                                        id="showAllDatesBtn">
+                                        ALL
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-column gap-1">
+                                <label for="filterSelect" class="form-label small text-secondary mb-0">
+                                    TYPE_FILTER
+                                </label>
+                                <select class="form-select form-select-sm w-100" id="filterSelect">
+                                    <option value="all">ALL_TRANSACTIONS</option>
+                                    <option value="expense">EXPENSE (-)</option>
+                                    <option value="income">INCOME (+)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="txList" class="d-flex flex-column gap-2"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Bottom Export Footer -->
+        <footer class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+            <button type="button" class="btn btn-accent-outline btn-sm w-100 py-2 fw-semibold rounded-pill"
+                id="exportPdfBtn">
+                [ EXPORT_TRANSACTIONS.PDF ]
+            </button>
+        </footer>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h2 class="modal-title h6 fw-bold text-expense mb-0" id="deleteConfirmLabel">
+                        &gt; CONFIRM_DELETE
+                    </h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body small">
+                    <p class="mb-2">Permanently purge this record from Firebase?</p>
+                    <div class="p-2 rounded border border-secondary border-opacity-25 bg-black tabular-nums"
+                        id="deleteTxPreview"></div>
+                </div>
+                <div class="modal-footer border-secondary border-opacity-25">
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill" data-bs-dismiss="modal">
+                        CANCEL
+                    </button>
+                    <button type="button" class="btn btn-tx-submit mode-expense btn-sm" id="confirmDeleteBtn">
+                        [ DELETE_RECORD ]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script type="module">
+        import {initializeApp} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import {getFirestore, doc, setDoc, getDoc} from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBwfhN3wRCiIEU1eRPVQD35BATHD8-hl8M",
+            authDomain: "xpense-701b5.firebaseapp.com",
+            projectId: "xpense-701b5",
+            storageBucket: "xpense-701b5.firebasestorage.app",
+            messagingSenderId: "678974541471",
+            appId: "1:678974541471:web:8317ca028dee45cb0c5caa",
+            measurementId: "G-GXLVN16B39"
+        };
+
+        const STORAGE_KEY = "expense_manager_mobile_v4";
+        const THEME_KEY = "xpense_theme_mode";
+        const ACTIVE_DOC_ID = "default-ledger";
+
+        const rootEl = document.documentElement;
+        const themeBtns = document.querySelectorAll("[data-set-theme]");
+        const appTitle = document.getElementById("appTitle");
+        const logsHeading = document.getElementById("logsHeading");
+
+        const fbStatusDot = document.getElementById("fbStatusDot");
+        const fbStatusText = document.getElementById("fbStatusText");
+
+        const txCard = document.getElementById("txCard");
+        const txCardHeading = document.getElementById("txCardHeading");
+        const txSubmitBtn = document.getElementById("txSubmitBtn");
+        const txTypeRadios = document.querySelectorAll('input[name="txType"]');
+
+        const txForm = document.getElementById("txForm");
+        const descInput = document.getElementById("descInput");
+        const amountInput = document.getElementById("amountInput");
+        const dateInput = document.getElementById("dateInput");
+
+        const amountLeftDisplay = document.getElementById("amountLeftDisplay");
+        const pillTotalIncome = document.getElementById("pillTotalIncome");
+        const pillTotalExpense = document.getElementById("pillTotalExpense");
+
+        const calendarDateInput = document.getElementById("calendarDateInput");
+        const showAllDatesBtn = document.getElementById("showAllDatesBtn");
+        const filterSelect = document.getElementById("filterSelect");
+        const txList = document.getElementById("txList");
+        const txCountBadge = document.getElementById("txCountBadge");
+
+        const exportPdfBtn = document.getElementById("exportPdfBtn");
+
+        const deleteModalEl = document.getElementById("deleteConfirmModal");
+        const deleteModal = new bootstrap.Modal(deleteModalEl);
+        const deleteTxPreview = document.getElementById("deleteTxPreview");
+        const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+        let pendingDeleteId = null;
+
+        // Theme management (Hacker vs Account)
+        let currentTheme = localStorage.getItem(THEME_KEY) || "hacker";
+
+        function applyTheme(theme) {
+            currentTheme = theme === "account" ? "account" : "hacker";
+            rootEl.setAttribute("data-theme", currentTheme);
+            localStorage.setItem(THEME_KEY, currentTheme);
+
+            themeBtns.forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.setTheme === currentTheme);
+            });
+
+            if (currentTheme === "account") {
+                appTitle.textContent = "XPENSE Account";
+                logsHeading.textContent = "Transaction History";
+                txCardHeading.textContent = "New Transaction";
+                txSubmitBtn.textContent = "Save Transaction";
+                exportPdfBtn.textContent = "Export Transactions PDF";
+            } else {
+                appTitle.textContent = ">_ XPENSE_MGR";
+                logsHeading.textContent = "> TRANSACTION_LOGS";
+                txCardHeading.textContent = "> NEW_TRANSACTION";
+                txSubmitBtn.textContent = "[ EXECUTE_SAVE ]";
+                exportPdfBtn.textContent = "[ EXPORT_TRANSACTIONS.PDF ]";
+            }
+            render();
+        }
+
+        themeBtns.forEach((btn) => {
+            btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+        });
+
+        const todayStr = new Date().toISOString().split("T")[0];
+        dateInput.value = todayStr;
+        calendarDateInput.value = todayStr;
+        let filterByDate = true;
+
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
+            new bootstrap.Tooltip(el);
+        });
+
+        let state = loadState();
+
+        let firestoreDb = null;
+        try {
+            const app = initializeApp(firebaseConfig);
+            firestoreDb = getFirestore(app);
+            setFbStatus(true, "FIREBASE // SYNC_READY");
+        } catch (err) {
+            setFbStatus(false, "FIREBASE // INIT_ERR (local mode)");
+        }
+
+        function setFbStatus(online, text) {
+            fbStatusDot.classList.toggle("offline", !online);
+            fbStatusText.textContent = text;
+        }
+
+        function syncTxCardAccent() {
+            const selectedType = txForm.querySelector('input[name="txType"]:checked').value;
+            const isIncome = selectedType === "income";
+
+            txCard.classList.toggle("mode-income", isIncome);
+            txCard.classList.toggle("mode-expense", !isIncome);
+
+            txCardHeading.classList.toggle("mode-income", isIncome);
+            txCardHeading.classList.toggle("mode-expense", !isIncome);
+
+            txSubmitBtn.classList.toggle("mode-income", isIncome);
+            txSubmitBtn.classList.toggle("mode-expense", !isIncome);
+        }
+
+        txTypeRadios.forEach((radio) => {
+            radio.addEventListener("change", syncTxCardAccent);
+        });
+        syncTxCardAccent();
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return {baseBalance: 0, transactions: []};
+                const parsed = JSON.parse(raw);
+                return {
+                    baseBalance:
+                        typeof parsed.baseBalance === "number" && !Number.isNaN(parsed.baseBalance)
+                            ? parsed.baseBalance
+                            : 0,
+                    transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
+                };
+            } catch {
+                return {baseBalance: 0, transactions: []};
+            }
+        }
+
+        function saveLocalState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        async function loadFromFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const ref = doc(firestoreDb, "expenseLedgers", ACTIVE_DOC_ID);
+                const snap = await getDoc(ref);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    state = {
+                        baseBalance: typeof data.baseBalance === "number" ? data.baseBalance : state.baseBalance,
+                        transactions: Array.isArray(data.transactions) ? data.transactions : state.transactions
+                    };
+                    saveLocalState();
+                    render();
+                }
+                setFbStatus(true, "FIREBASE // CONNECTED (xpense-701b5)");
+            } catch (err) {
+                setFbStatus(false, "FIREBASE // OFFLINE (cached locally)");
+            }
+        }
+
+        async function saveToFirebase() {
+            if (!firestoreDb) return;
+            try {
+                const ref = doc(firestoreDb, "expenseLedgers", ACTIVE_DOC_ID);
+                await setDoc(ref, {
+                    baseBalance: state.baseBalance,
+                    transactions: state.transactions,
+                    updatedAt: new Date().toISOString()
+                });
+                setFbStatus(true, "FIREBASE // SYNCED");
+            } catch {
+                setFbStatus(false, "FIREBASE // WRITE_FAILED (local saved)");
+            }
+        }
+
+        async function persistState() {
+            saveLocalState();
+            await saveToFirebase();
+        }
+
+        function formatNum(num) {
+            const sign = num < 0 ? "-" : "";
+            const formatted = new Intl.NumberFormat(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(Math.abs(num));
+            return sign + formatted;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function getOrderedTransactions() {
+            return [...state.transactions].sort(
+                (a, b) => b.date.localeCompare(a.date) || b.createdAt - a.createdAt
+            );
+        }
+
+        function computeAmountLeft() {
+            const totalIncome = state.transactions
+                .filter((t) => t.type === "income")
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const totalExpense = state.transactions
+                .filter((t) => t.type === "expense")
+                .reduce((sum, t) => sum + t.amount, 0);
+
+            const amountLeft = state.baseBalance + totalIncome - totalExpense;
+            return {totalIncome, totalExpense, amountLeft};
+        }
+
+        function render() {
+            const {totalIncome, totalExpense, amountLeft} = computeAmountLeft();
+
+            pillTotalIncome.textContent = "+" + formatNum(totalIncome);
+            pillTotalExpense.textContent = "-" + formatNum(totalExpense);
+
+            amountLeftDisplay.textContent = formatNum(amountLeft);
+            amountLeftDisplay.className =
+                "fs-2 fw-bold tabular-nums " +
+                (amountLeft < 0 ? "text-expense" : amountLeft > 0 ? "text-income" : "text-secondary");
+
+            txCountBadge.textContent = String(state.transactions.length);
+
+            const selectedFilter = filterSelect.value;
+            const chosenDate = calendarDateInput.value;
+
+            const items = getOrderedTransactions().filter((t) => {
+                const matchesType = selectedFilter === "all" ? true : t.type === selectedFilter;
+                const matchesDate = filterByDate && chosenDate ? t.date === chosenDate : true;
+                return matchesType && matchesDate;
+            });
+
+            if (items.length === 0) {
+                const emptyMsg =
+                    filterByDate && chosenDate
+                        ? `No logs found for ${chosenDate}. Select another date or tap ALL.`
+                        : "No logs found. Add a transaction in Manage.";
+                txList.innerHTML = `
+                    <div class="text-center text-secondary py-4 border border-secondary border-opacity-25 rounded small">
+                        ${escapeHtml(emptyMsg)}
+                    </div>
+                `;
+                return;
+            }
+
+            txList.innerHTML = items
+                .map((t) => {
+                    const isIncome = t.type === "income";
+                    const sign = isIncome ? "+" : "-";
+                    const amtClass = isIncome ? "text-income" : "text-expense";
+                    const badgeStyle = isIncome
+                        ? "border: 1px solid var(--income-color); color: var(--income-color); background: var(--income-tint);"
+                        : "border: 1px solid var(--expense-color); color: var(--expense-color); background: var(--expense-tint);";
+                    const badgeLabel = isIncome ? "INCOME" : "EXPENSE";
+
+                    return `
+                        <div class="tx-row border p-3 d-flex flex-column gap-2">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <span class="fw-semibold text-break">${escapeHtml(t.description)}</span>
+                                <span class="fw-bold tabular-nums text-nowrap ${amtClass}">${sign}${formatNum(t.amount)}</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center gap-2 small text-secondary">
+                                <div class="d-flex flex-column gap-1">
+                                    <span class="badge rounded-pill align-self-start" style="${badgeStyle}">${badgeLabel}</span>
+                                    <span>${escapeHtml(t.date)}</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                                    data-delete="${escapeHtml(t.id)}"
+                                    aria-label="Delete ${escapeHtml(t.description)}"
+                                >
+                                    DEL
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join("");
+        }
+
+        txForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const type = txForm.querySelector('input[name="txType"]:checked').value;
+            const description = descInput.value.trim();
+            const amount = parseFloat(amountInput.value);
+            const date = dateInput.value;
+
+            if (!description || Number.isNaN(amount) || amount <= 0 || !date) return;
+
+            state.transactions.push({
+                id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+                type,
+                description,
+                amount,
+                date,
+                createdAt: Date.now()
+            });
+
+            render();
+            await persistState();
+
+            descInput.value = "";
+            amountInput.value = "";
+            amountInput.focus();
+        });
+
+        // Open confirmation modal before deleting
+        txList.addEventListener("click", (e) => {
+            const btn = e.target.closest("[data-delete]");
+            if (!btn) return;
+            const id = btn.getAttribute("data-delete");
+            const tx = state.transactions.find((t) => t.id === id);
+            if (!tx) return;
+
+            pendingDeleteId = id;
+            const sign = tx.type === "income" ? "+" : "-";
+            const amtClass = tx.type === "income" ? "text-income" : "text-expense";
+            deleteTxPreview.innerHTML = `
+                <div class="d-flex justify-content-between gap-2">
+                    <span class="fw-semibold text-break">${escapeHtml(tx.description)}</span>
+                    <span class="fw-bold ${amtClass}">${sign}${formatNum(tx.amount)}</span>
+                </div>
+                <div class="text-secondary mt-1">${escapeHtml(tx.date)} • ${tx.type.toUpperCase()}</div>
+            `;
+            deleteModal.show();
+        });
+
+        confirmDeleteBtn.addEventListener("click", async () => {
+            if (!pendingDeleteId) return;
+            state.transactions = state.transactions.filter((t) => t.id !== pendingDeleteId);
+            pendingDeleteId = null;
+            deleteModal.hide();
+            render();
+            await persistState();
+        });
+
+        calendarDateInput.addEventListener("change", () => {
+            filterByDate = Boolean(calendarDateInput.value);
+            showAllDatesBtn.classList.remove("active");
+            render();
+        });
+
+        showAllDatesBtn.addEventListener("click", () => {
+            filterByDate = false;
+            showAllDatesBtn.classList.add("active");
+            render();
+        });
+
+        filterSelect.addEventListener("change", render);
+
+        exportPdfBtn.addEventListener("click", () => {
+            const {jsPDF} = window.jspdf || {};
+            if (!jsPDF) return;
+
+            const isAccount = currentTheme === "account";
+            const docPdf = new jsPDF({unit: "pt", format: "a4"});
+            const pageWidth = docPdf.internal.pageSize.getWidth();
+            const pageHeight = docPdf.internal.pageSize.getHeight();
+            const marginX = 32;
+            const rightX = pageWidth - marginX;
+            const lineHeight = 13;
+
+            const cols = {
+                sr: {x: marginX, w: 38},
+                date: {x: marginX + 42, w: 72},
+                type: {x: marginX + 118, w: 58},
+                amount: {x: marginX + 180, w: 78},
+                comments: {x: marginX + 266, w: 175},
+                balance: {x: marginX + 449, w: 82}
+            };
+
+            const paintPageBackground = () => {
+                if (isAccount) {
+                    docPdf.setFillColor(15, 11, 30); // Deep indigo-purple
+                    docPdf.rect(0, 0, pageWidth, pageHeight, "F");
+                    docPdf.setTextColor(216, 180, 254); // Soft purple text
+                    docPdf.setDrawColor(168, 85, 247); // Purple divider
+                } else {
+                    docPdf.setFillColor(0, 0, 0); // Pure black
+                    docPdf.rect(0, 0, pageWidth, pageHeight, "F");
+                    docPdf.setTextColor(0, 255, 65); // Hacker green
+                    docPdf.setDrawColor(0, 255, 65);
+                }
+            };
+
+            const drawHeader = (yPos) => {
+                docPdf.setFont(isAccount ? "helvetica" : "courier", "bold");
+                docPdf.setFontSize(9.5);
+                docPdf.text("sr.no", cols.sr.x, yPos);
+                docPdf.text("date", cols.date.x, yPos);
+                docPdf.text("type", cols.type.x, yPos);
+                docPdf.text("amount", cols.amount.x, yPos);
+                docPdf.text("comments", cols.comments.x, yPos);
+                docPdf.text("balance", cols.balance.x, yPos);
+
+                yPos += 6;
+                docPdf.setLineWidth(0.75);
+                docPdf.line(marginX, yPos, rightX, yPos);
+                return yPos + 15;
+            };
+
+            const chronological = [...state.transactions].sort(
+                (a, b) => a.date.localeCompare(b.date) || a.createdAt - b.createdAt
+            );
+
+            let runningBalance = Number(state.baseBalance || 0);
+
+            paintPageBackground();
+            let y = 44;
+
+            docPdf.setFont(isAccount ? "helvetica" : "courier", "bold");
+            docPdf.setFontSize(14);
+            docPdf.text(isAccount ? "XPENSE ACCOUNT // TRANSACTION STATEMENT" : ">_ XPENSE_MGR // TRANSACTION_LOGS", marginX, y);
+            y += 16;
+
+            docPdf.setFont(isAccount ? "helvetica" : "courier", "normal");
+            docPdf.setFontSize(9.5);
+            docPdf.text(`BASE_BALANCE: ${formatNum(runningBalance)}`, marginX, y);
+            y += 22;
+
+            y = drawHeader(y);
+
+            if (chronological.length === 0) {
+                docPdf.setFont(isAccount ? "helvetica" : "courier", "normal");
+                docPdf.setFontSize(9.5);
+                docPdf.text("> NO_LOGS_FOUND.", marginX, y);
+                y += 20;
+            } else {
+                docPdf.setFont(isAccount ? "helvetica" : "courier", "normal");
+                docPdf.setFontSize(9);
+
+                chronological.forEach((t, idx) => {
+                    const isIncome = t.type === "income";
+                    runningBalance += isIncome ? t.amount : -t.amount;
+
+                    const srText = String(idx + 1);
+                    const dateText = t.date;
+                    const typeText = isIncome ? "income" : "expense";
+                    const amountText = formatNum(t.amount);
+                    const balanceText = formatNum(runningBalance);
+                    const commentLines = docPdf.splitTextToSize(String(t.description || ""), cols.comments.w);
+                    const rowHeight = Math.max(1, commentLines.length) * lineHeight + 6;
+
+                    if (y + rowHeight > pageHeight - 50) {
+                        docPdf.addPage();
+                        paintPageBackground();
+                        y = drawHeader(44);
+                        docPdf.setFont(isAccount ? "helvetica" : "courier", "normal");
+                        docPdf.setFontSize(9);
+                    }
+
+                    docPdf.text(srText, cols.sr.x, y);
+                    docPdf.text(dateText, cols.date.x, y);
+                    if (isAccount) {
+                        docPdf.setTextColor(isIncome ? 96 : 244, isIncome ? 165 : 114, isIncome ? 250 : 182);
+                    }
+                    docPdf.text(typeText, cols.type.x, y);
+                    docPdf.text(amountText, cols.amount.x, y);
+                    if (isAccount) {
+                        docPdf.setTextColor(216, 180, 254);
+                    }
+                    docPdf.text(commentLines, cols.comments.x, y);
+                    docPdf.text(balanceText, cols.balance.x, y);
+
+                    y += rowHeight;
+                });
+            }
+
+            if (y + 30 > pageHeight - 36) {
+                docPdf.addPage();
+                paintPageBackground();
+                y = 44;
+            }
+
+            docPdf.setLineWidth(0.75);
+            docPdf.line(marginX, y, rightX, y);
+            y += 18;
+            docPdf.setFont(isAccount ? "helvetica" : "courier", "bold");
+            docPdf.setFontSize(11);
+            docPdf.text(`FINAL_BALANCE: ${formatNum(runningBalance)}`, marginX, y);
+
+            docPdf.save(`transactions-${currentTheme}-${new Date().toISOString().split("T")[0]}.pdf`);
+        });
+
+        applyTheme(currentTheme);
+        loadFromFirebase();
+    </script>
+</body>
+
+</html>
